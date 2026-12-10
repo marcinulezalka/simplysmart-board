@@ -15,14 +15,16 @@ namespace Simplysmart\Board\Providers;
 
 use Illuminate\Config\Repository;
 use Simplysmart\Board\Console\Commands\CreateBoardAccount;
+use Simplysmart\Board\Database\Seeders\ProjectStageSeeder;
 use Simplysmart\Board\Support\BoardAssets;
 use Simplysmart\Polygon\Assets\PackageAssets;
+use Simplysmart\Polygon\Database\PackageSeeders;
 use Simplysmart\Polygon\Install\InstallFiles;
 use Simplysmart\Polygon\Zones\ZoneServiceProvider;
 
 /**
  * Provider paczki board (auto-discovery) i strefy zespołu `board` na mechanizmie stref polygon: config `board.*`,
- * migracje, widoki i teksty `board::`, plik instalacji ról i uprawnień, katalog `public/` z buildem motywu Fluent 2
+ * migracje, widoki i teksty `board::`, plik instalacji ról i uprawnień, seeder słownika etapów projektu, katalog `public/` z buildem motywu Fluent 2
  * (Assets\PackageAssets polygonu) oraz komenda zakładania kont.
  */
 final class BoardServiceProvider extends ZoneServiceProvider
@@ -39,6 +41,7 @@ final class BoardServiceProvider extends ZoneServiceProvider
         $this->loadTranslationsFrom(self::ROOT . '/lang', self::ZONE);
         $this->callAfterResolving(InstallFiles::class, static fn(InstallFiles $files) => $files->add(self::ROOT . '/database/install/board.json'));
         $this->callAfterResolving(PackageAssets::class, static fn(PackageAssets $assets) => $assets->add(self::ZONE, BoardAssets::PUBLIC_PATH));
+        $this->callAfterResolving(PackageSeeders::class, static fn(PackageSeeders $seeders) => $seeders->add(ProjectStageSeeder::class));
 
         if ($this->app->runningInConsole()) {
             $this->commands([CreateBoardAccount::class]);

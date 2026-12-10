@@ -1,0 +1,68 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * This file is part of simplysmart/board.
+ *
+ * Copyright (c) 2026 Marcin Ulezalka <marcin.ulezalka@simplysmart.pl>
+ *
+ * Licensed under the Simplysmart Restricted Source License 1.0.
+ * See the LICENSE file distributed with this source code.
+ */
+
+return [
+    'project' => [
+        'name' => 'Project name',
+        'organization_id' => 'Organization',
+        'contractor_id' => 'Client',
+        'code' => 'Code',
+        'stage_id' => 'Stage',
+        'manager_id' => 'Manager',
+        'starts_on' => 'Start',
+        'due_on' => 'Due date',
+        'budget' => 'Budget',
+        'hourly_rate' => 'Hourly rate',
+        'description' => 'Description',
+        'status' => 'Status',
+    ],
+    'project_stage' => [
+        'name' => 'Stage',
+        'code' => 'Code',
+    ],
+    'project_member' => [
+        'project_id' => 'Project',
+        'account_id' => 'Person',
+        'role' => 'Project role',
+    ],
+    'milestone' => [
+        'name' => 'Milestone',
+        'project_id' => 'Project',
+        'due_on' => 'Due date',
+        'completed_at' => 'Completed',
+    ],
+    'project_note' => [
+        'name' => 'Note',
+        'project_id' => 'Project',
+        'author_id' => 'Author',
+        'body' => 'Content',
+    ],
+    'id' => 'Identifier',
+    'token' => 'Token',
+    'parent_id' => 'Parent',
+    'name' => 'Name',
+    'status' => 'Status',
+    'is_active' => 'Active',
+    'is_default' => 'Default',
+    'sort_order' => 'Order',
+    'json_attributes' => 'Attributes',
+    'json_default_settings' => 'Default settings',
+    'json_tags' => 'Tags',
+    'json_i18n' => 'Translations',
+    'json_migrations' => 'Migrations',
+    'checksum' => 'Checksum',
+    'json_archive' => 'Archive',
+    'created_at' => 'Created',
+    'updated_at' => 'Updated',
+    'deleted_at' => 'Deleted',
+];

@@ -15,3 +15,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
   aplikacji z paskiem bocznym (`Navigation\BoardNavigation`), navbarem i pulpitem z kafelkami sekcji.
 - Ustawienia godzin pracy (`BOARD_WORK_HOURS_START`, `BOARD_WORK_HOURS_END`, `BOARD_WORK_DAYS`), domyślnego zegara SLA
   (`BOARD_SLA_DEFAULT_CLOCK`) i limitu działania licznika czasu (`BOARD_TIME_MAX_RUNNING_HOURS`).
+- Klienci i projekty (etap 2): lista klientów na kontrahentach polygonu z kontaktem głównym, liczbą projektów
+  i wyszukiwaniem, dodawanie klienta z osobą kontaktową; projekty z kodem unikalnym w organizacji, klientem, etapem
+  (słownik z seedera `ProjectStageSeeder`), opiekunem, zespołem, terminami, budżetem i stawką, „Zapisz szkic”,
+  filtr stanu, widok projektu z kamieniami milowymi i notatkami. Nowe tabele `board_project_stages`, `board_projects`,
+  `board_project_members`, `board_milestones`, `board_project_notes` (z historią); uprawnienia tras `clients.*`
+  i `projects.*`.

@@ -4,8 +4,8 @@ Zarządzanie pracą zespołu na rdzeniu `simplysmart/polygon`: projekty klientó
 i integracja poczty (strefa `board`). Wygląd: Fluent 2 (tokeny jasny/ciemny i dwa tryby WCAG, krój Segoe UI
 z zamiennikiem Selawik, ikony Fluent UI), układ: pasek boczny 264 px, navbar 60 px, treść.
 
-Paczka Composer: `simplysmart/board`, namespace `Simplysmart\Board\`. Stan: **etap 1** (strefa, logowanie i powłoka
-aplikacji w Fluent 2). Plan etapów: [docs/README.md](docs/README.md).
+Paczka Composer: `simplysmart/board`, namespace `Simplysmart\Board\`. Stan: **etap 2** (strefa, logowanie i powłoka
+aplikacji w Fluent 2, klienci i projekty). Plan etapów: [docs/README.md](docs/README.md).
 
 ## Instalacja w projekcie
 
@@ -41,6 +41,20 @@ php artisan board:account:create anna@example.com "Anna Kowalska" --role=owner
   `php artisan polygon:icons:subset vendor/simplysmart/board/src/resources/icons fluent:<każda ikona enuma>`.
 - Layouty: `board::layouts.sign-in` (ekrany logowania i blokady), `board::layouts.app` (pasek boczny z
   `Navigation\BoardNavigation`, navbar z okruszkami, treść). Sekcja paska bocznego pojawia się, gdy istnieje jej trasa.
+
+## Dane
+
+| Tabela | Model | Zawartość |
+| --- | --- | --- |
+| `board_project_stages` | `Models\ProjectStage` | słownik etapów (seeder `ProjectStageSeeder`, `json_i18n`) |
+| `board_projects` | `Models\Project` | projekt organizacji: kod unikalny w organizacji, klient (`contractors` polygonu), etap, opiekun, terminy, budżet i stawka w groszach, stan `Enums\ProjectStatus` |
+| `board_project_members` | `Models\ProjectMember` | zespół projektu (tabela łącząca) |
+| `board_milestones` | `Models\Milestone` | kamienie milowe z chwilą ukończenia |
+| `board_project_notes` | `Models\ProjectNote` | notatki z autorem |
+
+Klient to kontrahent polygonu (bez własnej tabeli). Zapis: `Projects\SaveProject`, `Projects\ProjectMilestones`,
+`Projects\AddProjectNote`; odczyt: `Queries\ProjectList`, `Queries\TeamAccounts`. Testy ekranów dziedziczą
+`Tests\Integration\BoardTestCase` (projekt mapuje `Simplysmart\Board\Tests\` w `autoload-dev`).
 
 ## Role
 

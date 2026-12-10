@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * This file is part of simplysmart/board.
+ *
+ * Copyright (c) 2026 Marcin Ulezalka <marcin.ulezalka@simplysmart.pl>
+ *
+ * Licensed under the Simplysmart Restricted Source License 1.0.
+ * See the LICENSE file distributed with this source code.
+ */
+
+return [
+    'tables' => [
+        'board_projects' => 'project',
+        'board_project_stages' => 'project stage',
+        'board_project_members' => 'project team',
+        'board_milestones' => 'milestone',
+        'board_project_notes' => 'project note',
+    ],
+];

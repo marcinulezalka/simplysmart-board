@@ -1,7 +1,8 @@
 {{-- Powłoka strefy `board` w Fluent 2 według prototypu (poprawionego): z lewej pasek boczny 264 px — marka (APP_NAME),
 sekcje z Navigation\BoardNavigation w grupach „Praca” i „Strefy”, w stopce konto (awatar i nazwa z Panel\PanelScreen
 polygonu) i wylogowanie; z prawej navbar 60 px z okruszkami i akcjami (bezpieczeństwo konta) oraz treść ekranu.
-Sekcje: `title` (h1, ostatni okruszek i <title>), `lead`, `actions` (przyciski w navbarze), `content`. --}}
+Sekcje: `title` (h1, ostatni okruszek i <title>), `lead`, `page-actions` (przyciski obok h1), `actions` (przyciski
+w navbarze), `content`. --}}
 @extends('board::layouts.document')
 @inject('boardNavigation', \Simplysmart\Board\Navigation\BoardNavigation::class)
 @inject('panelScreen', \Simplysmart\Polygon\Panel\PanelScreen::class)
@@ -43,7 +44,12 @@ Sekcje: `title` (h1, ostatni okruszek i <title>), `lead`, `actions` (przyciski w
                 </div>
             </header>
             <main class="bd-content" id="bd-content" tabindex="-1">
-                <h1 class="bd-page-title">@yield('title')</h1>
+                <div class="bd-page-header">
+                    <h1 class="bd-page-title">@yield('title')</h1>
+                    @hasSection('page-actions')
+                        <div class="bd-page-header__actions">@yield('page-actions')</div>
+                    @endif
+                </div>
                 @hasSection('lead')
                     <p class="bd-lead">@yield('lead')</p>
                 @endif

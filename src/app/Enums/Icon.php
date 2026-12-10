@@ -40,6 +40,11 @@ enum Icon: string
     case Lock = 'lock-closed-20-regular';
     case Success = 'checkmark-circle-20-regular';
     case Error = 'error-circle-20-regular';
+    case Add = 'add-20-regular';
+    case Edit = 'edit-20-regular';
+    case Save = 'save-20-regular';
+    case Check = 'checkmark-20-regular';
+    case Undo = 'arrow-undo-20-regular';
 
     /** Prefiks zestawu Iconify. */
     public const string SET = 'fluent';
