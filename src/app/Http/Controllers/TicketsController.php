@@ -19,9 +19,8 @@ use Illuminate\Http\Request;
 use Simplysmart\Board\Enums\TicketPriority;
 use Simplysmart\Board\Enums\TicketStatus;
 use Simplysmart\Board\Http\Requests\TicketRequest;
-use Simplysmart\Board\Models\Mailbox;
 use Simplysmart\Board\Models\Ticket;
-use Simplysmart\Polygon\Models\Organization;
+use Simplysmart\Board\Queries\OrganizationMailbox;
 use Simplysmart\Board\Queries\ProjectList;
 use Simplysmart\Board\Queries\QueueList;
 use Simplysmart\Board\Queries\TeamAccounts;
@@ -42,14 +41,18 @@ final readonly class TicketsController
     public function __construct(
         private BoardContext $context,
         private TicketList $tickets,
+        private ContractorSearch $clients,
+        private ProjectList $projects,
+        private QueueList $queues,
+        private TeamAccounts $team,
     ) {}
 
-    public function index(Request $request): View
+    public function index(Request $request, OrganizationMailbox $mailboxes): View
     {
         $status = TicketStatus::tryFrom($request->string(TicketStatus::PARAMETER)->value());
 
         $organization = $this->context->organization();
-        $hasMailbox = Mailbox::query()->where(Organization::FOREIGN_KEY, $organization->id)->exists();
+        $hasMailbox = $mailboxes->of($organization) !== null;
 
         return view('board::tickets.index', [
             'status' => $status,
@@ -61,13 +64,13 @@ final readonly class TicketsController
     public function create(Request $request): View
     {
         $organization = $this->context->organization();
-        $projects = app(ProjectList::class)->in($organization);
+        $projects = $this->projects->in($organization);
 
         return view('board::tickets.form', [
-            'clients' => app(ContractorSearch::class)->in($organization),
+            'clients' => $this->clients->in($organization),
             'projects' => $projects,
-            'queues' => app(QueueList::class)->in($organization),
-            'team' => app(TeamAccounts::class)->of($organization),
+            'queues' => $this->queues->in($organization),
+            'team' => $this->team->of($organization),
             'priorities' => TicketPriority::cases(),
             'selectedProject' => $request->string(TicketRequest::PROJECT)->value(),
         ]);
@@ -88,7 +91,7 @@ final readonly class TicketsController
 
         return view('board::tickets.show', [
             'ticket' => $model,
-            'team' => app(TeamAccounts::class)->of($this->context->organization()),
+            'team' => $this->team->of($this->context->organization()),
         ]);
     }
 

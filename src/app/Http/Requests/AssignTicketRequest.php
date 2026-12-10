@@ -13,18 +13,14 @@ declare(strict_types=1);
 
 namespace Simplysmart\Board\Http\Requests;
 
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Validator;
-use Simplysmart\Board\Http\Requests\Concerns\ResolvesTeamRecords;
 use Simplysmart\Board\Models\Ticket;
 
 /**
  * Przypisanie zgłoszenia osobie z zespołu organizacji (puste pole zdejmuje przypisanie).
  */
-final class AssignTicketRequest extends FormRequest
+final class AssignTicketRequest extends BoardFormRequest
 {
-    use ResolvesTeamRecords;
-
     /**
      * @return array<string, mixed>
      */
@@ -40,7 +36,7 @@ final class AssignTicketRequest extends FormRequest
     {
         return [
             function (Validator $validator): void {
-                if (! $this->inTeam(array_filter([$this->assigneeId()]))) {
+                if (! $this->records()->inTeam(array_filter([$this->assigneeId()]))) {
                     $validator->errors()->add(Ticket::ASSIGNEE_ID, text('board::projects.member_unknown'));
                 }
             },

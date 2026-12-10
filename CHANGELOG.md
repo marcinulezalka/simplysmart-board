@@ -48,3 +48,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
   przycisk „Z poczty (n)” na liście zgłoszeń. Nowa tabela `board_mailboxes`, zależność `webklex/php-imap` ^6.2.
 - Import danych startowych (etap 7): `board:import` z pliku CSV — klienci (dopasowani po NIP albo nazwie) i projekty
   (pomijane, gdy kod już jest), cały plik w jednej transakcji, `--dry-run` bez zapisu.
+
+### Zmienione
+
+- Przegląd SOLID i DRY (etap 9): formularze strefy dziedziczą `Http\Requests\BoardFormRequest`, a tokeny klienta,
+  projektu i kolejki oraz zespół sprawdza wstrzykiwany `Http\Requests\TeamRecords` (zamiast cechy
+  `ResolvesTeamRecords`); skrzynkę organizacji czyta jedno zapytanie `Queries\OrganizationMailbox`; kontrolery
+  dostają zapytania przez konstruktor zamiast `app()`; szyfrowanie skrzynki IMAP używa enuma `MailEncryption`
+  polygonu (bez własnej kopii); wzorce tokenów tras sejfu biorą długość z `MainModel::TOKEN_LENGTH`
+  i `VaultLinks::TOKEN_LENGTH`.

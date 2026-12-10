@@ -34,12 +34,12 @@ return new class extends Migration {
             $table->foreignId(TicketQueue::FOREIGN_KEY)->constrained(TicketQueue::TABLE)->restrictOnDelete();
             $table->string(Mailbox::HOST);
             $table->unsignedSmallInteger(Mailbox::PORT);
-            $table->string(Mailbox::ENCRYPTION, 10);
+            $table->string(Mailbox::ENCRYPTION, 10)->nullable();
             $table->string(Mailbox::USERNAME);
             $table->text(Mailbox::PASSWORD);
             $table->string(Mailbox::FOLDER, 100);
             $table->timestamp(Mailbox::LAST_SYNCED_AT)->nullable();
-            $table->string(Mailbox::LAST_ERROR, 500)->nullable();
+            $table->string(Mailbox::LAST_ERROR, Mailbox::ERROR_LENGTH)->nullable();
             Columns::closing($table);
         });
 

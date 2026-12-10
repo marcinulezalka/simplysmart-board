@@ -54,6 +54,8 @@ final readonly class VaultController
     public function __construct(
         private BoardContext $context,
         private VaultAccessPolicy $policy,
+        private ProjectList $projects,
+        private TeamAccounts $team,
     ) {}
 
     public function index(VaultCipher $cipher): View
@@ -151,8 +153,8 @@ final readonly class VaultController
 
         return view('board::vault.form', [
             'entry' => $entry,
-            'projects' => app(ProjectList::class)->in($organization),
-            'team' => app(TeamAccounts::class)->of($organization),
+            'projects' => $this->projects->in($organization),
+            'team' => $this->team->of($organization),
             'kinds' => VaultEntryKind::cases(),
         ]);
     }

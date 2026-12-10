@@ -13,8 +13,7 @@ declare(strict_types=1);
 
 namespace Simplysmart\Board\Http\Controllers;
 
-use Simplysmart\Board\Models\Mailbox;
-use Simplysmart\Polygon\Models\Organization;
+use Simplysmart\Board\Queries\OrganizationMailbox;
 use Illuminate\Contracts\View\View;
 use Simplysmart\Board\Queries\QueueList;
 use Simplysmart\Board\Support\BoardContext;
@@ -29,13 +28,13 @@ final readonly class SettingsController
         private BoardContext $context,
     ) {}
 
-    public function index(QueueList $queues): View
+    public function index(QueueList $queues, OrganizationMailbox $mailboxes): View
     {
         $organization = $this->context->organization();
 
         return view('board::settings.index', [
             'queues' => $queues->all($organization),
-            'mailbox' => Mailbox::query()->where(Organization::FOREIGN_KEY, $organization->id)->first(),
+            'mailbox' => $mailboxes->of($organization),
         ]);
     }
 }

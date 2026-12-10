@@ -48,7 +48,7 @@ skrzynki IMAP z kolejką nowych zgłoszeń i pasek akcji „Testuj połączenie�
         @endif
         <div class="bd-form__grid">
             <x-board::field id="host" name="host" :label="text_data($model, 'host')" :value="old('host', $mailbox->host)" required maxlength="255" placeholder="imap.example.com" />
-            <x-board::select id="encryption" name="encryption" :label="text_data($model, 'encryption')" :options="collect($encryptions)->mapWithKeys(static fn ($encryption): array => [$encryption->value => $encryption->label() . ' · ' . $encryption->defaultPort()])->all()" :selected="old('encryption', $mailbox->encryption->value)" />
+            <x-board::select id="encryption" name="encryption" :label="text_data($model, 'encryption')" :options="$encryptions" :selected="old('encryption', $mailbox->encryption?->value ?? '')" />
             <x-board::field id="port" name="port" type="number" min="1" max="65535" :label="text_data($model, 'port')" :value="old('port', $mailbox->port)" required />
             <x-board::field id="folder" name="folder" :label="text_data($model, 'folder')" :value="old('folder', $mailbox->folder)" required maxlength="100" />
             <x-board::field id="username" name="username" :label="text_data($model, 'username')" :value="old('username', $mailbox->username)" required maxlength="255" autocomplete="off" />

@@ -28,8 +28,6 @@ final readonly class SyncMailbox
 {
     public const int OVERLAP_HOURS = 24;
 
-    private const int ERROR_LENGTH = 500;
-
     public function __construct(
         private MailboxClient $client,
         private ImportIncomingMail $import,
@@ -49,7 +47,7 @@ final readonly class SyncMailbox
         try {
             $mails = $this->client->fetch($mailbox, $since, $this->config->integer('board.mail.batch', 100));
         } catch (MailboxUnavailable $exception) {
-            $mailbox->forceFill([Mailbox::LAST_ERROR => Str::limit($exception->getMessage(), self::ERROR_LENGTH, '')])->save();
+            $mailbox->forceFill([Mailbox::LAST_ERROR => Str::limit($exception->getMessage(), Mailbox::ERROR_LENGTH, '')])->save();
 
             throw $exception;
         }

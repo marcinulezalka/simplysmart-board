@@ -15,12 +15,14 @@ namespace Simplysmart\Board\Http\Controllers;
 
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Str;
 use Simplysmart\Board\Contracts\MailboxClient;
-use Simplysmart\Board\Enums\MailEncryption;
+use Simplysmart\Polygon\Enums\MailEncryption;
 use Simplysmart\Board\Http\Requests\MailboxRequest;
 use Simplysmart\Board\Jobs\SyncMailboxJob;
 use Simplysmart\Board\Mail\Inbox\MailboxUnavailable;
 use Simplysmart\Board\Models\Mailbox;
+use Simplysmart\Board\Queries\OrganizationMailbox;
 use Simplysmart\Board\Queries\QueueList;
 use Simplysmart\Board\Support\BoardContext;
 use Simplysmart\Polygon\Http\StatusMessage;
@@ -35,6 +37,7 @@ final readonly class MailboxController
 {
     public function __construct(
         private BoardContext $context,
+        private OrganizationMailbox $mailboxes,
     ) {}
 
     public function edit(QueueList $queues): View
@@ -44,7 +47,7 @@ final readonly class MailboxController
         return view('board::settings.mail', [
             'mailbox' => $mailbox,
             'queues' => $queues->in($this->context->organization()),
-            'encryptions' => MailEncryption::cases(),
+            'encryptions' => MailEncryption::options(),
         ]);
     }
 
@@ -63,7 +66,7 @@ final readonly class MailboxController
         try {
             $client->check($mailbox);
         } catch (MailboxUnavailable $exception) {
-            $mailbox->forceFill([Mailbox::LAST_ERROR => mb_substr($exception->getMessage(), 0, 500)])->save();
+            $mailbox->forceFill([Mailbox::LAST_ERROR => Str::limit($exception->getMessage(), Mailbox::ERROR_LENGTH, '')])->save();
 
             return redirect()->route($this->context->route('settings.mail.edit'))->withErrors(['connection' => text('board::mail.test_failed', ['error' => $exception->getMessage()])]);
         }
@@ -83,6 +86,6 @@ final readonly class MailboxController
 
     private function mailbox(): ?Mailbox
     {
-        return Mailbox::query()->where(Organization::FOREIGN_KEY, $this->context->organization()->id)->first();
+        return $this->mailboxes->of($this->context->organization());
     }
 }

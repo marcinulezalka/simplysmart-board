@@ -13,14 +13,12 @@ declare(strict_types=1);
 
 namespace Simplysmart\Board\Http\Requests;
 
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
-use Simplysmart\Board\Enums\MailEncryption;
+use Simplysmart\Polygon\Enums\MailEncryption;
 use Simplysmart\Board\Models\Mailbox;
 use Simplysmart\Board\Models\TicketQueue;
-use Simplysmart\Board\Queries\QueueList;
-use Simplysmart\Board\Support\BoardContext;
+use Simplysmart\Board\Queries\OrganizationMailbox;
 use Simplysmart\Polygon\Database\ColumnNames;
 use Simplysmart\Polygon\Rules\PublicHost;
 
@@ -29,7 +27,7 @@ use Simplysmart\Polygon\Rules\PublicHost;
  * hasło (wymagane przy pierwszym zapisie; puste przy zmianie zostawia zapisane), folder, kolejka organizacji (token)
  * i stan synchronizacji.
  */
-final class MailboxRequest extends FormRequest
+final class MailboxRequest extends BoardFormRequest
 {
     public const string QUEUE = 'queue';
 
@@ -38,12 +36,12 @@ final class MailboxRequest extends FormRequest
      */
     public function rules(): array
     {
-        $hasMailbox = $this->mailbox() instanceof Mailbox;
+        $hasMailbox = $this->container->make(OrganizationMailbox::class)->of($this->records()->organization()) instanceof Mailbox;
 
         return [
-            Mailbox::HOST => ['required', 'string', 'max:255', app(PublicHost::class)],
+            Mailbox::HOST => ['required', 'string', 'max:255', $this->container->make(PublicHost::class)],
             Mailbox::PORT => ['required', 'integer', 'min:1', 'max:65535'],
-            Mailbox::ENCRYPTION => ['required', Rule::enum(MailEncryption::class)],
+            Mailbox::ENCRYPTION => ['nullable', Rule::enum(MailEncryption::class)],
             Mailbox::USERNAME => ['required', 'string', 'max:255'],
             Mailbox::PASSWORD => [$hasMailbox ? 'nullable' : 'required', 'string', 'max:500'],
             Mailbox::FOLDER => ['required', 'string', 'max:100'],
@@ -94,7 +92,7 @@ final class MailboxRequest extends FormRequest
             ColumnNames::NAME => $this->string(Mailbox::USERNAME)->trim()->value(),
             Mailbox::HOST => $this->string(Mailbox::HOST)->trim()->lower()->value(),
             Mailbox::PORT => $this->integer(Mailbox::PORT),
-            Mailbox::ENCRYPTION => MailEncryption::from($this->string(Mailbox::ENCRYPTION)->value()),
+            Mailbox::ENCRYPTION => MailEncryption::tryFrom($this->string(Mailbox::ENCRYPTION)->value()),
             Mailbox::USERNAME => $this->string(Mailbox::USERNAME)->trim()->value(),
             Mailbox::FOLDER => $this->string(Mailbox::FOLDER)->trim()->value(),
             TicketQueue::FOREIGN_KEY => $this->queue()?->id,
@@ -110,11 +108,6 @@ final class MailboxRequest extends FormRequest
 
     private function queue(): ?TicketQueue
     {
-        return app(QueueList::class)->findByToken(app(BoardContext::class)->organization(), $this->string(self::QUEUE)->value());
-    }
-
-    private function mailbox(): ?Mailbox
-    {
-        return Mailbox::query()->where('organization_id', app(BoardContext::class)->organization()->id)->first();
+        return $this->records()->queue($this->token(self::QUEUE)) ?: null;
     }
 }

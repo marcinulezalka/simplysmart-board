@@ -13,11 +13,9 @@ declare(strict_types=1);
 
 namespace Simplysmart\Board\Http\Requests;
 
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 use Simplysmart\Board\Enums\TicketPriority;
-use Simplysmart\Board\Http\Requests\Concerns\ResolvesTeamRecords;
 use Simplysmart\Board\Models\Project;
 use Simplysmart\Board\Models\Ticket;
 use Simplysmart\Board\Models\TicketMessage;
@@ -31,10 +29,8 @@ use Simplysmart\Polygon\Models\Organization;
  * Nowe zgłoszenie (C4 „Nowe zgłoszenie”): temat, treść, priorytet, klient i projekt (tokeny), kolejka, osoba
  * przypisana i adres zgłaszającego — wszystko sprawdzane w organizacji kontekstu.
  */
-final class TicketRequest extends FormRequest
+final class TicketRequest extends BoardFormRequest
 {
-    use ResolvesTeamRecords;
-
     public const string CLIENT = 'client';
 
     public const string PROJECT = 'project';
@@ -50,7 +46,7 @@ final class TicketRequest extends FormRequest
             Ticket::PRIORITY => ['required', Rule::enum(TicketPriority::class)],
             self::CLIENT => ['nullable', 'string'],
             self::PROJECT => ['nullable', 'string'],
-            TicketQueue::FOREIGN_KEY => ['nullable', 'integer', Rule::exists(TicketQueue::TABLE, ColumnNames::ID)->where(Organization::FOREIGN_KEY, $this->context()->organization()->id)->where(ColumnNames::IS_ACTIVE, true)->whereNull(ColumnNames::DELETED_AT)],
+            TicketQueue::FOREIGN_KEY => ['nullable', 'integer', Rule::exists(TicketQueue::TABLE, ColumnNames::ID)->where(Organization::FOREIGN_KEY, $this->records()->organization()->id)->where(ColumnNames::IS_ACTIVE, true)->whereNull(ColumnNames::DELETED_AT)],
             Ticket::ASSIGNEE_ID => ['nullable', 'integer'],
             Ticket::REQUESTER_EMAIL => ['nullable', 'email', 'max:255'],
         ];
@@ -77,15 +73,15 @@ final class TicketRequest extends FormRequest
     {
         return [
             function (Validator $validator): void {
-                if ($this->clientIdFrom(self::CLIENT) === false) {
+                if ($this->records()->clientId($this->token(self::CLIENT)) === false) {
                     $validator->errors()->add(self::CLIENT, text('board::projects.client_unknown'));
                 }
 
-                if ($this->projectFrom(self::PROJECT) === false) {
+                if ($this->records()->project($this->token(self::PROJECT)) === false) {
                     $validator->errors()->add(self::PROJECT, text('board::tickets.project_unknown'));
                 }
 
-                if (! $this->inTeam(array_filter([$this->optionalId(Ticket::ASSIGNEE_ID)]))) {
+                if (! $this->records()->inTeam(array_filter([$this->optionalId(Ticket::ASSIGNEE_ID)]))) {
                     $validator->errors()->add(Ticket::ASSIGNEE_ID, text('board::projects.member_unknown'));
                 }
             },
@@ -94,8 +90,8 @@ final class TicketRequest extends FormRequest
 
     public function toTicketData(): TicketData
     {
-        $clientId = $this->clientIdFrom(self::CLIENT);
-        $project = $this->projectFrom(self::PROJECT);
+        $clientId = $this->records()->clientId($this->token(self::CLIENT));
+        $project = $this->records()->project($this->token(self::PROJECT));
 
         return new TicketData(
             subject: RequestInput::required($this, ColumnNames::NAME),

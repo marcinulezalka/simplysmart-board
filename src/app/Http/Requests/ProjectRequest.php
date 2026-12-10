@@ -13,11 +13,9 @@ declare(strict_types=1);
 
 namespace Simplysmart\Board\Http\Requests;
 
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 use Simplysmart\Board\Enums\ProjectStatus;
-use Simplysmart\Board\Http\Requests\Concerns\ResolvesTeamRecords;
 use Simplysmart\Board\Models\Project;
 use Simplysmart\Board\Models\ProjectStage;
 use Simplysmart\Board\Models\TicketQueue;
@@ -32,10 +30,8 @@ use Simplysmart\Polygon\Models\Organization;
  * kolejka zgłoszeń, zespół, opis. Klient i konta po tokenach / id sprawdzane w organizacji kontekstu. Przycisk „Zapisz szkic”
  * (`draft=1`) zapisuje projekt jako szkic, „Utwórz projekt” — w toku; zmiana istniejącego projektu bierze stan z pola.
  */
-final class ProjectRequest extends FormRequest
+final class ProjectRequest extends BoardFormRequest
 {
-    use ResolvesTeamRecords;
-
     public const string CLIENT = 'client';
 
     public const string MEMBERS = 'members';
@@ -57,7 +53,7 @@ final class ProjectRequest extends FormRequest
             self::CLIENT => ['nullable', 'string'],
             ProjectStage::FOREIGN_KEY => ['nullable', 'integer', Rule::exists(ProjectStage::TABLE, ColumnNames::ID)->whereNull(ColumnNames::DELETED_AT)],
             Project::MANAGER_ID => ['nullable', 'integer'],
-            TicketQueue::FOREIGN_KEY => ['nullable', 'integer', Rule::exists(TicketQueue::TABLE, ColumnNames::ID)->where(Organization::FOREIGN_KEY, $this->context()->organization()->id)->whereNull(ColumnNames::DELETED_AT)],
+            TicketQueue::FOREIGN_KEY => ['nullable', 'integer', Rule::exists(TicketQueue::TABLE, ColumnNames::ID)->where(Organization::FOREIGN_KEY, $this->records()->organization()->id)->whereNull(ColumnNames::DELETED_AT)],
             self::MEMBERS => ['array'],
             self::MEMBERS . '.*' => ['integer'],
             Project::STARTS_ON => ['nullable', 'date'],
@@ -90,11 +86,11 @@ final class ProjectRequest extends FormRequest
     {
         return [
             function (Validator $validator): void {
-                if ($this->clientIdFrom(self::CLIENT) === false) {
+                if ($this->records()->clientId($this->token(self::CLIENT)) === false) {
                     $validator->errors()->add(self::CLIENT, text('board::projects.client_unknown'));
                 }
 
-                if (! $this->inTeam([$this->integer(Project::MANAGER_ID), ...$this->memberIds()])) {
+                if (! $this->records()->inTeam([$this->integer(Project::MANAGER_ID), ...$this->memberIds()])) {
                     $validator->errors()->add(self::MEMBERS, text('board::projects.member_unknown'));
                 }
             },
@@ -103,7 +99,7 @@ final class ProjectRequest extends FormRequest
 
     public function toProjectData(ProjectStatus $fallbackStatus): ProjectData
     {
-        $clientId = $this->clientIdFrom(self::CLIENT);
+        $clientId = $this->records()->clientId($this->token(self::CLIENT));
 
         return new ProjectData(
             name: RequestInput::required($this, ColumnNames::NAME),

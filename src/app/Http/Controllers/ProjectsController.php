@@ -41,6 +41,9 @@ final readonly class ProjectsController
     public function __construct(
         private BoardContext $context,
         private ProjectList $projects,
+        private ContractorSearch $clients,
+        private QueueList $queues,
+        private TeamAccounts $team,
     ) {}
 
     public function index(Request $request): View
@@ -65,12 +68,12 @@ final readonly class ProjectsController
         return $this->saved($project, $project->status === ProjectStatus::Draft ? 'board::projects.saved_draft' : 'board::projects.created');
     }
 
-    public function show(string $project): View
+    public function show(string $project, TicketList $tickets): View
     {
         $model = $this->find($project);
         $model->load(['client', 'stage', 'manager', 'queue', 'members.account', 'milestones', 'notes.author']);
 
-        return view('board::projects.show', ['project' => $model, 'tickets' => app(TicketList::class)->ofProject($model)]);
+        return view('board::projects.show', ['project' => $model, 'tickets' => $tickets->ofProject($model)]);
     }
 
     public function edit(string $project): View
@@ -100,10 +103,10 @@ final readonly class ProjectsController
 
         return view('board::projects.form', [
             'project' => $project,
-            'clients' => app(ContractorSearch::class)->in($organization),
+            'clients' => $this->clients->in($organization),
             'stages' => ProjectStage::query()->where(ColumnNames::IS_ACTIVE, true)->orderBy(ColumnNames::SORT_ORDER)->get(),
-            'team' => app(TeamAccounts::class)->of($organization),
-            'queues' => app(QueueList::class)->in($organization),
+            'team' => $this->team->of($organization),
+            'queues' => $this->queues->in($organization),
         ]);
     }
 

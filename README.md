@@ -64,7 +64,7 @@ php artisan board:account:create anna@example.com "Anna Kowalska" --role=owner
 | `board_vault_entries` | `Models\VaultEntry` | wpis sejfu: projekt, rodzaj `Enums\VaultEntryKind`, login, adres, notatki, sekret zaszyfrowany kluczem sejfu (ukryty w serializacji) |
 | `board_vault_grants` | `Models\VaultGrant` | dostęp osoby do wpisu: podgląd albo edycja |
 | `board_vault_access_log` | `Models\VaultAccess` | dziennik dostępu (tylko dopisywanie): konto, zdarzenie `Enums\VaultAction`, IP, przeglądarka |
-| `board_mailboxes` | `Models\Mailbox` | skrzynka IMAP organizacji (jedna): host, port, szyfrowanie `Enums\MailEncryption`, login, hasło (cast `encrypted`), folder, kolejka nowych zgłoszeń, ostatnia synchronizacja i błąd |
+| `board_mailboxes` | `Models\Mailbox` | skrzynka IMAP organizacji (jedna): host, port, szyfrowanie `Enums\MailEncryption` polygonu (null — bez szyfrowania), login, hasło (cast `encrypted`), folder, kolejka nowych zgłoszeń, ostatnia synchronizacja i błąd |
 | `board_vault_links` | `Models\VaultLink` | link czasowy: skrót HMAC tokenu, ważność (do 24 h), chwila otwarcia |
 
 Termin SLA (`Tickets\SlaCalendar`): start plus czas rozwiązania kolejki; godziny kalendarzowe biegną całą dobę,

@@ -30,7 +30,7 @@ final readonly class VaultLinks
 {
     public const int MAX_HOURS = 24;
 
-    private const int TOKEN_LENGTH = 48;
+    public const int TOKEN_LENGTH = 48;
 
     public function __construct(
         private HmacKey $key,

@@ -13,12 +13,10 @@ declare(strict_types=1);
 
 namespace Simplysmart\Board\Http\Requests;
 
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 use Simplysmart\Board\Enums\VaultAccessLevel;
 use Simplysmart\Board\Enums\VaultEntryKind;
-use Simplysmart\Board\Http\Requests\Concerns\ResolvesTeamRecords;
 use Simplysmart\Board\Models\Project;
 use Simplysmart\Board\Models\VaultEntry;
 use Simplysmart\Board\Vault\VaultEntryData;
@@ -30,10 +28,8 @@ use Simplysmart\Polygon\Http\RequestInput;
  * zmianie zostawia zapisany), adres, notatki i dostępy osób zespołu (`grants[id konta] = view|edit`, puste — bez
  * dostępu).
  */
-final class VaultEntryRequest extends FormRequest
+final class VaultEntryRequest extends BoardFormRequest
 {
-    use ResolvesTeamRecords;
-
     public const string PROJECT = 'project';
 
     public const string GRANTS = 'grants';
@@ -77,11 +73,11 @@ final class VaultEntryRequest extends FormRequest
     {
         return [
             function (Validator $validator): void {
-                if ($this->filled(self::PROJECT) && ! $this->projectFrom(self::PROJECT) instanceof Project) {
+                if ($this->filled(self::PROJECT) && ! $this->records()->project($this->token(self::PROJECT)) instanceof Project) {
                     $validator->errors()->add(self::PROJECT, text('board::tickets.project_unknown'));
                 }
 
-                if (! $this->inTeam(array_keys($this->grants()))) {
+                if (! $this->records()->inTeam(array_keys($this->grants()))) {
                     $validator->errors()->add(self::GRANTS, text('board::projects.member_unknown'));
                 }
             },
@@ -90,7 +86,7 @@ final class VaultEntryRequest extends FormRequest
 
     public function toEntryData(): VaultEntryData
     {
-        $project = $this->projectFrom(self::PROJECT);
+        $project = $this->records()->project($this->token(self::PROJECT));
 
         return new VaultEntryData(
             name: RequestInput::required($this, ColumnNames::NAME),

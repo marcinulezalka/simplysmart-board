@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Simplysmart\Board\Models;
 
 use Carbon\CarbonImmutable;
-use Simplysmart\Board\Enums\MailEncryption;
+use Simplysmart\Polygon\Enums\MailEncryption;
 use Simplysmart\Board\Models\Relations\BelongsToQueue;
 use Simplysmart\Polygon\Models\DataModel;
 use Simplysmart\Polygon\Models\Organization;
@@ -22,14 +22,14 @@ use Simplysmart\Polygon\Models\Relations\BelongsToOrganization;
 
 /**
  * Skrzynka IMAP organizacji (`board_mailboxes`, jedna na organizację): host, port, szyfrowanie, login, hasło
- * (cast `encrypted`, ukryte w serializacji), folder, kolejka nowych zgłoszeń, ostatnia synchronizacja i ostatni błąd.
+ * (cast `encrypted`, ukryte w serializacji), szyfrowanie z enuma polygonu (null — bez szyfrowania), folder, kolejka nowych zgłoszeń, ostatnia synchronizacja i ostatni błąd.
  * Nazwą jest adres skrzynki.
  *
  * @property int $organization_id
  * @property int $queue_id
  * @property string $host
  * @property int $port
- * @property MailEncryption $encryption
+ * @property MailEncryption|null $encryption
  * @property string $username
  * @property string $password
  * @property string $folder
@@ -62,6 +62,12 @@ final class Mailbox extends DataModel
 
     public const string DEFAULT_FOLDER = 'INBOX';
 
+    /** Port IMAP po SSL/TLS (domyślny). */
+    public const int SSL_PORT = 993;
+
+    /** Najdłuższy zapisany komunikat błędu (`last_error`). */
+    public const int ERROR_LENGTH = 500;
+
     protected $table = self::TABLE;
 
     /**
@@ -72,7 +78,7 @@ final class Mailbox extends DataModel
     /**
      * @var array<string, mixed>
      */
-    protected $attributes = ['is_active' => true, self::ENCRYPTION => 'ssl', self::PORT => 993, self::FOLDER => self::DEFAULT_FOLDER];
+    protected $attributes = ['is_active' => true, self::ENCRYPTION => 'ssl', self::PORT => self::SSL_PORT, self::FOLDER => self::DEFAULT_FOLDER];
 
     /**
      * @return array<string, string>

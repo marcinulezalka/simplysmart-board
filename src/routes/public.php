@@ -14,6 +14,7 @@ declare(strict_types=1);
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Route;
 use Simplysmart\Board\Http\Controllers\VaultLinkController;
+use Simplysmart\Board\Vault\VaultLinks;
 use Simplysmart\Polygon\Zones\ZoneRedirects;
 
 /*
@@ -24,4 +25,4 @@ Route::get('/', fn(ZoneRedirects $redirects): RedirectResponse => redirect()->to
 /*
  * Link czasowy sejfu (Vault\VaultLinks): bez logowania, z limitem żądań; token tylko w adresie, w bazie skrót HMAC.
  */
-Route::get('vault-link/{token}', VaultLinkController::class)->name('vault.link')->where('token', '[A-Za-z0-9]{48}')->middleware('throttle:30,1');
+Route::get('vault-link/{token}', VaultLinkController::class)->name('vault.link')->where('token', '[A-Za-z0-9]{' . VaultLinks::TOKEN_LENGTH . '}')->middleware('throttle:30,1');

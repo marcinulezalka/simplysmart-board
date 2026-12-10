@@ -16,7 +16,6 @@ namespace Simplysmart\Board\Mail\Inbox;
 use Carbon\CarbonImmutable;
 use DateTimeInterface;
 use Simplysmart\Board\Contracts\MailboxClient;
-use Simplysmart\Board\Enums\MailEncryption;
 use Simplysmart\Board\Models\Mailbox;
 use Simplysmart\Polygon\Security\PublicHost;
 use Throwable;
@@ -94,7 +93,7 @@ final readonly class WebklexMailboxClient implements MailboxClient
         $client = (new ClientManager())->make([
             'host' => $mailbox->host,
             'port' => $mailbox->port,
-            'encryption' => $mailbox->encryption === MailEncryption::None ? false : $mailbox->encryption->value,
+            'encryption' => $mailbox->encryption === null ? false : $mailbox->encryption->value,
             'validate_cert' => true,
             'username' => $mailbox->username,
             'password' => $mailbox->password,

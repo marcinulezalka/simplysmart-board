@@ -13,9 +13,7 @@ declare(strict_types=1);
 
 namespace Simplysmart\Board\Http\Requests;
 
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Validator;
-use Simplysmart\Board\Http\Requests\Concerns\ResolvesTeamRecords;
 use Simplysmart\Board\Models\Project;
 use Simplysmart\Board\Models\TimeTask;
 use Simplysmart\Polygon\Http\RequestInput;
@@ -24,10 +22,8 @@ use Simplysmart\Polygon\Http\RequestInput;
  * Start licznika (monitoring na pulpicie, panel czasu): tytuł zadania i projekt organizacji (token). Bez tytułu —
  * „Podaj tytuł zadania”.
  */
-final class StartTimerRequest extends FormRequest
+final class StartTimerRequest extends BoardFormRequest
 {
-    use ResolvesTeamRecords;
-
     public const string TITLE = 'title';
 
     public const string PROJECT = 'project';
@@ -58,7 +54,7 @@ final class StartTimerRequest extends FormRequest
     {
         return [
             function (Validator $validator): void {
-                if ($this->filled(self::PROJECT) && ! $this->projectFrom(self::PROJECT) instanceof Project) {
+                if ($this->filled(self::PROJECT) && ! $this->records()->project($this->token(self::PROJECT)) instanceof Project) {
                     $validator->errors()->add(self::PROJECT, text('board::tickets.project_unknown'));
                 }
             },
@@ -72,7 +68,7 @@ final class StartTimerRequest extends FormRequest
 
     public function project(): Project
     {
-        $project = $this->projectFrom(self::PROJECT);
+        $project = $this->records()->project($this->token(self::PROJECT));
 
         return $project instanceof Project ? $project : throw new \LogicException('Projekt sprawdza walidacja.');
     }
