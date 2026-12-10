@@ -28,8 +28,7 @@ return [
     'sync_queued' => 'Sync queued.',
     'never' => 'not yet',
     'from_mail' => 'From mail (:count)',
-    'host_not_public' => 'The mailbox host is not a public address.',
-    'folder_missing' => 'The mailbox has no folder :folder.',
+    'archive_hint' => 'Archive folder (optional): imported messages are moved out of the mailbox into this folder so no second copy stays there. The folder is created if missing.',
     'no_subject' => '(no subject)',
     'empty_body' => '(empty message)',
     'state' => [

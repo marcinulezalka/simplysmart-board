@@ -20,8 +20,6 @@ use Simplysmart\Board\Console\Commands\GenerateVaultKey;
 use Simplysmart\Board\Console\Commands\ImportStartDataCommand;
 use Simplysmart\Board\Console\Commands\ReencryptVault;
 use Simplysmart\Board\Console\Commands\SyncMailboxes;
-use Simplysmart\Board\Contracts\MailboxClient;
-use Simplysmart\Board\Mail\Inbox\WebklexMailboxClient;
 use Simplysmart\Board\Database\Seeders\ProjectStageSeeder;
 use Simplysmart\Board\Support\BoardAssets;
 use Simplysmart\Polygon\Assets\PackageAssets;
@@ -49,8 +47,6 @@ final class BoardServiceProvider extends ZoneServiceProvider
         $this->callAfterResolving(InstallFiles::class, static fn(InstallFiles $files) => $files->add(self::ROOT . '/database/install/board.json'));
         $this->callAfterResolving(PackageAssets::class, static fn(PackageAssets $assets) => $assets->add(self::ZONE, BoardAssets::PUBLIC_PATH));
         $this->callAfterResolving(PackageSeeders::class, static fn(PackageSeeders $seeders) => $seeders->add(ProjectStageSeeder::class));
-
-        $this->app->bind(MailboxClient::class, WebklexMailboxClient::class);
 
         if ($this->app->runningInConsole()) {
             $this->commands([CreateBoardAccount::class, ImportStartDataCommand::class, GenerateVaultKey::class, ReencryptVault::class, SyncMailboxes::class]);

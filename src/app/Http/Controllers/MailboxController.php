@@ -16,11 +16,11 @@ namespace Simplysmart\Board\Http\Controllers;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Str;
-use Simplysmart\Board\Contracts\MailboxClient;
+use Simplysmart\Polygon\Contracts\ImapClient;
 use Simplysmart\Polygon\Enums\MailEncryption;
+use Simplysmart\Polygon\Mail\Imap\ImapUnavailable;
 use Simplysmart\Board\Http\Requests\MailboxRequest;
 use Simplysmart\Board\Jobs\SyncMailboxJob;
-use Simplysmart\Board\Mail\Inbox\MailboxUnavailable;
 use Simplysmart\Board\Models\Mailbox;
 use Simplysmart\Board\Queries\OrganizationMailbox;
 use Simplysmart\Board\Queries\QueueList;
@@ -47,7 +47,7 @@ final readonly class MailboxController
         return view('board::settings.mail', [
             'mailbox' => $mailbox,
             'queues' => $queues->in($this->context->organization()),
-            'encryptions' => MailEncryption::options(),
+            'encryptions' => MailEncryption::options(allowNone: false),
         ]);
     }
 
@@ -59,13 +59,13 @@ final readonly class MailboxController
         return redirect()->route($this->context->route('settings.mail.edit'))->with(StatusMessage::KEY, text('board::mail.saved'));
     }
 
-    public function test(MailboxClient $client): RedirectResponse
+    public function test(ImapClient $client): RedirectResponse
     {
         $mailbox = $this->mailbox() ?? throw new NotFoundHttpException();
 
         try {
-            $client->check($mailbox);
-        } catch (MailboxUnavailable $exception) {
+            $client->check($mailbox->imapSettings());
+        } catch (ImapUnavailable $exception) {
             $mailbox->forceFill([Mailbox::LAST_ERROR => Str::limit($exception->getMessage(), Mailbox::ERROR_LENGTH, '')])->save();
 
             return redirect()->route($this->context->route('settings.mail.edit'))->withErrors(['connection' => text('board::mail.test_failed', ['error' => $exception->getMessage()])]);

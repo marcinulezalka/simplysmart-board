@@ -65,7 +65,7 @@ php artisan board:account:create anna@example.com "Anna Kowalska" --role=owner
 | `board_vault_entries` | `Models\VaultEntry` | wpis sejfu: projekt, rodzaj `Enums\VaultEntryKind`, login, adres, notatki, sekret zaszyfrowany kluczem sejfu (ukryty w serializacji) |
 | `board_vault_grants` | `Models\VaultGrant` | dostęp osoby do wpisu: podgląd albo edycja |
 | `board_vault_access_log` | `Models\VaultAccess` | dziennik dostępu (tylko dopisywanie): konto, zdarzenie `Enums\VaultAction`, IP, przeglądarka |
-| `board_mailboxes` | `Models\Mailbox` | skrzynka IMAP organizacji (jedna): host, port, szyfrowanie `Enums\MailEncryption` polygonu (null — bez szyfrowania), login, hasło (cast `encrypted`), folder, kolejka nowych zgłoszeń, ostatnia synchronizacja i błąd |
+| `board_mailboxes` | `Models\Mailbox` | skrzynka IMAP organizacji (jedna): host, port, szyfrowanie `Enums\MailEncryption` polygonu (wymagane), login, hasło (cast `encrypted`), folder, opcjonalny folder archiwum, kolejka nowych zgłoszeń, ostatnia synchronizacja i błąd |
 | `board_vault_links` | `Models\VaultLink` | link czasowy: skrót HMAC tokenu, ważność (do 24 h), chwila otwarcia |
 
 Termin SLA (`Tickets\SlaCalendar`): start plus czas rozwiązania kolejki; godziny kalendarzowe biegną całą dobę,
@@ -97,9 +97,11 @@ Poczta (`Mail\Inbox\*`, ekran „Integracja poczty” w ustawieniach): `board:ma
 wiadomości od ostatniej synchronizacji z zakładką 24 h, a `Mail\Inbox\ImportIncomingMail` odrzuca maile już
 zaimportowane (`Message-ID`, bez niego skrót treści — unikalne `board_ticket_messages.message_id`). Odpowiedź trafia
 do wątku po `In-Reply-To` / `References` albo po `[ZG-n]` w temacie; inny mail otwiera zgłoszenie w kolejce skrzynki.
-Klient IMAP (`Contracts\MailboxClient`, domyślnie `Mail\Inbox\WebklexMailboxClient` na `webklex/php-imap` — czyste
-PHP, bez ext-imap) łączy się tylko z hostem publicznym (`Security\PublicHost` polygonu, przy zapisie i przed
-połączeniem), z weryfikacją certyfikatu, i nie oznacza wiadomości jako przeczytanych. Synchronizacja wymaga workera
+Klient IMAP to wspólny `Contracts\ImapClient` polygonu (DirectoryTree/ImapEngine, `Mailbox::imapSettings()`): tylko
+host publiczny (`Security\PublicHost`, przy zapisie i przed połączeniem), zawsze SSL albo STARTTLS z weryfikacją
+certyfikatu, HTML zamieniany na czysty tekst, bez oznaczania wiadomości jako przeczytanych i bez pobierania
+załączników. Treść wiadomości zgłoszeń (`board_ticket_messages.body`) jest szyfrowana w bazie (cast `encrypted`,
+`APP_KEY`); z folderem archiwum skrzynki przetworzone maile są przenoszone ze skrzynki. Synchronizacja wymaga workera
 kolejki (`polygon-cron` przy `QUEUE_CONNECTION=database`).
 
 Klient to kontrahent polygonu (bez własnej tabeli). Zapis: `Projects\SaveProject`, `Projects\ProjectMilestones`,

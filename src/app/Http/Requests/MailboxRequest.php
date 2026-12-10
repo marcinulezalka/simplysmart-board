@@ -41,10 +41,11 @@ final class MailboxRequest extends BoardFormRequest
         return [
             Mailbox::HOST => ['required', 'string', 'max:255', $this->container->make(PublicHost::class)],
             Mailbox::PORT => ['required', 'integer', 'min:1', 'max:65535'],
-            Mailbox::ENCRYPTION => ['nullable', Rule::enum(MailEncryption::class)],
+            Mailbox::ENCRYPTION => ['required', Rule::enum(MailEncryption::class)],
             Mailbox::USERNAME => ['required', 'string', 'max:255'],
             Mailbox::PASSWORD => [$hasMailbox ? 'nullable' : 'required', 'string', 'max:500'],
             Mailbox::FOLDER => ['required', 'string', 'max:100'],
+            Mailbox::ARCHIVE_FOLDER => ['nullable', 'string', 'max:100', 'different:' . Mailbox::FOLDER],
             self::QUEUE => ['required', 'string'],
             ColumnNames::IS_ACTIVE => ['boolean'],
         ];
@@ -63,6 +64,7 @@ final class MailboxRequest extends BoardFormRequest
             Mailbox::USERNAME => text_data($model, Mailbox::USERNAME),
             Mailbox::PASSWORD => text_data($model, Mailbox::PASSWORD),
             Mailbox::FOLDER => text_data($model, Mailbox::FOLDER),
+            Mailbox::ARCHIVE_FOLDER => text_data($model, Mailbox::ARCHIVE_FOLDER),
             self::QUEUE => text_data($model, TicketQueue::FOREIGN_KEY),
         ];
     }
@@ -95,6 +97,7 @@ final class MailboxRequest extends BoardFormRequest
             Mailbox::ENCRYPTION => MailEncryption::tryFrom($this->string(Mailbox::ENCRYPTION)->value()),
             Mailbox::USERNAME => $this->string(Mailbox::USERNAME)->trim()->value(),
             Mailbox::FOLDER => $this->string(Mailbox::FOLDER)->trim()->value(),
+            Mailbox::ARCHIVE_FOLDER => $this->string(Mailbox::ARCHIVE_FOLDER)->trim()->value() ?: null,
             TicketQueue::FOREIGN_KEY => $this->queue()?->id,
             ColumnNames::IS_ACTIVE => $this->boolean(ColumnNames::IS_ACTIVE),
         ];

@@ -55,6 +55,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
 
 ### Zmienione
 
+- Poczta na wspólnym kliencie IMAP polygonu (`Contracts\ImapClient`, DirectoryTree/ImapEngine) zamiast
+  `webklex/php-imap` (zależność usunięta): szyfrowanie skrzynki wymagane (bez opcji „bez szyfrowania”), certyfikat
+  zawsze weryfikowany, HTML maili zamieniany na czysty tekst. Treść wiadomości zgłoszeń szyfrowana w bazie (cast
+  `encrypted`, kolumna `mediumText`), nowy opcjonalny folder archiwum skrzynki (`archive_folder`) — przetworzone maile
+  są przenoszone ze skrzynki. Usunięte `Contracts\MailboxClient`, `Mail\Inbox\WebklexMailboxClient`, `IncomingMail`,
+  `MailboxUnavailable`.
 - Przegląd SOLID i DRY (etap 9): formularze strefy dziedziczą `Http\Requests\BoardFormRequest`, a tokeny klienta,
   projektu i kolejki oraz zespół sprawdza wstrzykiwany `Http\Requests\TeamRecords` (zamiast cechy
   `ResolvesTeamRecords`); skrzynkę organizacji czyta jedno zapytanie `Queries\OrganizationMailbox`; kontrolery

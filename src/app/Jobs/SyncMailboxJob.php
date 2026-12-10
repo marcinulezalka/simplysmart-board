@@ -16,9 +16,9 @@ namespace Simplysmart\Board\Jobs;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
-use Simplysmart\Board\Mail\Inbox\MailboxUnavailable;
 use Simplysmart\Board\Mail\Inbox\SyncMailbox;
 use Simplysmart\Board\Models\Mailbox;
+use Simplysmart\Polygon\Mail\Imap\ImapUnavailable;
 
 /**
  * Synchronizacja jednej skrzynki na kolejce (z cronu — `board:mail:sync` — albo z przycisku „Synchronizuj teraz”);
@@ -51,7 +51,7 @@ final class SyncMailboxJob implements ShouldQueue, ShouldBeUnique
 
         try {
             $sync->sync($mailbox);
-        } catch (MailboxUnavailable) {
+        } catch (ImapUnavailable) {
             return;
         }
     }

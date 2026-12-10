@@ -24,6 +24,7 @@ use Simplysmart\Board\Tickets\OpenTicket;
 use Simplysmart\Board\Tickets\TicketData;
 use Simplysmart\Board\Tickets\TicketThread;
 use Simplysmart\Board\Tickets\TicketWorkflow;
+use Simplysmart\Polygon\Mail\Imap\ImapMessage;
 use Simplysmart\Polygon\Models\Organization;
 
 /**
@@ -46,15 +47,15 @@ final readonly class ImportIncomingMail
     /**
      * @return TicketMessage|null Dopisana wiadomość; null — mail był już zaimportowany.
      */
-    public function import(Mailbox $mailbox, IncomingMail $mail): ?TicketMessage
+    public function import(Mailbox $mailbox, ImapMessage $mail): ?TicketMessage
     {
-        $key = $mail->key();
+        $key = self::key($mail);
 
         if (TicketMessage::query()->where(TicketMessage::MESSAGE_ID, $key)->exists()) {
             return null;
         }
 
-        $body = Str::limit(trim($mail->body) === '' ? text('board::mail.empty_body') : $mail->body, TicketMessage::BODY_MAX_LENGTH, '');
+        $body = Str::limit(trim($mail->text) === '' ? text('board::mail.empty_body') : $mail->text, TicketMessage::BODY_MAX_LENGTH, '');
 
         try {
             return $this->db->transaction(function () use ($mailbox, $mail, $key, $body): TicketMessage {
@@ -87,7 +88,7 @@ final readonly class ImportIncomingMail
     /**
      * Zgłoszenie organizacji skrzynki, na które odpowiada mail; null — nowy wątek.
      */
-    private function thread(Mailbox $mailbox, IncomingMail $mail): ?Ticket
+    private function thread(Mailbox $mailbox, ImapMessage $mail): ?Ticket
     {
         $ids = array_values(array_filter([$mail->inReplyTo, ...$mail->references]));
 
@@ -110,5 +111,14 @@ final readonly class ImportIncomingMail
         $query->where(Organization::FOREIGN_KEY, $mailbox->organization_id)->where(Ticket::NUMBER, (int) $match[1]);
 
         return $query->first();
+    }
+
+    /**
+     * Identyfikator do deduplikacji: `Message-ID`, a bez niego skrót nadawcy, chwili, tematu i treści — ten sam mail
+     * pobrany drugi raz daje ten sam identyfikator.
+     */
+    private static function key(ImapMessage $mail): string
+    {
+        return $mail->messageId ?? sha1($mail->fromEmail . '|' . $mail->sentAt?->toIso8601String() . '|' . $mail->subject . '|' . $mail->text) . '@board.import';
     }
 }

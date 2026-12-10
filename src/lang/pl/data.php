@@ -134,6 +134,7 @@ return [
         'username' => 'Login (adres skrzynki)',
         'password' => 'Hasło',
         'folder' => 'Folder',
+        'archive_folder' => 'Folder archiwum',
         'last_synced_at' => 'Ostatnia synchronizacja',
         'last_error' => 'Ostatni błąd',
     ],

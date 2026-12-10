@@ -134,6 +134,7 @@ return [
         'username' => 'Login (mailbox address)',
         'password' => 'Password',
         'folder' => 'Folder',
+        'archive_folder' => 'Archive folder',
         'last_synced_at' => 'Last sync',
         'last_error' => 'Last error',
     ],

@@ -20,7 +20,7 @@ use Simplysmart\Polygon\Models\DataModel;
 
 /**
  * Wiadomość wątku zgłoszenia (`board_ticket_messages`): kierunek (Enums\MessageDirection), autor z zespołu albo adres
- * nadawcy z zewnątrz, treść, `message_id` maila (unikalny — wątek odpowiedzi i idempotencja importu poczty w etapie 6)
+ * nadawcy z zewnątrz, treść (szyfrowana w bazie castem `encrypted` — APP_KEY), `message_id` maila (unikalny — wątek odpowiedzi i idempotencja importu poczty w etapie 6)
  * i chwila wysłania odpowiedzi mailem (null — niewysłana). `name` to początek treści.
  *
  * @property int $ticket_id
@@ -70,7 +70,7 @@ final class TicketMessage extends DataModel
             self::DIRECTION => MessageDirection::class,
             self::AUTHOR_ID => 'integer',
             self::SENDER_EMAIL => 'string',
-            self::BODY => 'string',
+            self::BODY => 'encrypted',
             self::MESSAGE_ID => 'string',
             self::SENT_AT => 'immutable_datetime',
         ];

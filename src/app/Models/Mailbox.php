@@ -15,6 +15,7 @@ namespace Simplysmart\Board\Models;
 
 use Carbon\CarbonImmutable;
 use Simplysmart\Polygon\Enums\MailEncryption;
+use Simplysmart\Polygon\Mail\Imap\ImapSettings;
 use Simplysmart\Board\Models\Relations\BelongsToQueue;
 use Simplysmart\Polygon\Models\DataModel;
 use Simplysmart\Polygon\Models\Organization;
@@ -22,7 +23,8 @@ use Simplysmart\Polygon\Models\Relations\BelongsToOrganization;
 
 /**
  * Skrzynka IMAP organizacji (`board_mailboxes`, jedna na organizację): host, port, szyfrowanie, login, hasło
- * (cast `encrypted`, ukryte w serializacji), szyfrowanie z enuma polygonu (null — bez szyfrowania), folder, kolejka nowych zgłoszeń, ostatnia synchronizacja i ostatni błąd.
+ * (cast `encrypted`, ukryte w serializacji), szyfrowanie z enuma polygonu (wymagane — klient IMAP polygonu nie łączy się bez niego), folder,
+ * katalog archiwum (opcjonalny: przetworzone wiadomości przenoszone tam ze skrzynki), kolejka nowych zgłoszeń, ostatnia synchronizacja i ostatni błąd.
  * Nazwą jest adres skrzynki.
  *
  * @property int $organization_id
@@ -33,6 +35,7 @@ use Simplysmart\Polygon\Models\Relations\BelongsToOrganization;
  * @property string $username
  * @property string $password
  * @property string $folder
+ * @property string|null $archive_folder
  * @property CarbonImmutable|null $last_synced_at
  * @property string|null $last_error
  * @property-read TicketQueue|null $queue
@@ -60,10 +63,7 @@ final class Mailbox extends DataModel
 
     public const string LAST_ERROR = 'last_error';
 
-    public const string DEFAULT_FOLDER = 'INBOX';
-
-    /** Port IMAP po SSL/TLS (domyślny). */
-    public const int SSL_PORT = 993;
+    public const string ARCHIVE_FOLDER = 'archive_folder';
 
     /** Najdłuższy zapisany komunikat błędu (`last_error`). */
     public const int ERROR_LENGTH = 500;
@@ -78,7 +78,15 @@ final class Mailbox extends DataModel
     /**
      * @var array<string, mixed>
      */
-    protected $attributes = ['is_active' => true, self::ENCRYPTION => 'ssl', self::PORT => self::SSL_PORT, self::FOLDER => self::DEFAULT_FOLDER];
+    protected $attributes = ['is_active' => true, self::ENCRYPTION => 'ssl', self::PORT => ImapSettings::SSL_PORT, self::FOLDER => ImapSettings::DEFAULT_FOLDER];
+
+    /**
+     * Dane połączenia dla Contracts\ImapClient polygonu.
+     */
+    public function imapSettings(): ImapSettings
+    {
+        return new ImapSettings($this->host, $this->port, $this->encryption, $this->username, $this->password, $this->folder);
+    }
 
     /**
      * @return array<string, string>
@@ -94,6 +102,7 @@ final class Mailbox extends DataModel
             self::USERNAME => 'string',
             self::PASSWORD => 'encrypted',
             self::FOLDER => 'string',
+            self::ARCHIVE_FOLDER => 'string',
             self::LAST_SYNCED_AT => 'immutable_datetime',
             self::LAST_ERROR => 'string',
         ];

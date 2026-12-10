@@ -17,18 +17,18 @@ use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
-use Simplysmart\Board\Contracts\MailboxClient;
 use Simplysmart\Board\Enums\MessageDirection;
 use Simplysmart\Board\Enums\TicketStatus;
 use Simplysmart\Board\Jobs\SyncMailboxJob;
-use Simplysmart\Board\Mail\Inbox\IncomingMail;
-use Simplysmart\Board\Mail\Inbox\MailboxUnavailable;
 use Simplysmart\Board\Mail\Inbox\SyncMailbox;
 use Simplysmart\Board\Models\Mailbox;
 use Simplysmart\Board\Models\Ticket;
 use Simplysmart\Board\Models\TicketMessage;
 use Simplysmart\Board\Models\TicketQueue;
 use Simplysmart\Board\Tests\Integration\BoardTestCase;
+use Simplysmart\Polygon\Contracts\ImapClient;
+use Simplysmart\Polygon\Mail\Imap\ImapMessage;
+use Simplysmart\Polygon\Mail\Imap\ImapUnavailable;
 
 /**
  * Integracja poczty (etap 6): import bez duplikatów, odpowiedzi w wątku (nagłówki i numer w temacie), stan
@@ -40,6 +40,8 @@ final class MailInboxTest extends BoardTestCase
 
     private TicketQueue $queue;
 
+    private static int $uid = 0;
+
     private FakeMailboxClient $client;
 
     protected function setUp(): void
@@ -49,13 +51,13 @@ final class MailInboxTest extends BoardTestCase
         $this->queue = new TicketQueue();
         $this->queue->forceFill(['organization_id' => $this->organization->id, 'name' => 'Poczta', 'source' => 'email', 'sla_resolve_minutes' => 480, 'sla_clock' => 'calendar'])->save();
         $this->client = new FakeMailboxClient();
-        $this->app->instance(MailboxClient::class, $this->client);
+        $this->app->instance(ImapClient::class, $this->client);
     }
 
     public function test_same_mail_synced_twice_opens_one_ticket(): void
     {
         $mailbox = $this->mailbox();
-        $this->client->mails = [new IncomingMail('abc@klient.pl', 'jan@klient.pl', 'Nie działa sklep', 'Proszę o pomoc.', CarbonImmutable::parse('2026-12-10 09:00'))];
+        $this->client->mails = [self::mail('abc@klient.pl', 'jan@klient.pl', 'Nie działa sklep', 'Proszę o pomoc.', CarbonImmutable::parse('2026-12-10 09:00'))];
 
         $this->assertSame(1, app(SyncMailbox::class)->sync($mailbox));
         $this->assertSame(0, app(SyncMailbox::class)->sync($mailbox));
@@ -72,7 +74,7 @@ final class MailInboxTest extends BoardTestCase
     public function test_reply_joins_thread_by_headers_or_number_and_reopens_ticket(): void
     {
         $mailbox = $this->mailbox();
-        $this->client->mails = [new IncomingMail('first@klient.pl', 'jan@klient.pl', 'Awaria', 'Treść')];
+        $this->client->mails = [self::mail('first@klient.pl', 'jan@klient.pl', 'Awaria', 'Treść')];
         app(SyncMailbox::class)->sync($mailbox);
         $ticket = Ticket::query()->sole();
         $ticket->forceFill(['status' => TicketStatus::Waiting])->save();
@@ -80,8 +82,8 @@ final class MailInboxTest extends BoardTestCase
         $outgoing->forceFill(['ticket_id' => $ticket->id, 'direction' => MessageDirection::Outgoing, 'body' => 'Sprawdzamy', 'name' => 'Sprawdzamy', 'message_id' => 'reply@board.test'])->save();
 
         $this->client->mails = [
-            new IncomingMail('second@klient.pl', 'jan@klient.pl', 'Re: Awaria', 'Dalej nie działa', inReplyTo: 'reply@board.test'),
-            new IncomingMail(null, 'anna@klient.pl', 'Re: [ZG-1] Awaria', 'Dopisuję się'),
+            self::mail('second@klient.pl', 'jan@klient.pl', 'Re: Awaria', 'Dalej nie działa', inReplyTo: 'reply@board.test'),
+            self::mail(null, 'anna@klient.pl', 'Re: [ZG-1] Awaria', 'Dopisuję się'),
         ];
         $this->assertSame(2, app(SyncMailbox::class)->sync($mailbox));
         $this->assertSame(0, app(SyncMailbox::class)->sync($mailbox));
@@ -89,6 +91,20 @@ final class MailInboxTest extends BoardTestCase
         $this->assertSame(1, Ticket::query()->count());
         $this->assertSame(TicketStatus::Open, $ticket->refresh()->status);
         $this->assertSame(4, TicketMessage::query()->count());
+    }
+
+    public function test_mail_body_is_encrypted_at_rest_and_processed_mail_goes_to_the_archive_folder(): void
+    {
+        $mailbox = $this->mailbox();
+        $mailbox->forceFill([Mailbox::ARCHIVE_FOLDER => 'Archiwum/Zgłoszenia'])->save();
+        $this->client->mails = [self::mail('tajne@klient.pl', 'jan@klient.pl', 'Hasło', 'Moje hasło to Lato2026')];
+
+        app(SyncMailbox::class)->sync($mailbox);
+
+        $message = TicketMessage::query()->sole();
+        $this->assertSame('Moje hasło to Lato2026', $message->body);
+        $this->assertStringNotContainsString('Lato2026', (string) DB::table(TicketMessage::TABLE)->value(TicketMessage::BODY));
+        $this->assertSame(['Archiwum/Zgłoszenia' => [$this->client->mails[0]->uid]], $this->client->moved);
     }
 
     public function test_failed_sync_keeps_error_on_mailbox(): void
@@ -99,7 +115,7 @@ final class MailInboxTest extends BoardTestCase
         try {
             app(SyncMailbox::class)->sync($mailbox);
             $this->fail('Synchronizacja nie zgłosiła błędu skrzynki.');
-        } catch (MailboxUnavailable) {
+        } catch (ImapUnavailable) {
             $this->assertSame('Logowanie odrzucone', $mailbox->refresh()->last_error);
             $this->assertNull($mailbox->last_synced_at);
         }
@@ -111,6 +127,7 @@ final class MailInboxTest extends BoardTestCase
         $form = ['host' => '127.0.0.1', 'port' => 993, 'encryption' => 'ssl', 'username' => 'zgloszenia@welcon.test', 'password' => 'haslo-imap', 'folder' => 'INBOX', 'queue' => $this->queue->token, 'is_active' => 1];
 
         $this->put(route('board.settings.mail.update'), $form)->assertSessionHasErrors('host');
+        $this->put(route('board.settings.mail.update'), [...$form, 'host' => self::PUBLIC_HOST, 'encryption' => ''])->assertSessionHasErrors('encryption');
         $this->put(route('board.settings.mail.update'), [...$form, 'host' => self::PUBLIC_HOST])->assertRedirect(route('board.settings.mail.edit'));
 
         $mailbox = Mailbox::query()->sole();
@@ -133,7 +150,7 @@ final class MailInboxTest extends BoardTestCase
     public function test_tickets_list_shows_new_tickets_from_mail_and_developer_cannot_configure(): void
     {
         $mailbox = $this->mailbox();
-        $this->client->mails = [new IncomingMail('abc@klient.pl', 'jan@klient.pl', 'Pytanie', 'Treść')];
+        $this->client->mails = [self::mail('abc@klient.pl', 'jan@klient.pl', 'Pytanie', 'Treść')];
         app(SyncMailbox::class)->sync($mailbox);
 
         $this->signInWithRole('developer');
@@ -150,6 +167,11 @@ final class MailInboxTest extends BoardTestCase
         $this->artisan('board:mail:sync')->assertSuccessful();
 
         Queue::assertPushed(SyncMailboxJob::class, static fn(SyncMailboxJob $job): bool => $job->mailboxId === $mailbox->id);
+    }
+
+    private static function mail(?string $messageId, string $from, string $subject, string $text, ?CarbonImmutable $sentAt = null, ?string $inReplyTo = null): ImapMessage
+    {
+        return new ImapMessage(++self::$uid, $messageId, $from, null, $subject, $text, $sentAt, inReplyTo: $inReplyTo);
     }
 
     private function mailbox(): Mailbox

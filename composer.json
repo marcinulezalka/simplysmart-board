@@ -26,8 +26,7 @@
     "require": {
         "php": "^8.4",
         "laravel/framework": "^13.0",
-        "simplysmart/polygon": "@dev",
-        "webklex/php-imap": "^6.2"
+        "simplysmart/polygon": "@dev"
     },
     "require-dev": {
         "laravel/pint": "^1.27",

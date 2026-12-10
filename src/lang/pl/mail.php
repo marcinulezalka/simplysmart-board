@@ -28,8 +28,7 @@ return [
     'sync_queued' => 'Synchronizacja dodana do kolejki.',
     'never' => 'jeszcze nie',
     'from_mail' => 'Z poczty (:count)',
-    'host_not_public' => 'Host skrzynki nie jest adresem publicznym.',
-    'folder_missing' => 'Brak folderu :folder w skrzynce.',
+    'archive_hint' => 'Folder archiwum (opcjonalny): po imporcie wiadomości są przenoszone ze skrzynki do tego folderu, żeby nie zostawała druga kopia. Folder powstanie sam, jeśli go nie ma.',
     'no_subject' => '(bez tematu)',
     'empty_body' => '(pusta wiadomość)',
     'state' => [
