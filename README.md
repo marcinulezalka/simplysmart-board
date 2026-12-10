@@ -84,6 +84,13 @@ znika z ekranu po 30 s. Link czasowy (`Vault\VaultLinks`) działa raz i najwyże
 tokenu. Zmiana klucza: `board:vault:key --force` (stary klucz do `BOARD_VAULT_PREVIOUS_KEY`), potem
 `board:vault:reencrypt`. Kopię klucza trzymaj poza serwerem — bez niej wpisów nie da się odzyskać.
 
+Import danych startowych (`board:import plik.csv --organization=<id albo nazwa> [--dry-run]`, `Import\ImportStartData`):
+jeden wiersz CSV (UTF-8, separator `;` albo `,`) to klient z opcjonalnym projektem; kolumny `client` (wymagana), `nip`,
+`email`, `phone`, `city`, `contact`, `project_code`, `project_name`, `status`, `starts_on`, `due_on` (RRRR-MM-DD),
+`budget`, `hourly_rate` (zł, np. `12 500,50`). Klienta szuka po NIP albo nazwie, projekt o istniejącym kodzie pomija,
+więc ponowny import nic nie dubluje; błędny wiersz albo `--dry-run` wycofuje cały plik. Haseł sejfu nie importuje się
+z pliku.
+
 Poczta (`Mail\Inbox\*`, ekran „Integracja poczty” w ustawieniach): `board:mail:sync` (cron co
 `BOARD_MAIL_SYNC_MINUTES`) i „Synchronizuj teraz” kolejkują `Jobs\SyncMailboxJob`; `Mail\Inbox\SyncMailbox` pobiera
 wiadomości od ostatniej synchronizacji z zakładką 24 h, a `Mail\Inbox\ImportIncomingMail` odrzuca maile już

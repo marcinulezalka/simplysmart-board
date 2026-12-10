@@ -46,3 +46,5 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
   i w cronie (`board:mail:sync`, `BOARD_MAIL_SYNC_MINUTES`), import maili bez duplikatów jako nowe zgłoszenia albo
   odpowiedzi w wątku (`In-Reply-To`, `References`, `[ZG-n]` w temacie; oczekujące i rozwiązane wraca do „w toku”),
   przycisk „Z poczty (n)” na liście zgłoszeń. Nowa tabela `board_mailboxes`, zależność `webklex/php-imap` ^6.2.
+- Import danych startowych (etap 7): `board:import` z pliku CSV — klienci (dopasowani po NIP albo nazwie) i projekty
+  (pomijane, gdy kod już jest), cały plik w jednej transakcji, `--dry-run` bez zapisu.
