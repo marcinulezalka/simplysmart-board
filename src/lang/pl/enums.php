@@ -63,4 +63,9 @@ return [
         'link_expired' => 'Link wygasły',
         'updated' => 'Zmiana wpisu',
     ],
+    'mail_encryption' => [
+        'ssl' => 'SSL/TLS',
+        'tls' => 'STARTTLS',
+        'none' => 'Bez szyfrowania',
+    ],
 ];

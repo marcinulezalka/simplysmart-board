@@ -15,9 +15,11 @@ namespace Simplysmart\Board\Queries;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use Simplysmart\Board\Enums\MessageDirection;
 use Simplysmart\Board\Enums\TicketStatus;
 use Simplysmart\Board\Models\Project;
 use Simplysmart\Board\Models\Ticket;
+use Simplysmart\Board\Models\TicketMessage;
 use Simplysmart\Polygon\Database\ColumnNames;
 use Simplysmart\Polygon\Models\Organization;
 
@@ -96,6 +98,18 @@ final readonly class TicketList
     /**
      * Liczba nierozwiązanych zgłoszeń organizacji (licznik paska bocznego i pulpitu).
      */
+    /**
+     * Nowe zgłoszenia z poczty (pierwsza wiadomość z nagłówkiem maila) — licznik przycisku „Z poczty (n)”.
+     */
+    public function newFromMailCount(Organization $organization): int
+    {
+        $query = Ticket::query();
+        $query->where(Organization::FOREIGN_KEY, $organization->id)->where(ColumnNames::STATUS, TicketStatus::New->value);
+        $query->whereHas('messages', static fn($messages) => $messages->where(TicketMessage::DIRECTION, MessageDirection::Incoming->value)->whereNotNull(TicketMessage::MESSAGE_ID));
+
+        return $query->count();
+    }
+
     public function unresolvedCount(Organization $organization): int
     {
         return $this->query($organization)->whereIn(ColumnNames::STATUS, array_column(TicketStatus::unresolved(), 'value'))->count();

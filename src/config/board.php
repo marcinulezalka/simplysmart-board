@@ -63,6 +63,16 @@ return [
     ],
 
     /*
+     * Poczta (etap 6): co ile minut cron kolejkuje synchronizację skrzynek IMAP (0 — bez harmonogramu, tylko przycisk
+     * „Synchronizuj teraz”), ile dni wstecz sięga pierwsza synchronizacja i ile wiadomości pobiera jedna.
+     */
+    'mail' => [
+        'sync_minutes' => env('BOARD_MAIL_SYNC_MINUTES', 5),
+        'initial_days' => env('BOARD_MAIL_INITIAL_DAYS', 7),
+        'batch' => env('BOARD_MAIL_BATCH', 100),
+    ],
+
+    /*
      * Czas pracy (etap 4): po ilu godzinach działający licznik zatrzymuje się sam (zapomniany licznik); czytany przez
      * `Repository::integer()`.
      */

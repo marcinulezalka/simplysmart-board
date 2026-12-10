@@ -20,7 +20,8 @@ use Simplysmart\Polygon\Database\ColumnNames;
 
 /**
  * Przejścia zgłoszenia: przypisanie osoby (nowe → w toku; zdjęcie osoby z nowego zostawia nowe), rozwiązanie
- * (z chwilą rozwiązania) i ponowne otwarcie (w toku, chwila rozwiązania znika, termin SLA zostaje).
+ * (z chwilą rozwiązania), ponowne otwarcie (w toku, chwila rozwiązania znika, termin SLA zostaje) i odpowiedź
+ * zgłaszającego mailem (oczekujące albo rozwiązane wraca do „w toku”, nowe zostaje nowe).
  */
 final readonly class TicketWorkflow
 {
@@ -48,6 +49,13 @@ final readonly class TicketWorkflow
     /**
      * Po wysłanej odpowiedzi: pierwsza odpowiedź zapisuje swoją chwilę, a otwarte zgłoszenie czeka na klienta.
      */
+    public function requesterReplied(Ticket $ticket): void
+    {
+        if ($ticket->status !== TicketStatus::New) {
+            $this->reopen($ticket);
+        }
+    }
+
     public function replied(Ticket $ticket, CarbonImmutable $at): void
     {
         $ticket->forceFill([

@@ -18,6 +18,7 @@ use Simplysmart\Board\Http\Controllers\DashboardController;
 use Simplysmart\Board\Http\Controllers\MilestonesController;
 use Simplysmart\Board\Http\Controllers\ProjectNotesController;
 use Simplysmart\Board\Http\Controllers\ProjectsController;
+use Simplysmart\Board\Http\Controllers\MailboxController;
 use Simplysmart\Board\Http\Controllers\QueuesController;
 use Simplysmart\Board\Http\Controllers\SettingsController;
 use Simplysmart\Board\Http\Controllers\TicketMessagesController;
@@ -75,6 +76,10 @@ Route::middleware(ZonePermission::middleware(BoardPermission::SettingsManage))->
     Route::post('settings/queues', [QueuesController::class, 'store'])->name('settings.queues.store');
     Route::get('settings/queues/{queue}/edit', [QueuesController::class, 'edit'])->name('settings.queues.edit');
     Route::put('settings/queues/{queue}', [QueuesController::class, 'update'])->name('settings.queues.update');
+    Route::get('settings/mail', [MailboxController::class, 'edit'])->name('settings.mail.edit');
+    Route::put('settings/mail', [MailboxController::class, 'update'])->name('settings.mail.update');
+    Route::post('settings/mail/test', [MailboxController::class, 'test'])->name('settings.mail.test')->middleware('throttle:10,1');
+    Route::post('settings/mail/sync', [MailboxController::class, 'sync'])->name('settings.mail.sync')->middleware('throttle:10,1');
 });
 
 Route::middleware(ZonePermission::middleware(BoardPermission::TimeTrack))->group(static function (): void {

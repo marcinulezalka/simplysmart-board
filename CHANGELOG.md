@@ -41,3 +41,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
   konta w modalu z ukryciem po 30 s i kopiowaniem, jednorazowe linki czasowe (do 24 h, skrót HMAC tokenu), dziennik
   dostępu tylko do dopisywania, karta „Zasady sejfu” w ustawieniach. Nowe tabele `board_vault_entries`,
   `board_vault_grants`, `board_vault_access_log`, `board_vault_links`; trasy `vault.*`.
+- Integracja poczty (etap 6): skrzynka IMAP organizacji (ekran „Integracja poczty”: host tylko publiczny, hasło
+  szyfrowane, kolejka nowych zgłoszeń, „Testuj połączenie”, „Synchronizuj teraz”), synchronizacja na kolejce
+  i w cronie (`board:mail:sync`, `BOARD_MAIL_SYNC_MINUTES`), import maili bez duplikatów jako nowe zgłoszenia albo
+  odpowiedzi w wątku (`In-Reply-To`, `References`, `[ZG-n]` w temacie; oczekujące i rozwiązane wraca do „w toku”),
+  przycisk „Z poczty (n)” na liście zgłoszeń. Nowa tabela `board_mailboxes`, zależność `webklex/php-imap` ^6.2.

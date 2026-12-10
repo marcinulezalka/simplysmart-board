@@ -19,7 +19,9 @@ use Illuminate\Http\Request;
 use Simplysmart\Board\Enums\TicketPriority;
 use Simplysmart\Board\Enums\TicketStatus;
 use Simplysmart\Board\Http\Requests\TicketRequest;
+use Simplysmart\Board\Models\Mailbox;
 use Simplysmart\Board\Models\Ticket;
+use Simplysmart\Polygon\Models\Organization;
 use Simplysmart\Board\Queries\ProjectList;
 use Simplysmart\Board\Queries\QueueList;
 use Simplysmart\Board\Queries\TeamAccounts;
@@ -46,9 +48,13 @@ final readonly class TicketsController
     {
         $status = TicketStatus::tryFrom($request->string(TicketStatus::PARAMETER)->value());
 
+        $organization = $this->context->organization();
+        $hasMailbox = Mailbox::query()->where(Organization::FOREIGN_KEY, $organization->id)->exists();
+
         return view('board::tickets.index', [
             'status' => $status,
-            'tickets' => $this->tickets->in($this->context->organization(), $status),
+            'tickets' => $this->tickets->in($organization, $status),
+            'fromMail' => $hasMailbox ? $this->tickets->newFromMailCount($organization) : null,
         ]);
     }
 

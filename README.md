@@ -31,6 +31,9 @@ php artisan board:account:create anna@example.com "Anna Kowalska" --role=owner
 | `BOARD_TIME_MAX_RUNNING_HOURS` | `10` | po ilu godzinach licznik czasu zatrzymuje się sam (etap 4) |
 | `BOARD_VAULT_KEY` | — | klucz sejfu (`base64:` + 32 bajty), zapisuje go `php artisan board:vault:key`; bez niego sejf nie zapisze ani nie odsłoni wpisu (etap 5) |
 | `BOARD_VAULT_PREVIOUS_KEY` | — | poprzedni klucz sejfu tylko na czas `board:vault:reencrypt` |
+| `BOARD_MAIL_SYNC_MINUTES` | `5` | co ile minut cron kolejkuje synchronizację skrzynek IMAP (`0` — tylko „Synchronizuj teraz”; etap 6) |
+| `BOARD_MAIL_INITIAL_DAYS` | `7` | ile dni wstecz sięga pierwsza synchronizacja skrzynki |
+| `BOARD_MAIL_BATCH` | `100` | najwięcej wiadomości w jednej synchronizacji |
 
 ## Wygląd
 
@@ -61,6 +64,7 @@ php artisan board:account:create anna@example.com "Anna Kowalska" --role=owner
 | `board_vault_entries` | `Models\VaultEntry` | wpis sejfu: projekt, rodzaj `Enums\VaultEntryKind`, login, adres, notatki, sekret zaszyfrowany kluczem sejfu (ukryty w serializacji) |
 | `board_vault_grants` | `Models\VaultGrant` | dostęp osoby do wpisu: podgląd albo edycja |
 | `board_vault_access_log` | `Models\VaultAccess` | dziennik dostępu (tylko dopisywanie): konto, zdarzenie `Enums\VaultAction`, IP, przeglądarka |
+| `board_mailboxes` | `Models\Mailbox` | skrzynka IMAP organizacji (jedna): host, port, szyfrowanie `Enums\MailEncryption`, login, hasło (cast `encrypted`), folder, kolejka nowych zgłoszeń, ostatnia synchronizacja i błąd |
 | `board_vault_links` | `Models\VaultLink` | link czasowy: skrót HMAC tokenu, ważność (do 24 h), chwila otwarcia |
 
 Termin SLA (`Tickets\SlaCalendar`): start plus czas rozwiązania kolejki; godziny kalendarzowe biegną całą dobę,
@@ -79,6 +83,16 @@ przez `PinVerifier` polygonu (limit prób i blokada konta), każda próba, kopia
 znika z ekranu po 30 s. Link czasowy (`Vault\VaultLinks`) działa raz i najwyżej 24 h, w bazie zostaje skrót HMAC
 tokenu. Zmiana klucza: `board:vault:key --force` (stary klucz do `BOARD_VAULT_PREVIOUS_KEY`), potem
 `board:vault:reencrypt`. Kopię klucza trzymaj poza serwerem — bez niej wpisów nie da się odzyskać.
+
+Poczta (`Mail\Inbox\*`, ekran „Integracja poczty” w ustawieniach): `board:mail:sync` (cron co
+`BOARD_MAIL_SYNC_MINUTES`) i „Synchronizuj teraz” kolejkują `Jobs\SyncMailboxJob`; `Mail\Inbox\SyncMailbox` pobiera
+wiadomości od ostatniej synchronizacji z zakładką 24 h, a `Mail\Inbox\ImportIncomingMail` odrzuca maile już
+zaimportowane (`Message-ID`, bez niego skrót treści — unikalne `board_ticket_messages.message_id`). Odpowiedź trafia
+do wątku po `In-Reply-To` / `References` albo po `[ZG-n]` w temacie; inny mail otwiera zgłoszenie w kolejce skrzynki.
+Klient IMAP (`Contracts\MailboxClient`, domyślnie `Mail\Inbox\WebklexMailboxClient` na `webklex/php-imap` — czyste
+PHP, bez ext-imap) łączy się tylko z hostem publicznym (`Security\PublicHost` polygonu, przy zapisie i przed
+połączeniem), z weryfikacją certyfikatu, i nie oznacza wiadomości jako przeczytanych. Synchronizacja wymaga workera
+kolejki (`polygon-cron` przy `QUEUE_CONNECTION=database`).
 
 Klient to kontrahent polygonu (bez własnej tabeli). Zapis: `Projects\SaveProject`, `Projects\ProjectMilestones`,
 `Projects\AddProjectNote`; odczyt: `Queries\ProjectList`, `Queries\TeamAccounts`. Testy ekranów dziedziczą

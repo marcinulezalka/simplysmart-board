@@ -65,7 +65,7 @@ final readonly class OpenTicket
                 ColumnNames::STATUS => $data->assigneeId === null ? TicketStatus::New : TicketStatus::Open,
             ])->save();
 
-            $this->thread->add($ticket, MessageDirection::Incoming, $data->body, $author, $data->requesterEmail);
+            $this->thread->add($ticket, MessageDirection::Incoming, $data->body, $author, $data->requesterEmail, $data->messageId);
 
             return $ticket;
         });

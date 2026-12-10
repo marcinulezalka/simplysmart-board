@@ -25,5 +25,6 @@ return [
         'board_time_segments' => 'wpis czasu pracy',
         'board_vault_entries' => 'wpis sejfu',
         'board_vault_grants' => 'dostęp do wpisu sejfu',
+        'board_mailboxes' => 'skrzynka poczty',
     ],
 ];

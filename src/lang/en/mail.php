@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * This file is part of simplysmart/board.
+ *
+ * Copyright (c) 2026 Marcin Ulezalka <marcin.ulezalka@simplysmart.pl>
+ *
+ * Licensed under the Simplysmart Restricted Source License 1.0.
+ * See the LICENSE file distributed with this source code.
+ */
+
+return [
+    'title' => 'Mail integration',
+    'lead' => 'The IMAP mailbox whose e-mails become tickets: new threads as tickets, replies in their threads.',
+    'mailbox' => 'IMAP mailbox',
+    'save' => 'Save mailbox',
+    'saved' => 'Mailbox saved.',
+    'active' => 'Sync the mailbox automatically',
+    'password_keep' => 'Leave the password empty to keep the saved one.',
+    'no_queues' => 'Add a ticket queue first — new e-mails go to the chosen queue.',
+    'queue_unknown' => 'Choose a queue of this organization.',
+    'test' => 'Test connection',
+    'test_ok' => 'The connection works.',
+    'test_failed' => 'No connection: :error',
+    'sync' => 'Sync now',
+    'sync_queued' => 'Sync queued.',
+    'never' => 'not yet',
+    'from_mail' => 'From mail (:count)',
+    'host_not_public' => 'The mailbox host is not a public address.',
+    'folder_missing' => 'The mailbox has no folder :folder.',
+    'no_subject' => '(no subject)',
+    'empty_body' => '(empty message)',
+    'state' => [
+        'connected' => 'Connected',
+        'error' => 'Error',
+        'new' => 'Not synced',
+    ],
+    'settings_card' => 'Mailbox :mailbox · last sync: :at',
+    'settings_none' => 'No mailbox — tickets are manual only.',
+    'configure' => 'Configure',
+];

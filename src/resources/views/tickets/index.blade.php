@@ -6,6 +6,9 @@ z uprawnieniem `tickets.manage`. Przycisk „Z poczty (n)” dochodzi w etapie 6
 @section('title', text('board::layout.sections.tickets.label'))
 
 @section('page-actions')
+    @if ($fromMail !== null)
+        <a class="bd-btn" href="{{ auth($zone)->user()?->can(\Simplysmart\Board\Enums\BoardPermission::SettingsManage->value) ? route($zone . '.settings.mail.edit') : route($zone . '.tickets.index', [\Simplysmart\Board\Enums\TicketStatus::PARAMETER => 'new']) }}"><x-board::icon :icon="\Simplysmart\Board\Enums\Icon::Mail" />{{ text('board::mail.from_mail', ['count' => $fromMail]) }}</a>
+    @endif
     @if (auth($zone)->user()?->can(\Simplysmart\Board\Enums\BoardPermission::TicketsManage->value))
         <a class="bd-btn bd-btn--primary" href="{{ route($zone . '.tickets.create') }}"><x-board::icon :icon="\Simplysmart\Board\Enums\Icon::Add" />{{ text('board::tickets.new') }}</a>
     @endif

@@ -17,7 +17,7 @@ use Simplysmart\Board\Enums\TicketPriority;
 
 /**
  * Dane nowego zgłoszenia (Http\Requests\TicketRequest → Tickets\OpenTicket): klient, projekt, kolejka i osoba jako id
- * sprawdzone w organizacji; treść to pierwsza wiadomość wątku.
+ * sprawdzone w organizacji; treść to pierwsza wiadomość wątku, `messageId` — nagłówek maila zgłoszenia z poczty.
  */
 final readonly class TicketData
 {
@@ -30,5 +30,6 @@ final readonly class TicketData
         public ?int $queueId = null,
         public ?int $assigneeId = null,
         public ?string $requesterEmail = null,
+        public ?string $messageId = null,
     ) {}
 }

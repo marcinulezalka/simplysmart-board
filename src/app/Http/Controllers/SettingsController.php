@@ -13,13 +13,15 @@ declare(strict_types=1);
 
 namespace Simplysmart\Board\Http\Controllers;
 
+use Simplysmart\Board\Models\Mailbox;
+use Simplysmart\Polygon\Models\Organization;
 use Illuminate\Contracts\View\View;
 use Simplysmart\Board\Queries\QueueList;
 use Simplysmart\Board\Support\BoardContext;
 
 /**
- * Ustawienia strefy (C12, uprawnienie `settings.manage`): karta „Zasady sejfu” i „Kolejki zgłoszeń” z nazwą, źródłem
- * i SLA. Integracja poczty dochodzi w etapie 6.
+ * Ustawienia strefy (C12, uprawnienie `settings.manage`): karta „Zasady sejfu”, „Integracja poczty” (skrzynka organizacji)
+ * i „Kolejki zgłoszeń” z nazwą, źródłem i SLA.
  */
 final readonly class SettingsController
 {
@@ -29,6 +31,11 @@ final readonly class SettingsController
 
     public function index(QueueList $queues): View
     {
-        return view('board::settings.index', ['queues' => $queues->all($this->context->organization())]);
+        $organization = $this->context->organization();
+
+        return view('board::settings.index', [
+            'queues' => $queues->all($organization),
+            'mailbox' => Mailbox::query()->where(Organization::FOREIGN_KEY, $organization->id)->first(),
+        ]);
     }
 }

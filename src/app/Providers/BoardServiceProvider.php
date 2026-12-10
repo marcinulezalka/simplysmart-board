@@ -13,10 +13,14 @@ declare(strict_types=1);
 
 namespace Simplysmart\Board\Providers;
 
+use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Config\Repository;
 use Simplysmart\Board\Console\Commands\CreateBoardAccount;
 use Simplysmart\Board\Console\Commands\GenerateVaultKey;
 use Simplysmart\Board\Console\Commands\ReencryptVault;
+use Simplysmart\Board\Console\Commands\SyncMailboxes;
+use Simplysmart\Board\Contracts\MailboxClient;
+use Simplysmart\Board\Mail\Inbox\WebklexMailboxClient;
 use Simplysmart\Board\Database\Seeders\ProjectStageSeeder;
 use Simplysmart\Board\Support\BoardAssets;
 use Simplysmart\Polygon\Assets\PackageAssets;
@@ -45,8 +49,17 @@ final class BoardServiceProvider extends ZoneServiceProvider
         $this->callAfterResolving(PackageAssets::class, static fn(PackageAssets $assets) => $assets->add(self::ZONE, BoardAssets::PUBLIC_PATH));
         $this->callAfterResolving(PackageSeeders::class, static fn(PackageSeeders $seeders) => $seeders->add(ProjectStageSeeder::class));
 
+        $this->app->bind(MailboxClient::class, WebklexMailboxClient::class);
+
         if ($this->app->runningInConsole()) {
-            $this->commands([CreateBoardAccount::class, GenerateVaultKey::class, ReencryptVault::class]);
+            $this->commands([CreateBoardAccount::class, GenerateVaultKey::class, ReencryptVault::class, SyncMailboxes::class]);
+            $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
+                $minutes = $this->app->make(Repository::class)->integer(self::ZONE . '.mail.sync_minutes', 0);
+
+                if ($minutes > 0) {
+                    $schedule->command(SyncMailboxes::class)->cron('*/' . min($minutes, 59) . ' * * * *')->withoutOverlapping();
+                }
+            });
         }
     }
 

@@ -25,5 +25,6 @@ return [
         'board_time_segments' => 'time entry',
         'board_vault_entries' => 'vault entry',
         'board_vault_grants' => 'vault entry access',
+        'board_mailboxes' => 'mailbox',
     ],
 ];

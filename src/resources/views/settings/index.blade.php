@@ -1,5 +1,5 @@
 {{-- Ustawienia strefy (C12): karta „Zasady sejfu” (każda zasada włączona na stałe) i karta „Kolejki zgłoszeń” — nazwa, źródło, SLA (pierwsza odpowiedź / rozwiązanie, zegar),
-stan; „Nowa kolejka”. Integracja poczty dochodzi w etapie 6. --}}
+stan; „Nowa kolejka”. karta „Integracja poczty” (skrzynka i ostatnia synchronizacja, → C11). --}}
 @extends('board::layouts.app')
 @php($zone = \Simplysmart\Board\Providers\BoardServiceProvider::ZONE)
 @php($model = 'board::' . \Simplysmart\Board\Models\TicketQueue::class)
@@ -15,6 +15,14 @@ stan; „Nowa kolejka”. Integracja poczty dochodzi w etapie 6. --}}
                 <li class="bd-list__item"><span class="bd-list__text">{{ $rule }}</span><span class="bd-badge bd-badge--success">{{ text('board::vault.rules.on') }}</span></li>
             @endforeach
         </ul>
+    </section>
+
+    <section class="bd-card" aria-labelledby="mail-title">
+        <div class="bd-card__header">
+            <h2 class="bd-card__title" id="mail-title">{{ text('board::mail.title') }}</h2>
+            <a class="bd-btn" href="{{ route($zone . '.settings.mail.edit') }}"><x-board::icon :icon="\Simplysmart\Board\Enums\Icon::Mail" />{{ text('board::mail.configure') }}</a>
+        </div>
+        <p class="bd-text">{{ $mailbox === null ? text('board::mail.settings_none') : text('board::mail.settings_card', ['mailbox' => $mailbox->username, 'at' => $mailbox->last_synced_at === null ? text('board::mail.never') : local_date($mailbox->last_synced_at, 'LLL')]) }}</p>
     </section>
 
     <section class="bd-card bd-card--flush" aria-labelledby="queues-title">
