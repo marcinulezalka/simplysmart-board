@@ -30,4 +30,10 @@ final class BoardAssets
         'resources/scss/board/wcag-contrast/theme.scss',
         'resources/js/board.js',
     ];
+
+    /** @var list<string> Landing na wejściu do strefy: własny ciemny motyw i zachowanie (fazy, schemat, kalkulator, formularz). */
+    public const array LANDING = [
+        'resources/scss/landing.scss',
+        'resources/js/landing.js',
+    ];
 }

@@ -17,19 +17,23 @@ use Illuminate\Config\Repository;
 use Illuminate\Contracts\Auth\Factory as AuthFactory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Simplysmart\Board\Landing\LandingContent;
-use Simplysmart\Board\Landing\LandingOffer;
+use Simplysmart\Board\Landing\MatchForm;
+use Simplysmart\Board\Landing\RbhPricing;
 use Simplysmart\Board\Providers\BoardServiceProvider;
 use Simplysmart\Board\Providers\ClientPortalServiceProvider;
+use Simplysmart\Polygon\Enums\LegalDocumentType;
 use Simplysmart\Polygon\Queries\Legal\LegalDocumentVersions;
 use Simplysmart\Polygon\Zones\ZoneRedirects;
 
 /**
- * Wejście do strefy (`/board` albo `/` przy pustym BOARD_SLUG — strona główna wdrożenia): gość widzi landing sprzedażowy
- * (problemy, usługi, współpraca, cennik tokenów z Landing\LandingOffer, FAQ) z wejściem do portalu klienta (strefa
- * `board_client`), kontaktem sprzedaży (mailto: na `board.landing.contact_email`, pusty — MAIL_FROM_ADDRESS), dyskretnym
- * logowaniem zespołu i opublikowanymi dokumentami prawnymi polygonu; zalogowany członek zespołu — jak dotąd jego strona
- * startowa (Zones\ZoneRedirects::entry()). Nazwa firmy z APP_NAME, opis z `BOARD_LANDING_TAGLINE`.
+ * Wejście do strefy (`/board` albo `/` przy pustym BOARD_SLUG — strona główna wdrożenia): gość widzi landing welcon
+ * (hero z kapsułą faz, schemat przepływu, dług technologiczny i bezpieczeństwo, kalkulator RBH z Landing\RbhPricing,
+ * partnerzy, formularz dopasowania — Http\Controllers\LandingMatchController) z wejściem do portalu klienta (strefa
+ * `board_client`), dyskretnym logowaniem zespołu i opublikowanymi dokumentami prawnymi polygonu; zalogowany członek
+ * zespołu — jak dotąd jego strona startowa (Zones\ZoneRedirects::entry()). Opis pod nagłówkiem z `BOARD_LANDING_TAGLINE`.
  */
 final readonly class LandingController
 {
@@ -38,42 +42,74 @@ final readonly class LandingController
         private ZoneRedirects $redirects,
         private LegalDocumentVersions $legal,
         private Repository $config,
-        private LandingOffer $offer,
+        private RbhPricing $pricing,
     ) {}
 
-    public function __invoke(): View|RedirectResponse
+    public function __invoke(Request $request): View|RedirectResponse
     {
         if ($this->auth->guard(BoardServiceProvider::ZONE)->check()) {
             return redirect()->to($this->redirects->entry());
         }
 
         $tagline = $this->config->string('board.landing.tagline', '');
+        $packages = $this->pricing->packages();
+        $result = $request->session()->get(LandingMatchController::SESSION_KEY);
+        $legalDocuments = $this->legal->publishedTypes();
+        $amount = static fn(int $value): string => text('board::landing.amount', ['amount' => local_number($value)]);
+        $tiers = LandingContent::PACKAGE_TIERS;
+        $tierKey = static fn(int $tier): string => $tiers[min($tier, count($tiers) - 1)];
+        $steps = [];
 
-        return view('board::landing', [
-            'tagline' => $tagline !== '' ? $tagline : text('board::landing.hero.lead', ['name' => $this->config->string('app.name', '')]),
-            'portalRoute' => ClientPortalServiceProvider::ZONE . '.home',
-            'teamRoute' => BoardServiceProvider::ZONE . '.auth.login',
-            'legalDocuments' => $this->legal->publishedTypes(),
-            'demoUrl' => $this->mailto(text('board::landing.contact.demo_subject')),
-            'orderUrl' => fn(string $plan): string => $this->mailto(text('board::landing.contact.order_subject', ['plan' => text('board::landing.plans.' . $plan . '.name')])),
-            'offer' => $this->offer,
-            'nav' => LandingContent::NAV,
-            'problems' => LandingContent::PROBLEMS,
-            'services' => LandingContent::SERVICES,
-            'steps' => LandingContent::STEPS,
-            'faq' => LandingContent::FAQ,
-        ]);
-    }
-
-    /** Odnośnik mailto: do kontaktu sprzedaży z tematem wiadomości. */
-    private function mailto(string $subject): string
-    {
-        $email = $this->config->get('board.landing.contact_email');
-
-        if (! is_string($email) || $email === '') {
-            $email = $this->config->get('mail.from.address');
+        foreach ($this->pricing->calculatorSteps() as $budget => $step) {
+            $steps[$budget] = [
+                'budget' => $amount($budget),
+                'rate' => $amount($step['rate']),
+                'hours' => text('board::landing.calculator.hours_value', ['hours' => local_number($step['hours'])]),
+                'scope' => text('board::landing.packages.' . $tierKey($step['tier']) . '.scope'),
+            ];
         }
 
-        return 'mailto:' . (is_string($email) ? $email : '') . '?subject=' . rawurlencode($subject);
+        $packageCards = [];
+
+        foreach ($packages as $index => $budget) {
+            $packageCards[] = [
+                'tier' => $tierKey($index),
+                'number' => sprintf('%02d', $index + 1),
+                'budget' => $budget,
+                'rate' => $this->pricing->rateFor($budget),
+                'hours' => $this->pricing->hoursFor($budget),
+                'featured' => $index === LandingContent::FEATURED_TIER,
+                'lowest' => $this->pricing->rateFor($budget) === $this->pricing->rateMin(),
+            ];
+        }
+
+        return view('board::landing', [
+            'tagline' => $tagline,
+            'portalRoute' => ClientPortalServiceProvider::ZONE . '.home',
+            'teamRoute' => BoardServiceProvider::ZONE . '.auth.login',
+            'matchRoute' => BoardServiceProvider::ZONE . '.landing.match',
+            'matchAnchor' => LandingMatchController::ANCHOR,
+            'legalDocuments' => $legalDocuments,
+            'privacyPublished' => in_array(LegalDocumentType::Privacy, $legalDocuments, true),
+            'cookiesPublished' => in_array(LegalDocumentType::Cookies, $legalDocuments, true),
+            'pricing' => $this->pricing,
+            'packages' => $packages,
+            'packagesText' => Arr::join(array_map($amount, $packages), ', ', text('board::landing.list_last')),
+            'packagesShort' => implode(' / ', array_map(static fn(int $budget): string => intdiv($budget, 1000) . 'k', $packages)),
+            'amount' => $amount,
+            'calculatorSteps' => $steps,
+            'packageCards' => $packageCards,
+            'cooperationUrl' => LandingContent::COOPERATION_URL,
+            'calculatorStart' => $packages[intdiv(count($packages), 2)] ?? 0,
+            'matchResult' => is_array($result) ? $result : null,
+            'matchOpen' => is_array($result) || $request->session()->has('errors'),
+            'form' => MatchForm::class,
+            'nav' => LandingContent::NAV,
+            'phases' => LandingContent::PHASES,
+            'metrics' => LandingContent::METRICS,
+            'flow' => LandingContent::FLOW,
+            'cyber' => LandingContent::CYBER,
+            'partners' => LandingContent::PARTNERS,
+        ]);
     }
 }

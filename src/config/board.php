@@ -64,21 +64,21 @@ return [
     ],
 
     /*
-     * Landing sprzedażowy na wejściu do strefy (`/` przy pustym BOARD_SLUG, Http\Controllers\LandingController): opis pod
-     * nagłówkiem (pusty — tekst `board::landing.hero.lead`), adres kontaktu sprzedaży dla „Umów prezentację” i „Zamów”
-     * (pusty — MAIL_FROM_ADDRESS), cennik tokenów (Landing\LandingOffer: 1 token = 1 minuta pracy, cena netto w zł,
-     * pakiety: klucz tekstów `board::landing.plans.<klucz>` => liczba tokenów) i koszt etatu do porównania (zł/mies.).
+     * Landing na wejściu do strefy (`/` przy pustym BOARD_SLUG, Http\Controllers\LandingController): opis pod nagłówkiem
+     * (pusty — tekst `board::landing.hero.lead`), adres, na który trafia formularz dopasowania (pusty —
+     * MAIL_FROM_ADDRESS), i cennik RBH (Landing\RbhPricing): pakiety budżetu startowego w zł netto, stawka za RBH
+     * malejąca od `rate_max` (najmniejszy pakiet) do `rate_min` (największy), krok i górna granica suwaka kalkulatora.
      */
     'landing' => [
         'tagline' => env('BOARD_LANDING_TAGLINE', ''),
         'contact_email' => env('BOARD_LANDING_CONTACT_EMAIL', ''),
-        'token_price' => env('BOARD_TOKEN_PRICE', '2.50'),
-        'plans' => [
-            'starter' => 120,
-            'pro' => 240,
+        'rbh' => [
+            'packages' => [5000, 10000, 15000],
+            'rate_min' => env('BOARD_RBH_RATE_MIN', 200),
+            'rate_max' => env('BOARD_RBH_RATE_MAX', 260),
+            'step' => 500,
+            'calculator_max' => 30000,
         ],
-        'featured_plan' => 'pro',
-        'comparison_monthly_cost' => 12000,
     ],
 
     /*

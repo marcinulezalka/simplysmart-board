@@ -6,12 +6,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
 
 ### Dodane
 
-- Landing sprzedażowy na wejściu do strefy (strona główna przy pustym `BOARD_SLUG`), w motywie Fluent 2: nagłówek
-  z kotwicami sekcji, wejściem do strefy klienta i „Umów prezentację”, sekcje problemów, usług, kroków współpracy,
-  cennika tokenów (Starter, Pro, Business; ceny liczone z `BOARD_TOKEN_PRICE`), FAQ i wezwania do kontaktu, stopka
-  z dokumentami prawnymi i dyskretnym „Logowaniem zespołu”. Kontakt i zamówienie pakietu otwierają wiadomość e-mail
-  na `BOARD_LANDING_CONTACT_EMAIL` (pusty — `MAIL_FROM_ADDRESS`); strona jest indeksowana, pozostałe ekrany strefy
-  mają nadal `noindex`. Zalogowany członek zespołu trafia jak dotąd na swoją stronę startową.
+- Landing welcon na wejściu do strefy (strona główna przy pustym `BOARD_SLUG`) w osobnym ciemnym motywie (obsydian
+  i neonowa limonka, bez arkuszy Fluent 2): hero z kartą „Rdzeń inżynieryjny” (kapsuła z fazami planowanie, omówienie,
+  wdrożenie), schemat przepływu z wyborem etapu, sekcja „Kasujemy dług i zabezpieczamy” z przełącznikiem stanu
+  przed i po wdrożeniu (klawisz ctrl), karty pakietów 5 000, 10 000 i 15 000 zł z kalkulatorem RBH do 30 000 zł
+  (stawka od `BOARD_RBH_RATE_MAX` do `BOARD_RBH_RATE_MIN` za RBH, rekomendowany zakres), partnerzy simplysmart,
+  polygon, dhosting.pl (kod rabatowy) i tpay, „Zaloguj” do strefy klienta i dyskretne „Logowanie zespołu”. Stopka
+  linkuje opublikowane polityki prywatności i cookies, a pasek zgody na cookies polygonu ma okno ustawień kategorii
+  i odsyła do ustawień przeglądarki. Formularz dopasowania (okno modalne, bez JS sekcja) z przyciskami opcji
+  z ikonami, suwakiem liczby użytkowników 1–100+ i pytaniem o opisane i stosowane procesy działania ocenia zgłoszenie (pozytywne dopasowanie z pakietem, budżet poniżej progu albo brak dopasowania), pokazuje wynik
+  i wysyła zgłoszenie mailem na `BOARD_LANDING_CONTACT_EMAIL` (pusty — `MAIL_FROM_ADDRESS`), z limitem żądań, zgodą
+  na kontakt i pułapką na boty. Landing jest indeksowany; zalogowany członek zespołu trafia jak dotąd na swoją stronę
+  startową.
 - Szkielet paczki (etap 0): strefa zespołu `board` na mechanizmie stref polygon (`BOARD_SLUG`), logowanie kodem
   z e-maila i PIN-em (ekrany polygonu do etapu 1), komenda `board:account:create`, role `owner`, `manager`,
   `developer`, `support` z uprawnieniami w pliku instalacji, pulpit zastępczy, testy integracyjne strefy.

@@ -50,18 +50,22 @@ enum Icon: string
     case Stop = 'stop-20-regular';
     case Delete = 'delete-20-regular';
     case Copy = 'copy-20-regular';
-    case Warning = 'warning-20-regular';
-    case PlugDisconnected = 'plug-disconnected-20-regular';
-    case Question = 'question-circle-20-regular';
-    case Headset = 'headset-20-regular';
-    case Code = 'code-20-regular';
-    case Wrench = 'wrench-20-regular';
-    case PlugConnected = 'plug-connected-20-regular';
-    case Lightbulb = 'lightbulb-20-regular';
-    case Gauge = 'gauge-20-regular';
-    case Calendar = 'calendar-20-regular';
-    case Cart = 'cart-20-regular';
     case ArrowRight = 'arrow-right-20-regular';
+    case Calculator = 'calculator-20-regular';
+    case Flowchart = 'flowchart-20-regular';
+    case TaskList = 'task-list-ltr-20-regular';
+    case Warning = 'warning-20-regular';
+    case People = 'people-team-20-regular';
+    case Wrench = 'wrench-20-regular';
+    case Headset = 'headset-20-regular';
+    case ShieldError = 'shield-error-20-regular';
+    case Shield = 'shield-20-regular';
+    case ShieldCheck = 'shield-checkmark-20-regular';
+    case ShieldLock = 'shield-lock-20-regular';
+    case CalendarCheck = 'calendar-checkmark-20-regular';
+    case Flash = 'flash-20-regular';
+    case Wallet = 'wallet-20-regular';
+    case Cookie = 'cookies-20-regular';
 
     /** Prefiks zestawu Iconify. */
     public const string SET = 'fluent';

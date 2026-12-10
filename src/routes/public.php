@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
 use Simplysmart\Board\Http\Controllers\LandingController;
+use Simplysmart\Board\Http\Controllers\LandingMatchController;
 use Simplysmart\Board\Http\Controllers\VaultLinkController;
 use Simplysmart\Board\Vault\VaultLinks;
 
@@ -21,6 +22,11 @@ use Simplysmart\Board\Vault\VaultLinks;
  * i logowaniem zespołu.
  */
 Route::get('/', LandingController::class)->name('home');
+
+/*
+ * Formularz dopasowania z landingu: mail do zespołu i wynik oceny w sesji; limit żądań, pułapka na boty w formularzu.
+ */
+Route::post('dopasowanie', LandingMatchController::class)->name('landing.match')->middleware('throttle:5,1');
 
 /*
  * Link czasowy sejfu (Vault\VaultLinks): bez logowania, z limitem żądań; token tylko w adresie, w bazie skrót HMAC.

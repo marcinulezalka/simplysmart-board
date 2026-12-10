@@ -13,41 +13,53 @@ declare(strict_types=1);
 
 namespace Simplysmart\Board\Landing;
 
-use Simplysmart\Board\Enums\Icon;
-
 /**
- * Sekcje treści landingu sprzedażowego (widok `board::landing`): klucze tekstów `board::landing.<sekcja>.<klucz>.*`
- * w kolejności wyświetlania, z ikoną tam, gdzie sekcja ją pokazuje.
+ * Sekcje treści landingu (widok `board::landing`): klucze tekstów `board::landing.<sekcja>.<klucz>.*` w kolejności
+ * wyświetlania i dane rysunków (wypełnienie kapsuły faz, węzły schematu przepływu).
  */
 final class LandingContent
 {
-    /** Problemy klienta: klucz => ikona. */
-    public const array PROBLEMS = [
-        'downtime' => Icon::Warning,
-        'integration' => Icon::PlugDisconnected,
-        'contact' => Icon::Question,
-    ];
-
-    /** Usługi: klucz => ikona. */
-    public const array SERVICES = [
-        'helpdesk' => Icon::Headset,
-        'development' => Icon::Code,
-        'improvements' => Icon::Wrench,
-        'integrations' => Icon::PlugConnected,
-        'consulting' => Icon::Lightbulb,
-        'audits' => Icon::Gauge,
-    ];
-
-    /** Kroki współpracy. */
-    public const array STEPS = ['tokens', 'request', 'settlement'];
-
-    /** Pytania FAQ. */
-    public const array FAQ = ['tokens', 'change', 'start', 'projects', 'technologies'];
-
     /** Kotwice nawigacji nagłówka: klucz tekstu `board::landing.nav.*` => id sekcji. */
     public const array NAV = [
-        'services' => 'uslugi',
-        'pricing' => 'cennik',
-        'faq' => 'faq',
+        'architecture' => 'architektura',
+        'cyber' => 'dlug-cyber',
+        'calculator' => 'tokeny-kalkulator',
+        'partners' => 'partnerzy',
     ];
+
+    /** Fazy kapsuły w hero: klucz => górna krawędź wypełnienia w układzie SVG (20 — pełna, 260 — pusta). */
+    public const array PHASES = [
+        'planning' => 165,
+        'discussion' => 98,
+        'deployment' => 20,
+    ];
+
+    /** Metryki pod przyciskami hero. */
+    public const array METRICS = ['rate', 'reaction', 'support'];
+
+    /** Węzły schematu przepływu w kolejności etapów. */
+    public const array FLOW = ['planning', 'tokens', 'deployment', 'security', 'support'];
+
+    /** Opisy pakietów cennika w kolejności pakietów z Landing\RbhPricing (nadmiarowe pakiety biorą ostatni). */
+    public const array PACKAGE_TIERS = ['start', 'popular', 'lowest'];
+
+    /** Liczba punktów opisu każdego pakietu (`board::landing.packages.<poziom>.features.<n>`). */
+    public const int PACKAGE_FEATURES = 3;
+
+    /** Pozycja wyróżnionego pakietu (ramka i główny przycisk). */
+    public const int FEATURED_TIER = 1;
+
+    /** Wiersze porównania „przed / po” w sekcji długu technologicznego i bezpieczeństwa. */
+    public const array CYBER = ['debt', 'traps', 'reaction', 'model'];
+
+    /** Partnerzy: klucz tekstów => adres strony (null — bez odnośnika). */
+    public const array PARTNERS = [
+        'simplysmart' => 'https://simplysmart.pl',
+        'polygon' => null,
+        'dhosting' => 'https://dhosting.pl',
+        'tpay' => 'https://tpay.com',
+    ];
+
+    /** Strona partnera kooperacyjnego w opisie sekcji partnerów. */
+    public const string COOPERATION_URL = 'https://simplysmart.pl';
 }

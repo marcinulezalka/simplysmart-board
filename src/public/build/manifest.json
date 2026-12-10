@@ -17,8 +17,14 @@
     "src": "resources/js/board.js",
     "isEntry": true
   },
+  "resources/js/landing.js": {
+    "file": "assets/landing-CySHyvlk.js",
+    "name": "landing",
+    "src": "resources/js/landing.js",
+    "isEntry": true
+  },
   "resources/scss/app.scss": {
-    "file": "assets/app-C5XZQBhg.css",
+    "file": "assets/app-rO1J3rS5.css",
     "name": "app",
     "names": [
       "app.css"
@@ -56,6 +62,15 @@
       "theme.css"
     ],
     "src": "resources/scss/board/wcag/theme.scss",
+    "isEntry": true
+  },
+  "resources/scss/landing.scss": {
+    "file": "assets/landing-CRnCBAGz.css",
+    "name": "landing",
+    "names": [
+      "landing.css"
+    ],
+    "src": "resources/scss/landing.scss",
     "isEntry": true
   }
 }
