@@ -11,30 +11,54 @@ declare(strict_types=1);
  * See the LICENSE file distributed with this source code.
  */
 
+use Simplysmart\Board\Models\BoardAccount;
+
 /*
- * Strefa zespołu `board` na mechanizmie stref polygon (docs/strefy.md paczki polygon). Etap 0: ekrany logowania, konta
- * i maile z widoków polygonu; w etapie 1 zastąpią je widoki w motywie Fluent 2 paczki. BOARD_SLUG pusty (`BOARD_SLUG=`)
- * — strefa bez segmentu URL, tylko na środowisku, które ma board w katalogu głównym domeny; domyślnie `board`.
+ * Strefa zespołu `board` na mechanizmie stref polygon (docs/strefy.md paczki polygon): ekrany logowania i blokady
+ * w motywie Fluent 2 paczki, strona bezpieczeństwa konta i maile z polygonu. BOARD_SLUG pusty (`BOARD_SLUG=`) — strefa
+ * bez segmentu URL, na środowisku, które ma board w katalogu głównym domeny; domyślnie `board`.
  */
 return [
 
     'zone' => [
         'name' => 'board',
         'slug' => env('BOARD_SLUG', 'board'),
-        'model' => Simplysmart\Board\Models\BoardAccount::class,
+        'model' => BoardAccount::class,
         'texts' => 'board',
         'views' => [
-            'login' => 'polygon::auth.login',
-            'code' => 'polygon::auth.code',
-            'pin_setup' => 'polygon::auth.pin-setup',
-            'pin' => 'polygon::auth.pin',
-            'forgot_pin' => 'polygon::auth.forgot-pin',
-            'unlock' => 'polygon::account.unlock',
+            'login' => 'board::auth.login',
+            'code' => 'board::auth.code',
+            'pin_setup' => 'board::auth.pin-setup',
+            'pin' => 'board::auth.pin',
+            'forgot_pin' => 'board::auth.forgot-pin',
+            'unlock' => 'board::account.unlock',
             'security' => 'polygon::account.security',
         ],
         'mail' => [
             'views' => 'polygon::mail',
         ],
+    ],
+
+    /*
+     * Godziny pracy zespołu (HH:MM, dni ISO 1 = poniedziałek … 7 = niedziela) — liczenie SLA w trybie godzin pracy
+     * (etap 3) i domyślny zegar SLA nowej kolejki: `calendar` (godziny kalendarzowe, 24/7) albo `business`.
+     */
+    'work_hours' => [
+        'start' => env('BOARD_WORK_HOURS_START', '08:00'),
+        'end' => env('BOARD_WORK_HOURS_END', '16:00'),
+        'days' => env('BOARD_WORK_DAYS', '1,2,3,4,5'),
+    ],
+
+    'sla' => [
+        'default_clock' => env('BOARD_SLA_DEFAULT_CLOCK', 'business'),
+    ],
+
+    /*
+     * Czas pracy (etap 4): po ilu godzinach działający licznik zatrzymuje się sam (zapomniany licznik); czytany przez
+     * `Repository::integer()`.
+     */
+    'time' => [
+        'max_running_hours' => env('BOARD_TIME_MAX_RUNNING_HOURS', 10),
     ],
 
 ];

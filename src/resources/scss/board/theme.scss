@@ -1,0 +1,222 @@
+// Motyw strefy `board` — Fluent 2 (webLightTheme / webDarkTheme): tokeny kolorów, cieni, odstępów, zaokrągleń, obrysów
+// i typografii z design systemu „Fluent 2” (tokens.json) z prefiksem paczki `--bd-` (polygon docs/assety.md → „Prefiks
+// paczki”). Kroje: Segoe UI z systemu, a gdzie go nie ma — Selawik (OFL, resources/fonts/selawik/LICENSE.txt), metrycznie
+// zgodny zamiennik hostowany w paczce. Rozmiary tekstu w rem, więc skalują się z `data-font-size`. Tryby WCAG:
+// wcag/theme.scss i wcag-contrast/theme.scss.
+
+@mixin light {
+    color-scheme: light;
+    --bd-color-neutral-foreground1: #242424;
+    --bd-color-neutral-foreground2: #424242;
+    --bd-color-neutral-foreground3: #616161;
+    --bd-color-neutral-foreground4: #707070;
+    --bd-color-neutral-foreground-disabled: #bdbdbd;
+    --bd-color-neutral-foreground-on-brand: #ffffff;
+    --bd-color-neutral-foreground-inverted: #ffffff;
+    --bd-color-brand-foreground1: #0f6cbd;
+    --bd-color-brand-foreground2: #115ea3;
+    --bd-color-brand-foreground-link: #115ea3;
+    --bd-color-brand-foreground-link-hover: #0e4775;
+    --bd-color-neutral-background1: #ffffff;
+    --bd-color-neutral-background1-hover: #f5f5f5;
+    --bd-color-neutral-background1-pressed: #e0e0e0;
+    --bd-color-neutral-background1-selected: #ebebeb;
+    --bd-color-neutral-background2: #fafafa;
+    --bd-color-neutral-background3: #f5f5f5;
+    --bd-color-neutral-background4: #f0f0f0;
+    --bd-color-neutral-background5: #ebebeb;
+    --bd-color-neutral-background6: #e6e6e6;
+    --bd-color-neutral-background-inverted: #292929;
+    --bd-color-neutral-background-disabled: #f0f0f0;
+    --bd-color-subtle-background-hover: #f5f5f5;
+    --bd-color-subtle-background-pressed: #e0e0e0;
+    --bd-color-brand-background: #0f6cbd;
+    --bd-color-brand-background-hover: #115ea3;
+    --bd-color-brand-background-pressed: #0c3b5e;
+    --bd-color-brand-background-selected: #0f548c;
+    --bd-color-brand-background2: #ebf3fc;
+    --bd-color-compound-brand-stroke: #0f6cbd;
+    --bd-color-compound-brand-background: #0f6cbd;
+    --bd-color-neutral-stroke1: #d1d1d1;
+    --bd-color-neutral-stroke1-hover: #c7c7c7;
+    --bd-color-neutral-stroke1-pressed: #b3b3b3;
+    --bd-color-neutral-stroke2: #e0e0e0;
+    --bd-color-neutral-stroke3: #f0f0f0;
+    --bd-color-neutral-stroke-accessible: #616161;
+    --bd-color-neutral-stroke-disabled: #e0e0e0;
+    --bd-color-stroke-focus1: #ffffff;
+    --bd-color-stroke-focus2: #000000;
+    --bd-color-neutral-shadow-ambient: rgba(0,0,0,0.12);
+    --bd-color-neutral-shadow-key: rgba(0,0,0,0.14);
+    --bd-color-background-overlay: rgba(0,0,0,0.4);
+    --bd-color-status-danger-background1: #fdf3f4;
+    --bd-color-status-danger-background3: #c50f1f;
+    --bd-color-status-danger-foreground1: #b10e1c;
+    --bd-color-status-danger-border1: #eeacb2;
+    --bd-color-status-danger-border2: #c50f1f;
+    --bd-color-status-success-background1: #f1faf1;
+    --bd-color-status-success-background3: #107c10;
+    --bd-color-status-success-foreground1: #0e700e;
+    --bd-color-status-success-border1: #9fd89f;
+    --bd-color-status-warning-background1: #fff9f5;
+    --bd-color-status-warning-background3: #f7630c;
+    --bd-color-status-warning-foreground1: #bc4b09;
+    --bd-color-status-warning-border1: #fdcfb4;
+    --bd-shadow2: 0 0 2px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.14);
+    --bd-shadow4: 0 0 2px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.14);
+    --bd-shadow8: 0 0 2px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.14);
+    --bd-shadow16: 0 0 2px rgba(0,0,0,0.12), 0 8px 16px rgba(0,0,0,0.14);
+    --bd-shadow28: 0 0 8px rgba(0,0,0,0.12), 0 14px 28px rgba(0,0,0,0.14);
+    --bd-shadow64: 0 0 8px rgba(0,0,0,0.12), 0 32px 64px rgba(0,0,0,0.14);
+}
+
+@mixin dark {
+    color-scheme: dark;
+    --bd-color-neutral-foreground1: #ffffff;
+    --bd-color-neutral-foreground2: #d6d6d6;
+    --bd-color-neutral-foreground3: #adadad;
+    --bd-color-neutral-foreground4: #999999;
+    --bd-color-neutral-foreground-disabled: #5c5c5c;
+    --bd-color-neutral-foreground-on-brand: #ffffff;
+    --bd-color-neutral-foreground-inverted: #242424;
+    --bd-color-brand-foreground1: #479ef5;
+    --bd-color-brand-foreground2: #62abf5;
+    --bd-color-brand-foreground-link: #479ef5;
+    --bd-color-brand-foreground-link-hover: #62abf5;
+    --bd-color-neutral-background1: #292929;
+    --bd-color-neutral-background1-hover: #3d3d3d;
+    --bd-color-neutral-background1-pressed: #1f1f1f;
+    --bd-color-neutral-background1-selected: #383838;
+    --bd-color-neutral-background2: #1f1f1f;
+    --bd-color-neutral-background3: #141414;
+    --bd-color-neutral-background4: #0a0a0a;
+    --bd-color-neutral-background5: #000000;
+    --bd-color-neutral-background6: #333333;
+    --bd-color-neutral-background-inverted: #ffffff;
+    --bd-color-neutral-background-disabled: #141414;
+    --bd-color-subtle-background-hover: #383838;
+    --bd-color-subtle-background-pressed: #2e2e2e;
+    --bd-color-brand-background: #115ea3;
+    --bd-color-brand-background-hover: #0f6cbd;
+    --bd-color-brand-background-pressed: #0c3b5e;
+    --bd-color-brand-background-selected: #0f548c;
+    --bd-color-brand-background2: #082338;
+    --bd-color-compound-brand-stroke: #479ef5;
+    --bd-color-compound-brand-background: #479ef5;
+    --bd-color-neutral-stroke1: #666666;
+    --bd-color-neutral-stroke1-hover: #757575;
+    --bd-color-neutral-stroke1-pressed: #6b6b6b;
+    --bd-color-neutral-stroke2: #525252;
+    --bd-color-neutral-stroke3: #3d3d3d;
+    --bd-color-neutral-stroke-accessible: #adadad;
+    --bd-color-neutral-stroke-disabled: #424242;
+    --bd-color-stroke-focus1: #000000;
+    --bd-color-stroke-focus2: #ffffff;
+    --bd-color-neutral-shadow-ambient: rgba(0,0,0,0.24);
+    --bd-color-neutral-shadow-key: rgba(0,0,0,0.28);
+    --bd-color-background-overlay: rgba(0,0,0,0.5);
+    --bd-color-status-danger-background1: #3b0509;
+    --bd-color-status-danger-background3: #c50f1f;
+    --bd-color-status-danger-foreground1: #e37d80;
+    --bd-color-status-danger-border1: #c50f1f;
+    --bd-color-status-danger-border2: #dc626d;
+    --bd-color-status-success-background1: #052505;
+    --bd-color-status-success-background3: #107c10;
+    --bd-color-status-success-foreground1: #54b054;
+    --bd-color-status-success-border1: #107c10;
+    --bd-color-status-warning-background1: #4a1e04;
+    --bd-color-status-warning-background3: #f7630c;
+    --bd-color-status-warning-foreground1: #faa06b;
+    --bd-color-status-warning-border1: #f7630c;
+    --bd-shadow2: 0 0 2px rgba(0,0,0,0.24), 0 1px 2px rgba(0,0,0,0.28);
+    --bd-shadow4: 0 0 2px rgba(0,0,0,0.24), 0 2px 4px rgba(0,0,0,0.28);
+    --bd-shadow8: 0 0 2px rgba(0,0,0,0.24), 0 4px 8px rgba(0,0,0,0.28);
+    --bd-shadow16: 0 0 2px rgba(0,0,0,0.24), 0 8px 16px rgba(0,0,0,0.28);
+    --bd-shadow28: 0 0 8px rgba(0,0,0,0.24), 0 14px 28px rgba(0,0,0,0.28);
+    --bd-shadow64: 0 0 8px rgba(0,0,0,0.24), 0 32px 64px rgba(0,0,0,0.28);
+}
+
+@mixin base {
+    --bd-font-base: 'Segoe UI Variable Text', 'Segoe UI', selawik, -apple-system, blinkmacsystemfont, roboto, 'Helvetica Neue', sans-serif;
+    --bd-font-display: 'Segoe UI Variable Display', 'Segoe UI', selawik, -apple-system, blinkmacsystemfont, roboto, 'Helvetica Neue', sans-serif;
+    --bd-font-mono: consolas, 'Cascadia Mono', 'Courier New', monospace;
+    --bd-duration-fast: 120ms;
+    --bd-sidebar-width: 16.5rem;
+    --bd-navbar-height: 3.75rem;
+    --bd-spacing-none: 0px;
+    --bd-spacing-xxs: 2px;
+    --bd-spacing-xs: 4px;
+    --bd-spacing-s-nudge: 6px;
+    --bd-spacing-s: 8px;
+    --bd-spacing-m-nudge: 10px;
+    --bd-spacing-m: 12px;
+    --bd-spacing-l: 16px;
+    --bd-spacing-xl: 20px;
+    --bd-spacing-xxl: 24px;
+    --bd-spacing-xxxl: 32px;
+    --bd-border-radius-none: 0px;
+    --bd-border-radius-small: 2px;
+    --bd-border-radius-medium: 4px;
+    --bd-border-radius-large: 6px;
+    --bd-border-radius-x-large: 8px;
+    --bd-border-radius-circular: 10000px;
+    --bd-stroke-width-thin: 1px;
+    --bd-stroke-width-thick: 2px;
+    --bd-stroke-width-thicker: 3px;
+    --bd-stroke-width-thickest: 4px;
+    --bd-type-display: 600 4.25rem/5.75rem var(--bd-font-display);
+    --bd-type-large-title: 600 2.5rem/3.25rem var(--bd-font-display);
+    --bd-type-title1: 600 2rem/2.5rem var(--bd-font-display);
+    --bd-type-title2: 600 1.75rem/2.25rem var(--bd-font-display);
+    --bd-type-title3: 600 1.5rem/2rem var(--bd-font-display);
+    --bd-type-subtitle1: 600 1.25rem/1.75rem var(--bd-font-base);
+    --bd-type-subtitle2: 600 1rem/1.375rem var(--bd-font-base);
+    --bd-type-subtitle2-stronger: 700 1rem/1.375rem var(--bd-font-base);
+    --bd-type-body2: 400 1rem/1.375rem var(--bd-font-base);
+    --bd-type-body1: 400 0.875rem/1.25rem var(--bd-font-base);
+    --bd-type-body1-strong: 600 0.875rem/1.25rem var(--bd-font-base);
+    --bd-type-body1-stronger: 700 0.875rem/1.25rem var(--bd-font-base);
+    --bd-type-caption1: 400 0.75rem/1rem var(--bd-font-base);
+    --bd-type-caption1-strong: 600 0.75rem/1rem var(--bd-font-base);
+    --bd-type-caption2: 400 0.625rem/0.875rem var(--bd-font-base);
+    --bd-type-caption2-strong: 600 0.625rem/0.875rem var(--bd-font-base);
+    --bd-type-code: 400 0.875rem/1.25rem var(--bd-font-base);
+}
+
+:root {
+    @include base;
+    @include light;
+}
+
+:root[data-theme='dark'] { @include dark; }
+
+@media (prefers-color-scheme: dark) {
+    :root[data-theme='auto'] { @include dark; }
+}
+
+:root[data-font-size='aa'] { font-size: 112.5%; }
+:root[data-font-size='aaa'] { font-size: 131.25%; }
+
+@font-face {
+    font-family: Selawik;
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../../fonts/selawik/selawik-regular.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: Selawik;
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../../fonts/selawik/selawik-semibold.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: Selawik;
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../../fonts/selawik/selawik-bold.woff2') format('woff2');
+}

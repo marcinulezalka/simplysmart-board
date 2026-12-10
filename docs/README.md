@@ -5,7 +5,7 @@ Plan i decyzje: dokument „Plan przeniesienia Wellserwis Core do paczki board�
 | Etap | Zakres | Stan |
 | --- | --- | --- |
 | 0 | szkielet, strefa `board`, role, logowanie | gotowy |
-| 1 | motyw Fluent 2, layout (pasek boczny, navbar), ekrany logowania, toasty | — |
+| 1 | motyw Fluent 2, layout (pasek boczny, navbar), ekrany logowania | gotowy |
 | 2 | klienci (kontrahenci polygonu) i projekty | — |
 | 3 | zgłoszenia, kolejki, SLA (godziny kalendarzowe albo godziny pracy) | — |
 | 4 | czas pracy: zadania, segmenty, licznik, widok zespołu | — |

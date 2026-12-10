@@ -12,9 +12,24 @@ declare(strict_types=1);
  */
 
 return [
+    'skip' => 'Przejdź do treści',
+    'navigation' => 'Nawigacja',
+    'breadcrumb' => 'Ścieżka',
+    'sign_out' => 'Wyloguj',
+    'groups' => [
+        'work' => 'Praca',
+        'zones' => 'Strefy',
+    ],
+    'sections' => [
+        'dashboard' => ['label' => 'Pulpit', 'description' => 'Start pracy zespołu.'],
+        'projects' => ['label' => 'Projekty', 'description' => 'Projekty klientów, etapy i kamienie milowe.'],
+        'tickets' => ['label' => 'Zgłoszenia', 'description' => 'Zgłoszenia klientów z terminami SLA.'],
+        'time' => ['label' => 'Czas pracy', 'description' => 'Zadania, licznik i zestawienia czasu.'],
+        'clients' => ['label' => 'Klienci', 'description' => 'Firmy i osoby kontaktowe.'],
+        'vault' => ['label' => 'Menedżer haseł', 'description' => 'Szyfrowany sejf dostępów.'],
+        'settings' => ['label' => 'Ustawienia', 'description' => 'Role, zasady sejfu i integracja poczty.'],
+    ],
     'dashboard' => [
-        'title' => 'Pulpit',
         'lead' => 'Tu pojawią się projekty, zgłoszenia, czas pracy i sejf haseł.',
     ],
-    'sign_out' => 'Wyloguj',
 ];

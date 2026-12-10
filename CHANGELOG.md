@@ -9,3 +9,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
 - Szkielet paczki (etap 0): strefa zespołu `board` na mechanizmie stref polygon (`BOARD_SLUG`), logowanie kodem
   z e-maila i PIN-em (ekrany polygonu do etapu 1), komenda `board:account:create`, role `owner`, `manager`,
   `developer`, `support` z uprawnieniami w pliku instalacji, pulpit zastępczy, testy integracyjne strefy.
+- Motyw Fluent 2 strefy (etap 1): tokeny jasny i ciemny z design systemu Fluent 2, tryby WCAG (AA) i WCAG duży kontrast
+  (AAA), skalowanie tekstu, krój Selawik (OFL) jako zamiennik Segoe UI, ikony Fluent UI składane na serwerze
+  (`Enums\Icon`, `<x-board::icon>`), własne ekrany logowania kodem, PIN-u, resetu PIN-u i blokady ekranu, powłoka
+  aplikacji z paskiem bocznym (`Navigation\BoardNavigation`), navbarem i pulpitem z kafelkami sekcji.
+- Ustawienia godzin pracy (`BOARD_WORK_HOURS_START`, `BOARD_WORK_HOURS_END`, `BOARD_WORK_DAYS`), domyślnego zegara SLA
+  (`BOARD_SLA_DEFAULT_CLOCK`) i limitu działania licznika czasu (`BOARD_TIME_MAX_RUNNING_HOURS`).

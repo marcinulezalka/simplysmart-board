@@ -12,9 +12,24 @@ declare(strict_types=1);
  */
 
 return [
+    'skip' => 'Skip to content',
+    'navigation' => 'Navigation',
+    'breadcrumb' => 'Breadcrumb',
+    'sign_out' => 'Sign out',
+    'groups' => [
+        'work' => 'Work',
+        'zones' => 'Zones',
+    ],
+    'sections' => [
+        'dashboard' => ['label' => 'Dashboard', 'description' => 'Team start page.'],
+        'projects' => ['label' => 'Projects', 'description' => 'Client projects, stages and milestones.'],
+        'tickets' => ['label' => 'Tickets', 'description' => 'Client tickets with SLA deadlines.'],
+        'time' => ['label' => 'Time tracking', 'description' => 'Tasks, timer and time reports.'],
+        'clients' => ['label' => 'Clients', 'description' => 'Companies and contact people.'],
+        'vault' => ['label' => 'Password manager', 'description' => 'Encrypted credentials vault.'],
+        'settings' => ['label' => 'Settings', 'description' => 'Roles, vault rules and mail integration.'],
+    ],
     'dashboard' => [
-        'title' => 'Dashboard',
         'lead' => 'Projects, tickets, time tracking and the password vault will appear here.',
     ],
-    'sign_out' => 'Sign out',
 ];

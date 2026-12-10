@@ -1,10 +1,11 @@
 # simplysmart/board
 
 Zarządzanie pracą zespołu na rdzeniu `simplysmart/polygon`: projekty klientów, zgłoszenia z SLA, czas pracy, sejf haseł
-i integracja poczty (strefa `board`). Wygląd: Fluent 2 (od etapu 1).
+i integracja poczty (strefa `board`). Wygląd: Fluent 2 (tokeny jasny/ciemny i dwa tryby WCAG, krój Segoe UI
+z zamiennikiem Selawik, ikony Fluent UI), układ: pasek boczny 264 px, navbar 60 px, treść.
 
-Paczka Composer: `simplysmart/board`, namespace `Simplysmart\Board\`. Stan: **etap 0** (szkielet strefy, logowanie,
-pulpit zastępczy). Plan etapów: [docs/README.md](docs/README.md).
+Paczka Composer: `simplysmart/board`, namespace `Simplysmart\Board\`. Stan: **etap 1** (strefa, logowanie i powłoka
+aplikacji w Fluent 2). Plan etapów: [docs/README.md](docs/README.md).
 
 ## Instalacja w projekcie
 
@@ -14,6 +15,8 @@ Projekt ma repozytorium `path` `../packages/*/*` (symlink), więc wystarczy:
 composer require simplysmart/board:@dev
 php artisan migrate          # tabele strefy board
 php artisan polygon:install  # role i uprawnienia z src/database/install/board.json
+npm run build                # motyw Fluent 2 (src/public/build/, commitowany)
+php artisan polygon:assets   # public/vendor/board
 php artisan board:account:create anna@example.com "Anna Kowalska" --role=owner
 ```
 
@@ -22,6 +25,22 @@ php artisan board:account:create anna@example.com "Anna Kowalska" --role=owner
 | Klucz | Domyślnie | Znaczenie |
 | --- | --- | --- |
 | `BOARD_SLUG` | `board` | segment URL strefy; pusty (`BOARD_SLUG=`) — strefa w katalogu głównym domeny |
+| `BOARD_WORK_HOURS_START` / `_END` | `08:00` / `16:00` | godziny pracy zespołu (SLA w trybie godzin pracy, etap 3) |
+| `BOARD_WORK_DAYS` | `1,2,3,4,5` | dni pracy, ISO (1 = poniedziałek) |
+| `BOARD_SLA_DEFAULT_CLOCK` | `business` | domyślny zegar SLA nowej kolejki: `calendar` (24/7) albo `business` (godziny pracy) |
+| `BOARD_TIME_MAX_RUNNING_HOURS` | `10` | po ilu godzinach licznik czasu zatrzymuje się sam (etap 4) |
+
+## Wygląd
+
+- Arkusze: `src/resources/scss/app.scss` (komponenty `.bd-*`), `board/theme.scss` (tokeny Fluent 2 `--bd-*`, jasny
+  i ciemny, `auto` według systemu), `board/wcag/theme.scss` (AA) i `board/wcag-contrast/theme.scss` (AAA, także `auto`
+  przy `prefers-contrast: more`); wejścia: `Support\BoardAssets`.
+- Krój: Segoe UI z systemu, inaczej Selawik (OFL, `src/resources/fonts/selawik/LICENSE.txt`) hostowany w paczce.
+- Ikony: Fluent UI System Icons (MIT) z wycinka `src/resources/icons/fluent.json`, składane na serwerze
+  (`<x-board::icon :icon="Icon::Home" />`, `Enums\Icon`, `Support\BoardIcons`). Nowa ikona: przypadek enuma, potem
+  `php artisan polygon:icons:subset vendor/simplysmart/board/src/resources/icons fluent:<każda ikona enuma>`.
+- Layouty: `board::layouts.sign-in` (ekrany logowania i blokady), `board::layouts.app` (pasek boczny z
+  `Navigation\BoardNavigation`, navbar z okruszkami, treść). Sekcja paska bocznego pojawia się, gdy istnieje jej trasa.
 
 ## Role
 

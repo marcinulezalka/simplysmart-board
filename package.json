@@ -1,0 +1,7 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "name": "@simplysmart/board",
+    "private": true,
+    "type": "module",
+    "description": "Assety paczki board (SCSS, tokeny Fluent 2, krój Selawik); build: npm run build w projekcie (orkiestrator simplysmart/polygon bin/assets.mjs)."
+}

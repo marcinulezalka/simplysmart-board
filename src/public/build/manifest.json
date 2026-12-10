@@ -1,0 +1,55 @@
+{
+  "resources/fonts/selawik/selawik-bold.woff2": {
+    "file": "assets/selawik-bold-Bqnk0knP.woff2",
+    "src": "resources/fonts/selawik/selawik-bold.woff2"
+  },
+  "resources/fonts/selawik/selawik-regular.woff2": {
+    "file": "assets/selawik-regular-dOYqoPcB.woff2",
+    "src": "resources/fonts/selawik/selawik-regular.woff2"
+  },
+  "resources/fonts/selawik/selawik-semibold.woff2": {
+    "file": "assets/selawik-semibold-DJnRixAg.woff2",
+    "src": "resources/fonts/selawik/selawik-semibold.woff2"
+  },
+  "resources/scss/app.scss": {
+    "file": "assets/app-DuD1eZWC.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/scss/app.scss",
+    "isEntry": true
+  },
+  "resources/scss/board/theme.scss": {
+    "file": "assets/theme-DZ5Nybhf.css",
+    "name": "theme",
+    "names": [
+      "theme.css"
+    ],
+    "src": "resources/scss/board/theme.scss",
+    "isEntry": true,
+    "assets": [
+      "assets/selawik-regular-dOYqoPcB.woff2",
+      "assets/selawik-semibold-DJnRixAg.woff2",
+      "assets/selawik-bold-Bqnk0knP.woff2"
+    ]
+  },
+  "resources/scss/board/wcag-contrast/theme.scss": {
+    "file": "assets/theme-B_y7Rc_I.css",
+    "name": "theme",
+    "names": [
+      "theme.css"
+    ],
+    "src": "resources/scss/board/wcag-contrast/theme.scss",
+    "isEntry": true
+  },
+  "resources/scss/board/wcag/theme.scss": {
+    "file": "assets/theme-AjU-s4nd.css",
+    "name": "theme",
+    "names": [
+      "theme.css"
+    ],
+    "src": "resources/scss/board/wcag/theme.scss",
+    "isEntry": true
+  }
+}
