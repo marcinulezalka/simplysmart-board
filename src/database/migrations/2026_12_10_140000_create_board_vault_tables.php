@@ -26,7 +26,7 @@ use Simplysmart\Polygon\Database\IdSlots;
 use Simplysmart\Polygon\Models\Organization;
 
 /*
- * Sejf haseł (etap 5): wpisy z sekretem zaszyfrowanym kluczem sejfu (historia bez kolumny sekretu — zostaje szyfrogram),
+ * Sejf haseł (etap 5): wpisy z sekretem zaszyfrowanym kluczem sejfu (historia każdej tabeli; w historii zostaje szyfrogram),
  * dostępy osób, dziennik dostępu (tylko dopisywanie) i linki czasowe (skrót HMAC tokenu).
  */
 return new class extends Migration {
@@ -73,15 +73,16 @@ return new class extends Migration {
             $table->timestamps();
         });
 
-        app(History::class)->create(VaultEntry::TABLE);
-        app(History::class)->create(VaultGrant::TABLE);
+        foreach ([VaultEntry::TABLE, VaultGrant::TABLE, VaultAccess::TABLE, VaultLink::TABLE] as $table) {
+            app(History::class)->create($table);
+        }
         app(IdSlots::class)->reserve(VaultEntry::TABLE);
     }
 
     public function down(): void
     {
         foreach ([VaultLink::TABLE, VaultAccess::TABLE, VaultGrant::TABLE, VaultEntry::TABLE] as $table) {
-            if (in_array($table, [VaultEntry::TABLE, VaultGrant::TABLE], true) && Schema::hasTable($table)) {
+            if (Schema::hasTable($table)) {
                 app(History::class)->drop($table);
             }
 
