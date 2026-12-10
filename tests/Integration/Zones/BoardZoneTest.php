@@ -82,13 +82,26 @@ class BoardZoneTest extends ZonePackageTestCase
 
     public function test_a_guest_entering_the_zone_sees_the_landing_with_the_client_area_and_team_sign_in(): void
     {
-        config(['board.landing.tagline' => 'Serwis komputerowy i wsparcie IT']);
+        config(['board.landing.tagline' => 'Serwis komputerowy i wsparcie IT', 'board.landing.contact_email' => 'sprzedaz@example.com']);
 
         $this->get('/board')->assertOk()
             ->assertSee('class="bd-landing"', false)
+            ->assertSee('<meta name="robots" content="index, follow">', false)
             ->assertSee('Serwis komputerowy i wsparcie IT')
             ->assertSee(route('board_client.home'), false)
-            ->assertSee(route('board.auth.login'), false);
+            ->assertSee(route('board.auth.login'), false)
+            ->assertSee('mailto:sprzedaz@example.com?subject=', false)
+            ->assertSeeInOrder(['id="uslugi"', 'id="cennik"', 'Starter', 'Pro', 'Business', 'id="faq"'], false);
+    }
+
+    public function test_the_landing_prices_packages_from_the_token_price(): void
+    {
+        config(['board.landing.token_price' => '3', 'board.landing.plans' => ['starter' => 100]]);
+
+        $this->get('/board')->assertOk()
+            ->assertSee(local_money(300))
+            ->assertSee(local_money(180))
+            ->assertDontSee(text('board::landing.plans.pro.text'));
     }
 
     public function test_a_signed_in_member_entering_the_zone_skips_the_landing(): void

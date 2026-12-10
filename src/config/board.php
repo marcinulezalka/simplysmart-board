@@ -64,11 +64,21 @@ return [
     ],
 
     /*
-     * Landing na wejściu do strefy (`/` przy pustym BOARD_SLUG): opis firmy pod nazwą z APP_NAME; pusty — tekst
-     * `board::landing.tagline`.
+     * Landing sprzedażowy na wejściu do strefy (`/` przy pustym BOARD_SLUG, Http\Controllers\LandingController): opis pod
+     * nagłówkiem (pusty — tekst `board::landing.hero.lead`), adres kontaktu sprzedaży dla „Umów prezentację” i „Zamów”
+     * (pusty — MAIL_FROM_ADDRESS), cennik tokenów (Landing\LandingOffer: 1 token = 1 minuta pracy, cena netto w zł,
+     * pakiety: klucz tekstów `board::landing.plans.<klucz>` => liczba tokenów) i koszt etatu do porównania (zł/mies.).
      */
     'landing' => [
         'tagline' => env('BOARD_LANDING_TAGLINE', ''),
+        'contact_email' => env('BOARD_LANDING_CONTACT_EMAIL', ''),
+        'token_price' => env('BOARD_TOKEN_PRICE', '2.50'),
+        'plans' => [
+            'starter' => 120,
+            'pro' => 240,
+        ],
+        'featured_plan' => 'pro',
+        'comparison_monthly_cost' => 12000,
     ],
 
     /*

@@ -50,6 +50,18 @@ enum Icon: string
     case Stop = 'stop-20-regular';
     case Delete = 'delete-20-regular';
     case Copy = 'copy-20-regular';
+    case Warning = 'warning-20-regular';
+    case PlugDisconnected = 'plug-disconnected-20-regular';
+    case Question = 'question-circle-20-regular';
+    case Headset = 'headset-20-regular';
+    case Code = 'code-20-regular';
+    case Wrench = 'wrench-20-regular';
+    case PlugConnected = 'plug-connected-20-regular';
+    case Lightbulb = 'lightbulb-20-regular';
+    case Gauge = 'gauge-20-regular';
+    case Calendar = 'calendar-20-regular';
+    case Cart = 'cart-20-regular';
+    case ArrowRight = 'arrow-right-20-regular';
 
     /** Prefiks zestawu Iconify. */
     public const string SET = 'fluent';

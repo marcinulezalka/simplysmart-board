@@ -1,6 +1,6 @@
 {{-- Dokument HTML strefy `board`: tryb koloru i rozmiar tekstu z preferencji (View\ColorThemePreference,
-View\FontSizePreference polygonu) na <html>, arkusze Fluent 2 i skrypt paczki (Support\BoardAssets). Sekcje: `title`, `body`;
-stos `head`. Nazwa marki z APP_NAME. --}}
+View\FontSizePreference polygonu) na <html>, arkusze Fluent 2 i skrypt paczki (Support\BoardAssets). Sekcje: `title`, `body`,
+`robots` (domyślnie `noindex` — indeksowany jest tylko landing); stos `head`. Nazwa marki z APP_NAME. --}}
 @inject('themePreference', \Simplysmart\Polygon\View\ColorThemePreference::class)
 @inject('fontSizePreference', \Simplysmart\Polygon\View\FontSizePreference::class)
 <!DOCTYPE html>
@@ -8,7 +8,7 @@ stos `head`. Nazwa marki z APP_NAME. --}}
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex">
+    <meta name="robots" content="@yield('robots', 'noindex')">
     <title>@hasSection('title')@yield('title') — @endif{{ config('app.name') }}</title>
     @packageAssets('board', \Simplysmart\Board\Support\BoardAssets::ENTRIES)
     @stack('head')
