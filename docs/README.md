@@ -11,6 +11,6 @@ Plan i decyzje: dokument „Plan przeniesienia Wellserwis Core do paczki board�
 | 4 | czas pracy: zadania, segmenty, licznik, widok zespołu | gotowy |
 | 5 | sejf haseł: szyfrowanie, PIN, dziennik, linki czasowe | gotowy |
 | 6 | integracja poczty IMAP | gotowy |
-| 7 | import danych startowych i pierwsze wdrożenie produkcyjne | — |
+| 7 | import danych startowych i pierwsze wdrożenie produkcyjne | import gotowy; wdrożenie czeka na decyzję |
 | 8 | portal klienta (osobna strefa) | — |
 | 9 | przegląd SOLID i DRY całego ekosystemu | — |
