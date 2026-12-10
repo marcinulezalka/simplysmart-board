@@ -25,6 +25,14 @@ stan; „Nowa kolejka”. karta „Integracja poczty” (skrzynka i ostatnia syn
         <p class="bd-text">{{ $mailbox === null ? text('board::mail.settings_none') : text('board::mail.settings_card', ['mailbox' => $mailbox->username, 'at' => $mailbox->last_synced_at === null ? text('board::mail.never') : local_date($mailbox->last_synced_at, 'LLL')]) }}</p>
     </section>
 
+    <section class="bd-card" aria-labelledby="portal-title">
+        <div class="bd-card__header">
+            <h2 class="bd-card__title" id="portal-title">{{ text('board::portal.access.title') }}</h2>
+            <a class="bd-btn" href="{{ route($zone . '.settings.portal.index') }}"><x-board::icon :icon="\Simplysmart\Board\Enums\Icon::Person" />{{ text('board::portal.access.grant') }}</a>
+        </div>
+        <p class="bd-text">{{ text('board::portal.access.card') }}</p>
+    </section>
+
     <section class="bd-card bd-card--flush" aria-labelledby="queues-title">
         <div class="bd-card__header">
             <h2 class="bd-card__title" id="queues-title">{{ text('board::settings.queues.title') }}</h2>

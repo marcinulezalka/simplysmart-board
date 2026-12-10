@@ -19,6 +19,7 @@ use Simplysmart\Board\Http\Controllers\MilestonesController;
 use Simplysmart\Board\Http\Controllers\ProjectNotesController;
 use Simplysmart\Board\Http\Controllers\ProjectsController;
 use Simplysmart\Board\Http\Controllers\MailboxController;
+use Simplysmart\Board\Http\Controllers\PortalAccessController;
 use Simplysmart\Board\Http\Controllers\QueuesController;
 use Simplysmart\Board\Http\Controllers\SettingsController;
 use Simplysmart\Board\Http\Controllers\TicketMessagesController;
@@ -81,6 +82,9 @@ Route::middleware(ZonePermission::middleware(BoardPermission::SettingsManage))->
     Route::put('settings/mail', [MailboxController::class, 'update'])->name('settings.mail.update');
     Route::post('settings/mail/test', [MailboxController::class, 'test'])->name('settings.mail.test')->middleware('throttle:10,1');
     Route::post('settings/mail/sync', [MailboxController::class, 'sync'])->name('settings.mail.sync')->middleware('throttle:10,1');
+    Route::get('settings/portal', [PortalAccessController::class, 'index'])->name('settings.portal.index');
+    Route::post('settings/portal', [PortalAccessController::class, 'store'])->name('settings.portal.store');
+    Route::delete('settings/portal/{access}', [PortalAccessController::class, 'destroy'])->name('settings.portal.destroy')->whereNumber('access');
 });
 
 Route::middleware(ZonePermission::middleware(BoardPermission::TimeTrack))->group(static function (): void {

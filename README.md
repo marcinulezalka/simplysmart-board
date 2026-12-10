@@ -25,6 +25,7 @@ php artisan board:account:create anna@example.com "Anna Kowalska" --role=owner
 | Klucz | Domyślnie | Znaczenie |
 | --- | --- | --- |
 | `BOARD_SLUG` | `board` | segment URL strefy; pusty (`BOARD_SLUG=`) — strefa w katalogu głównym domeny |
+| `BOARD_CLIENT_SLUG` | `portal` | segment URL portalu klienta (strefa `board_client`, etap 8) |
 | `BOARD_WORK_HOURS_START` / `_END` | `08:00` / `16:00` | godziny pracy zespołu (SLA w trybie godzin pracy, etap 3) |
 | `BOARD_WORK_DAYS` | `1,2,3,4,5` | dni pracy, ISO (1 = poniedziałek) |
 | `BOARD_SLA_DEFAULT_CLOCK` | `business` | domyślny zegar SLA nowej kolejki: `calendar` (24/7) albo `business` (godziny pracy) |
@@ -104,6 +105,16 @@ kolejki (`polygon-cron` przy `QUEUE_CONNECTION=database`).
 Klient to kontrahent polygonu (bez własnej tabeli). Zapis: `Projects\SaveProject`, `Projects\ProjectMilestones`,
 `Projects\AddProjectNote`; odczyt: `Queries\ProjectList`, `Queries\TeamAccounts`. Testy ekranów dziedziczą
 `Tests\Integration\BoardTestCase` (projekt mapuje `Simplysmart\Board\Tests\` w `autoload-dev`).
+
+## Portal klienta
+
+Strefa `board_client` (`/portal`, provider `ClientPortalServiceProvider`, konta `board_client_accounts`) dla osób
+klientów. Dostęp nadaje zespół z uprawnieniem ustawień w Ustawienia → Portal klienta: konto portalu z adresem
+e-mail, przypisane do jednego kontrahenta organizacji (`board_portal_access`, z historią). Osoba loguje się kodem
+z e-maila i PIN-em na tych samych ekranach co zespół i widzi tylko zgłoszenia i projekty swojego klienta: wątek bez
+notatek wewnętrznych, nowe zgłoszenie (adres konta jako zgłaszający) i odpowiedź, która wznawia zgłoszenie
+oczekujące albo rozwiązane. Projekty pokazują kod, nazwę, stan i termin, bez budżetu i stawek. Odebranie dostępu usuwa
+konto portalu.
 
 ## Role
 

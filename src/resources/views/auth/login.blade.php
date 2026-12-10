@@ -1,7 +1,7 @@
 @extends('board::layouts.sign-in')
 
 @section('title', $zone->signInText('title'))
-@section('intro', text('board::auth.login_intro'))
+@section('intro', text('board::auth.login_intro.' . $zone->name))
 @section('error-fields', 'email')
 
 @section('panel')

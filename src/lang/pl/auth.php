@@ -12,5 +12,8 @@ declare(strict_types=1);
  */
 
 return [
-    'login_intro' => 'Podaj służbowy adres e-mail. Wyślemy na niego jednorazowy kod.',
+    'login_intro' => [
+        'board' => 'Podaj służbowy adres e-mail. Wyślemy na niego jednorazowy kod.',
+        'board_client' => 'Podaj adres e-mail, na który założono Twój dostęp do portalu. Wyślemy na niego jednorazowy kod.',
+    ],
 ];

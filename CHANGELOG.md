@@ -48,6 +48,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
   przycisk „Z poczty (n)” na liście zgłoszeń. Nowa tabela `board_mailboxes`, zależność `webklex/php-imap` ^6.2.
 - Import danych startowych (etap 7): `board:import` z pliku CSV — klienci (dopasowani po NIP albo nazwie) i projekty
   (pomijane, gdy kod już jest), cały plik w jednej transakcji, `--dry-run` bez zapisu.
+- Portal klienta (etap 8): strefa `board_client` (`BOARD_CLIENT_SLUG`, domyślnie `/portal`) z logowaniem kodem
+  i PIN-em, zgłoszenia i projekty jednego klienta (bez notatek wewnętrznych, budżetu i stawek), nowe zgłoszenie
+  i odpowiedź wznawiająca zgłoszenie; Ustawienia → Portal klienta do nadawania i odbierania dostępu. Nowe tabele
+  strefy `board_client_*` i `board_portal_access` (z historią).
 
 ### Zmienione
 

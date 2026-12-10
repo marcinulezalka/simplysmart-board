@@ -12,5 +12,8 @@ declare(strict_types=1);
  */
 
 return [
-    'login_intro' => 'Enter your work e-mail address. We will send a one-time code to it.',
+    'login_intro' => [
+        'board' => 'Enter your work e-mail address. We will send a one-time code to it.',
+        'board_client' => 'Enter the e-mail address your client portal access was created for. We will send a one-time code to it.',
+    ],
 ];

@@ -65,7 +65,8 @@
     "extra": {
         "laravel": {
             "providers": [
-                "Simplysmart\\Board\\Providers\\BoardServiceProvider"
+                "Simplysmart\\Board\\Providers\\BoardServiceProvider",
+                "Simplysmart\\Board\\Providers\\ClientPortalServiceProvider"
             ]
         }
     },

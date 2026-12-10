@@ -57,7 +57,7 @@ class BoardZoneTest extends ZonePackageTestCase
             ->assertSee('/vendor/board/build/', false)
             ->assertDontSee('/vendor/polygon/build/', false)
             ->assertSee('class="bd-sign-in__card"', false)
-            ->assertSee(text('board::auth.login_intro'));
+            ->assertSee(text('board::auth.login_intro.board'));
 
         $this->get(route('board.auth.forgot-pin'))->assertOk()->assertSee('class="bd-sign-in__card"', false);
     }

@@ -12,6 +12,7 @@ declare(strict_types=1);
  */
 
 use Simplysmart\Board\Models\BoardAccount;
+use Simplysmart\Board\Models\ClientAccount;
 
 /*
  * Strefa zespołu `board` na mechanizmie stref polygon (docs/strefy.md paczki polygon): ekrany logowania i blokady
@@ -24,6 +25,29 @@ return [
         'name' => 'board',
         'slug' => env('BOARD_SLUG', 'board'),
         'model' => BoardAccount::class,
+        'texts' => 'board',
+        'views' => [
+            'login' => 'board::auth.login',
+            'code' => 'board::auth.code',
+            'pin_setup' => 'board::auth.pin-setup',
+            'pin' => 'board::auth.pin',
+            'forgot_pin' => 'board::auth.forgot-pin',
+            'unlock' => 'board::account.unlock',
+            'security' => 'polygon::account.security',
+        ],
+        'mail' => [
+            'views' => 'polygon::mail',
+        ],
+    ],
+
+    /*
+     * Portal klienta (etap 8, strefa `board_client`): osoby klienta logują się kodem z e-maila i PIN-em na tych samych
+     * ekranach co zespół; dostęp nadaje zespół w Ustawienia → Portal klienta.
+     */
+    'client_zone' => [
+        'name' => 'board_client',
+        'slug' => env('BOARD_CLIENT_SLUG', 'portal'),
+        'model' => ClientAccount::class,
         'texts' => 'board',
         'views' => [
             'login' => 'board::auth.login',
