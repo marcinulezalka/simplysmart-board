@@ -60,7 +60,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
   zawsze weryfikowany, HTML maili zamieniany na czysty tekst. Treść wiadomości zgłoszeń szyfrowana w bazie (cast
   `encrypted`, kolumna `mediumText`), nowy opcjonalny folder archiwum skrzynki (`archive_folder`) — przetworzone maile
   są przenoszone ze skrzynki. Usunięte `Contracts\MailboxClient`, `Mail\Inbox\WebklexMailboxClient`, `IncomingMail`,
-  `MailboxUnavailable`.
+  `MailboxUnavailable`. Model skrzynki na `ImapMailbox` polygonu (dziedziczenie), walidacja na `ImapSettingsRules`, testy na
+  `FakeImapClient` polygonu (usunięty własny fake); hasło skrzynki najwyżej 255 znaków.
 - Przegląd SOLID i DRY (etap 9): formularze strefy dziedziczą `Http\Requests\BoardFormRequest`, a tokeny klienta,
   projektu i kolejki oraz zespół sprawdza wstrzykiwany `Http\Requests\TeamRecords` (zamiast cechy
   `ResolvesTeamRecords`); skrzynkę organizacji czyta jedno zapytanie `Queries\OrganizationMailbox`; kontrolery

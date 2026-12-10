@@ -13,14 +13,13 @@ declare(strict_types=1);
 
 namespace Simplysmart\Board\Http\Requests;
 
-use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 use Simplysmart\Polygon\Enums\MailEncryption;
 use Simplysmart\Board\Models\Mailbox;
 use Simplysmart\Board\Models\TicketQueue;
 use Simplysmart\Board\Queries\OrganizationMailbox;
 use Simplysmart\Polygon\Database\ColumnNames;
-use Simplysmart\Polygon\Rules\PublicHost;
+use Simplysmart\Polygon\Mail\Imap\ImapSettingsRules;
 
 /**
  * Skrzynka IMAP organizacji: host publiczny (ochrona SSRF, Rules\PublicHost polygonu), port, szyfrowanie, login,
@@ -39,13 +38,8 @@ final class MailboxRequest extends BoardFormRequest
         $hasMailbox = $this->container->make(OrganizationMailbox::class)->of($this->records()->organization()) instanceof Mailbox;
 
         return [
-            Mailbox::HOST => ['required', 'string', 'max:255', $this->container->make(PublicHost::class)],
-            Mailbox::PORT => ['required', 'integer', 'min:1', 'max:65535'],
-            Mailbox::ENCRYPTION => ['required', Rule::enum(MailEncryption::class)],
-            Mailbox::USERNAME => ['required', 'string', 'max:255'],
-            Mailbox::PASSWORD => [$hasMailbox ? 'nullable' : 'required', 'string', 'max:500'],
-            Mailbox::FOLDER => ['required', 'string', 'max:100'],
-            Mailbox::ARCHIVE_FOLDER => ['nullable', 'string', 'max:100', 'different:' . Mailbox::FOLDER],
+            ...$this->container->make(ImapSettingsRules::class)->rules(passwordRequired: ! $hasMailbox),
+            Mailbox::ARCHIVE_FOLDER => ['nullable', 'string', 'max:' . ImapSettingsRules::FOLDER_MAX, 'different:' . Mailbox::FOLDER],
             self::QUEUE => ['required', 'string'],
             ColumnNames::IS_ACTIVE => ['boolean'],
         ];

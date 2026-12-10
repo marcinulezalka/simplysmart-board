@@ -29,6 +29,7 @@ use Simplysmart\Board\Tests\Integration\BoardTestCase;
 use Simplysmart\Polygon\Contracts\ImapClient;
 use Simplysmart\Polygon\Mail\Imap\ImapMessage;
 use Simplysmart\Polygon\Mail\Imap\ImapUnavailable;
+use Simplysmart\Polygon\Tests\Fixtures\Mail\FakeImapClient;
 
 /**
  * Integracja poczty (etap 6): import bez duplikatów, odpowiedzi w wątku (nagłówki i numer w temacie), stan
@@ -42,7 +43,7 @@ final class MailInboxTest extends BoardTestCase
 
     private static int $uid = 0;
 
-    private FakeMailboxClient $client;
+    private FakeImapClient $client;
 
     protected function setUp(): void
     {
@@ -50,7 +51,7 @@ final class MailInboxTest extends BoardTestCase
 
         $this->queue = new TicketQueue();
         $this->queue->forceFill(['organization_id' => $this->organization->id, 'name' => 'Poczta', 'source' => 'email', 'sla_resolve_minutes' => 480, 'sla_clock' => 'calendar'])->save();
-        $this->client = new FakeMailboxClient();
+        $this->client = new FakeImapClient();
         $this->app->instance(ImapClient::class, $this->client);
     }
 
