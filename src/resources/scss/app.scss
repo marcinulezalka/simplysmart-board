@@ -254,6 +254,90 @@ body.bd-body {
     gap: var(--bd-spacing-s);
 }
 
+// ---------- Landing (wejście do strefy, LandingController) ----------
+.bd-landing {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--bd-color-neutral-background2);
+}
+
+.bd-landing__header,
+.bd-landing__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bd-spacing-m);
+    padding: var(--bd-spacing-l) var(--bd-spacing-xxl);
+}
+
+.bd-landing__brand {
+    color: var(--bd-color-brand-foreground1);
+    font: var(--bd-type-subtitle2);
+}
+
+.bd-landing__team {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bd-spacing-xs);
+    color: var(--bd-color-neutral-foreground2);
+}
+
+.bd-landing__main {
+    display: grid;
+    flex: 1;
+    align-content: center;
+    justify-items: center;
+    gap: var(--bd-spacing-xxxl);
+    padding: var(--bd-spacing-xxl) var(--bd-spacing-l);
+    text-align: center;
+}
+
+.bd-landing__hero { max-width: 40rem; }
+.bd-landing__title { margin: 0; font: var(--bd-type-large-title); }
+.bd-landing__tagline { margin: var(--bd-spacing-m) 0 0; color: var(--bd-color-neutral-foreground2); font: var(--bd-type-subtitle1); font-weight: 400; }
+
+.bd-landing__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--bd-spacing-m);
+    width: min(100%, 30rem);
+    padding: var(--bd-spacing-xxl);
+    border-radius: var(--bd-border-radius-x-large);
+    background: var(--bd-color-neutral-background1);
+    box-shadow: var(--bd-shadow16);
+}
+
+.bd-landing__card-icon { width: 2.5rem; height: 2.5rem; color: var(--bd-color-brand-foreground1); }
+.bd-landing__card-title { margin: 0; font: var(--bd-type-title3); }
+.bd-landing__card-text { margin: 0; color: var(--bd-color-neutral-foreground2); }
+
+.bd-landing__footer {
+    border-top: 1px solid var(--bd-color-neutral-stroke2);
+    color: var(--bd-color-neutral-foreground2);
+
+    p { margin: 0; }
+}
+
+.bd-landing__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bd-spacing-l);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    a { color: var(--bd-color-brand-foreground-link); }
+}
+
+@media (width < 52.5rem) {
+    .bd-landing__title { font: var(--bd-type-title1); }
+    .bd-landing__header,
+    .bd-landing__footer { padding-inline: var(--bd-spacing-l); }
+}
+
 // ---------- Powłoka aplikacji ----------
 .bd-shell {
     display: flex;

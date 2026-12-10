@@ -80,9 +80,23 @@ class BoardZoneTest extends ZonePackageTestCase
         $this->get(route('board.auth.pin-setup'))->assertOk()->assertSee('class="bd-sign-in__card"', false);
     }
 
-    public function test_a_guest_entering_the_zone_is_sent_to_the_login_screen(): void
+    public function test_a_guest_entering_the_zone_sees_the_landing_with_the_client_area_and_team_sign_in(): void
     {
-        $this->get('/board')->assertRedirect(route('board.auth.login'));
+        config(['board.landing.tagline' => 'Serwis komputerowy i wsparcie IT']);
+
+        $this->get('/board')->assertOk()
+            ->assertSee('class="bd-landing"', false)
+            ->assertSee('Serwis komputerowy i wsparcie IT')
+            ->assertSee(route('board_client.home'), false)
+            ->assertSee(route('board.auth.login'), false);
+    }
+
+    public function test_a_signed_in_member_entering_the_zone_skips_the_landing(): void
+    {
+        $this->signInCode($this->zoneAccount('anna@example.com', 'Anna Kowalska'));
+        $this->post(route($this->zone()->routeName('auth.pin-setup.store')), ['pin' => self::PIN, 'pin_confirmation' => self::PIN]);
+
+        $this->get('/board')->assertRedirect(route('board.dashboard'));
     }
 
     public function test_the_install_file_creates_the_team_roles(): void

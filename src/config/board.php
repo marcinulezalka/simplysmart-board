@@ -64,6 +64,14 @@ return [
     ],
 
     /*
+     * Landing na wejściu do strefy (`/` przy pustym BOARD_SLUG): opis firmy pod nazwą z APP_NAME; pusty — tekst
+     * `board::landing.tagline`.
+     */
+    'landing' => [
+        'tagline' => env('BOARD_LANDING_TAGLINE', ''),
+    ],
+
+    /*
      * Godziny pracy zespołu (HH:MM, dni ISO 1 = poniedziałek … 7 = niedziela) — liczenie SLA w trybie godzin pracy
      * (etap 3) i domyślny zegar SLA nowej kolejki: `calendar` (godziny kalendarzowe, 24/7) albo `business`.
      */

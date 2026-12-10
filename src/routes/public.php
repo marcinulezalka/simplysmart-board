@@ -11,16 +11,16 @@ declare(strict_types=1);
  * See the LICENSE file distributed with this source code.
  */
 
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Route;
+use Simplysmart\Board\Http\Controllers\LandingController;
 use Simplysmart\Board\Http\Controllers\VaultLinkController;
 use Simplysmart\Board\Vault\VaultLinks;
-use Simplysmart\Polygon\Zones\ZoneRedirects;
 
 /*
- * Wejście do strefy (`/board` albo `/` przy pustym BOARD_SLUG): zalogowany — pulpit, gość — logowanie.
+ * Wejście do strefy (`/board` albo `/` przy pustym BOARD_SLUG): zalogowany — pulpit, gość — landing z portalem klienta
+ * i logowaniem zespołu.
  */
-Route::get('/', fn(ZoneRedirects $redirects): RedirectResponse => redirect()->to($redirects->entry()))->name('home');
+Route::get('/', LandingController::class)->name('home');
 
 /*
  * Link czasowy sejfu (Vault\VaultLinks): bez logowania, z limitem żądań; token tylko w adresie, w bazie skrót HMAC.

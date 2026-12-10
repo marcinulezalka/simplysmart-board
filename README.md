@@ -24,8 +24,9 @@ php artisan board:account:create anna@example.com "Anna Kowalska" --role=owner
 
 | Klucz | Domyślnie | Znaczenie |
 | --- | --- | --- |
-| `BOARD_SLUG` | `board` | segment URL strefy; pusty (`BOARD_SLUG=`) — strefa w katalogu głównym domeny |
+| `BOARD_SLUG` | `board` | segment URL strefy; pusty (`BOARD_SLUG=`) — strefa w katalogu głównym domeny, a jej wejście (landing dla gości) jest stroną główną |
 | `BOARD_CLIENT_SLUG` | `portal` | segment URL portalu klienta (strefa `board_client`, etap 8) |
+| `BOARD_LANDING_TAGLINE` | — | opis firmy na landingu wejścia do strefy (pod nazwą z `APP_NAME`); pusty — tekst `board::landing.tagline` |
 | `BOARD_WORK_HOURS_START` / `_END` | `08:00` / `16:00` | godziny pracy zespołu (SLA w trybie godzin pracy, etap 3) |
 | `BOARD_WORK_DAYS` | `1,2,3,4,5` | dni pracy, ISO (1 = poniedziałek) |
 | `BOARD_SLA_DEFAULT_CLOCK` | `business` | domyślny zegar SLA nowej kolejki: `calendar` (24/7) albo `business` (godziny pracy) |

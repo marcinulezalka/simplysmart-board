@@ -6,6 +6,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
 
 ### Dodane
 
+- Landing na wejściu do strefy (strona główna przy pustym `BOARD_SLUG`): gość widzi nazwę firmy (`APP_NAME`) z opisem
+  (`BOARD_LANDING_TAGLINE`), kartę wejścia do strefy klienta (portal `board_client`), link „Logowanie zespołu”
+  i opublikowane dokumenty prawne; zalogowany członek zespołu trafia jak dotąd na swoją stronę startową.
 - Szkielet paczki (etap 0): strefa zespołu `board` na mechanizmie stref polygon (`BOARD_SLUG`), logowanie kodem
   z e-maila i PIN-em (ekrany polygonu do etapu 1), komenda `board:account:create`, role `owner`, `manager`,
   `developer`, `support` z uprawnieniami w pliku instalacji, pulpit zastępczy, testy integracyjne strefy.
