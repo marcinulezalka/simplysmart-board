@@ -16,6 +16,7 @@ namespace Simplysmart\Board\Providers;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Config\Repository;
 use Simplysmart\Board\Console\Commands\CreateBoardAccount;
+use Simplysmart\Board\Console\Commands\EncryptTicketEmails;
 use Simplysmart\Board\Console\Commands\GenerateVaultKey;
 use Simplysmart\Board\Console\Commands\ImportStartDataCommand;
 use Simplysmart\Board\Console\Commands\ReencryptVault;
@@ -49,7 +50,7 @@ final class BoardServiceProvider extends ZoneServiceProvider
         $this->callAfterResolving(PackageSeeders::class, static fn(PackageSeeders $seeders) => $seeders->add(ProjectStageSeeder::class));
 
         if ($this->app->runningInConsole()) {
-            $this->commands([CreateBoardAccount::class, ImportStartDataCommand::class, GenerateVaultKey::class, ReencryptVault::class, SyncMailboxes::class]);
+            $this->commands([CreateBoardAccount::class, EncryptTicketEmails::class, ImportStartDataCommand::class, GenerateVaultKey::class, ReencryptVault::class, SyncMailboxes::class]);
             $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
                 $minutes = $this->app->make(Repository::class)->integer(self::ZONE . '.mail.sync_minutes', 0);
 

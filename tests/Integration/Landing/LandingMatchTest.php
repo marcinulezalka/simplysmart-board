@@ -13,48 +13,69 @@ declare(strict_types=1);
 
 namespace Simplysmart\Board\Tests\Integration\Landing;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
+use Simplysmart\Board\Enums\TicketPriority;
 use Simplysmart\Board\Landing\MatchResult;
-use Simplysmart\Board\Mail\LandingMatchMail;
-use Simplysmart\Polygon\Tests\Support\ZonePackageTestCase;
+use Simplysmart\Board\Models\Ticket;
+use Simplysmart\Board\Models\TicketMessage;
+use Simplysmart\Board\Models\TicketQueue;
+use Simplysmart\Board\Tests\Integration\BoardTestCase;
 
 /**
- * Formularz dopasowania z landingu: zgłoszenie trafia mailem na adres kontaktu z wynikiem oceny, wynik wraca na
- * landing, „najtaniej i bez planowania” nie pasuje, budżet poniżej progu, walidacja i pułapka na boty.
+ * Formularz dopasowania z landingu: zgłoszenie trafia do bazy jako zgłoszenie board (bez maila) w kolejce landingu,
+ * z wynikiem oceny i odpowiedziami, wynik wraca na landing, „najtaniej i bez planowania” nie pasuje, budżet poniżej
+ * progu, walidacja i pułapka na boty.
  */
-class LandingMatchTest extends ZonePackageTestCase
+class LandingMatchTest extends BoardTestCase
 {
-    use RefreshDatabase;
-
     protected function setUp(): void
     {
         parent::setUp();
 
-        config(['board.landing.contact_email' => 'oferty@example.com']);
         Mail::fake();
     }
 
-    public function test_a_planned_request_with_a_package_fits_and_is_mailed_to_the_team(): void
+    public function test_a_planned_request_with_a_package_fits_and_opens_a_ticket_in_the_landing_queue(): void
     {
+        $queue = new TicketQueue();
+        $queue->forceFill(['organization_id' => $this->organization->id, 'name' => 'Strona', 'source' => 'landing', 'sla_clock' => 'calendar'])->save();
+
         $this->post(route('board.landing.match'), $this->answers())
             ->assertRedirect(route('board.home') . '#dopasowanie')
-            ->assertSessionHas('landing_match.verdict', MatchResult::FIT);
+            ->assertSessionHas('landing_match.verdict', MatchResult::FIT)
+            ->assertSessionHas('landing_match.priorities', ['tech_debt', 'security', 'training', 'support', 'processes']);
 
-        Mail::assertSent(LandingMatchMail::class, static fn(LandingMatchMail $mail): bool => $mail->hasTo('oferty@example.com')
-            && $mail->hasReplyTo('jan@firma.example')
-            && $mail->result->hours === 43
-            && $mail->result->priorities === ['tech_debt', 'security', 'training', 'support', 'processes']
-            && str_contains($mail->render(), 'ERP, sklep internetowy')
-            && str_contains($mail->render(), text('board::landing.match.options.tech_debt.high')));
+        $ticket = Ticket::query()->sole();
+        $this->assertSame($this->organization->id, $ticket->organization_id);
+        $this->assertSame($queue->id, $ticket->queue_id);
+        $this->assertSame('jan@firma.example', $ticket->requester_email);
+        $this->assertStringContainsString('Firma Testowa', $ticket->name);
+        $body = TicketMessage::query()->sole()->body;
+        $this->assertStringContainsString('ERP, sklep internetowy', $body);
+        $this->assertStringContainsString(text('board::landing.match.options.tech_debt.high'), $body);
+        $this->assertStringContainsString(text('board::landing.match.options.processes.partial'), $body);
+        Mail::assertNothingSent();
 
         $this->get(route('board.home'))->assertOk()->assertSee('data-lp-open', false)->assertSee(text('board::landing.match.results.fit.badge'));
     }
 
-    public function test_the_cheapest_without_planning_approach_does_not_fit(): void
+    public function test_the_cheapest_without_planning_approach_does_not_fit_and_gets_a_low_priority(): void
     {
         $this->post(route('board.landing.match'), $this->answers(['approach' => 'cheap_rush']))
             ->assertSessionHas('landing_match.verdict', MatchResult::NO_FIT);
+
+        $this->assertSame(TicketPriority::Low, Ticket::query()->sole()->priority);
+    }
+
+    public function test_the_configured_organization_receives_the_ticket_even_when_there_are_several(): void
+    {
+        $other = $this->organization('Inna');
+        $other->forceFill(['json_attributes' => ['install_key' => 'welcon']])->save();
+        config(['board.landing.organization' => 'welcon']);
+
+        $this->post(route('board.landing.match'), $this->answers())->assertSessionHas('landing_match.verdict', MatchResult::FIT);
+
+        $this->assertSame($other->id, Ticket::query()->sole()->organization_id);
     }
 
     public function test_a_budget_below_the_smallest_package_gets_a_recommendation(): void
@@ -63,21 +84,21 @@ class LandingMatchTest extends ZonePackageTestCase
             ->assertSessionHas('landing_match.verdict', MatchResult::LOW_BUDGET);
     }
 
-    public function test_invalid_answers_are_rejected_without_a_mail(): void
+    public function test_invalid_answers_are_rejected_without_a_ticket(): void
     {
         $this->from(route('board.home'))->post(route('board.landing.match'), $this->answers(['email' => 'nie-adres', 'users' => '101', 'processes' => 'sometimes', 'budget' => '7000', 'consent' => null]))
             ->assertSessionHasErrors(['email', 'users', 'processes', 'budget', 'consent']);
 
-        Mail::assertNothingSent();
+        $this->assertSame(0, Ticket::query()->count());
     }
 
-    public function test_a_filled_trap_is_ignored_without_a_mail(): void
+    public function test_a_filled_trap_is_ignored_without_a_ticket(): void
     {
         $this->post(route('board.landing.match'), $this->answers(['website' => 'https://spam.example']))
             ->assertRedirect(route('board.home') . '#dopasowanie')
             ->assertSessionMissing('landing_match');
 
-        Mail::assertNothingSent();
+        $this->assertSame(0, Ticket::query()->count());
     }
 
     /**

@@ -24,7 +24,7 @@ use Simplysmart\Polygon\Models\Relations\BelongsToOrganization;
 /**
  * Skrzynka IMAP organizacji (`board_mailboxes`, jedna na organizację): pola połączenia z Models\ImapMailbox
  * polygonu (hasło szyfrowane i ukryte, `imapSettings()`), szyfrowanie z enuma polygonu (wymagane — klient IMAP polygonu
- * nie łączy się bez niego), katalog archiwum (opcjonalny: przetworzone wiadomości przenoszone tam ze skrzynki), kolejka nowych zgłoszeń, ostatnia synchronizacja i ostatni błąd.
+ * nie łączy się bez niego), katalog archiwum (przetworzone wiadomości zawsze przenoszone tam ze skrzynki; pusty — `DEFAULT_ARCHIVE_FOLDER`), kolejka nowych zgłoszeń, ostatnia synchronizacja i ostatni błąd.
  * Nazwą jest adres skrzynki.
  *
  * @property int $organization_id
@@ -47,6 +47,9 @@ final class Mailbox extends ImapMailbox
 
     public const string ARCHIVE_FOLDER = 'archive_folder';
 
+    /** Folder archiwum, gdy skrzynka nie ma własnego (`archiveFolder()`). */
+    public const string DEFAULT_ARCHIVE_FOLDER = 'Archiwum';
+
     /** Najdłuższy zapisany komunikat błędu (`last_error`). */
     public const int ERROR_LENGTH = 500;
 
@@ -56,6 +59,14 @@ final class Mailbox extends ImapMailbox
      * @var array<string, mixed>
      */
     protected $attributes = ['is_active' => true, self::ENCRYPTION => 'ssl', self::PORT => ImapSettings::SSL_PORT, self::FOLDER => ImapSettings::DEFAULT_FOLDER];
+
+    /** Folder, do którego synchronizacja przenosi przetworzone wiadomości: własny skrzynki albo `DEFAULT_ARCHIVE_FOLDER`. */
+    public function archiveFolder(): string
+    {
+        $folder = trim($this->archive_folder ?? '');
+
+        return $folder === '' ? self::DEFAULT_ARCHIVE_FOLDER : $folder;
+    }
 
     /**
      * @return array<string, string>

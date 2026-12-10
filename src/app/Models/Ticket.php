@@ -15,6 +15,7 @@ namespace Simplysmart\Board\Models;
 
 use Simplysmart\Board\Enums\TicketPriority;
 use Simplysmart\Board\Enums\TicketStatus;
+use Simplysmart\Board\Models\Concerns\IndexesEncryptedEmails;
 use Simplysmart\Board\Models\Relations\BelongsToAssignee;
 use Simplysmart\Board\Models\Relations\BelongsToClient;
 use Simplysmart\Board\Models\Relations\BelongsToProject;
@@ -28,7 +29,7 @@ use Simplysmart\Polygon\Models\Relations\BelongsToOrganization;
 /**
  * Zgłoszenie serwisowe (`board_tickets`): `name` to temat, `number` kolejny numer w organizacji (wyświetlany jako
  * ZG-2041, niepowtarzany po usunięciu), klient i projekt (opcjonalne), kolejka, priorytet, osoba przypisana, adres
- * zgłaszającego (odbiorca odpowiedzi), termin SLA rozwiązania, chwila pierwszej odpowiedzi i rozwiązania. `status`
+ * zgłaszającego (odbiorca odpowiedzi; szyfrowany, wyszukiwany po indeksie `requester_email_hash` — Concerns\IndexesEncryptedEmails), termin SLA rozwiązania, chwila pierwszej odpowiedzi i rozwiązania. `status`
  * to stan zgłoszenia (Enums\TicketStatus). Zapis: Tickets\OpenTicket, Tickets\TicketWorkflow, Tickets\TicketReplies;
  * odczyt: Queries\TicketList.
  *
@@ -40,6 +41,7 @@ use Simplysmart\Polygon\Models\Relations\BelongsToOrganization;
  * @property TicketPriority $priority
  * @property int|null $assignee_id
  * @property string|null $requester_email
+ * @property string|null $requester_email_hash
  * @property \Carbon\CarbonImmutable|null $sla_due_at
  * @property \Carbon\CarbonImmutable|null $first_response_at
  * @property \Carbon\CarbonImmutable|null $resolved_at
@@ -53,6 +55,7 @@ final class Ticket extends DataModel
     use BelongsToProject;
     use BelongsToQueue;
     use HasTicketMessages;
+    use IndexesEncryptedEmails;
 
     public const string TABLE = 'board_tickets';
 
@@ -65,6 +68,8 @@ final class Ticket extends DataModel
     public const string ASSIGNEE_ID = 'assignee_id';
 
     public const string REQUESTER_EMAIL = 'requester_email';
+
+    public const string REQUESTER_EMAIL_HASH = 'requester_email_hash';
 
     public const string SLA_DUE_AT = 'sla_due_at';
 
@@ -90,6 +95,11 @@ final class Ticket extends DataModel
     /**
      * Numer do wyświetlenia (ZG-2041).
      */
+    public static function emailIndexes(): array
+    {
+        return [self::REQUESTER_EMAIL => self::REQUESTER_EMAIL_HASH];
+    }
+
     public function reference(): string
     {
         return self::NUMBER_PREFIX . $this->number;
@@ -113,7 +123,8 @@ final class Ticket extends DataModel
             TicketQueue::FOREIGN_KEY => 'integer',
             self::PRIORITY => TicketPriority::class,
             self::ASSIGNEE_ID => 'integer',
-            self::REQUESTER_EMAIL => 'string',
+            self::REQUESTER_EMAIL => 'encrypted',
+            self::REQUESTER_EMAIL_HASH => 'string',
             self::SLA_DUE_AT => 'immutable_datetime',
             self::FIRST_RESPONSE_AT => 'immutable_datetime',
             self::RESOLVED_AT => 'immutable_datetime',

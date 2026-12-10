@@ -28,7 +28,7 @@ return [
     'sync_queued' => 'Sync queued.',
     'never' => 'not yet',
     'from_mail' => 'From mail (:count)',
-    'archive_hint' => 'Archive folder (optional): imported messages are moved out of the mailbox into this folder so no second copy stays there. The folder is created if missing.',
+    'archive_hint' => 'Archive folder: imported messages are always moved out of the mailbox into this folder so no second copy stays there. Empty — the “:folder” folder. The folder is created if missing.',
     'no_subject' => '(no subject)',
     'empty_body' => '(empty message)',
     'state' => [

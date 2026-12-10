@@ -58,9 +58,7 @@ final readonly class SyncMailbox
                 }
             }
 
-            if ($mailbox->archive_folder !== null && $mailbox->archive_folder !== '') {
-                $this->client->move($settings, array_map(static fn($mail): int => $mail->uid, $mails), $mailbox->archive_folder);
-            }
+            $this->client->move($settings, array_map(static fn($mail): int => $mail->uid, $mails), $mailbox->archiveFolder());
         } catch (ImapUnavailable $exception) {
             $mailbox->forceFill([Mailbox::LAST_ERROR => Str::limit($exception->getMessage(), Mailbox::ERROR_LENGTH, '')])->save();
 

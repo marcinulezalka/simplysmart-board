@@ -108,6 +108,44 @@ final class MailInboxTest extends BoardTestCase
         $this->assertSame(['Archiwum/Zgłoszenia' => [$this->client->mails[0]->uid]], $this->client->moved);
     }
 
+    public function test_processed_mail_goes_to_the_default_archive_when_the_mailbox_has_none(): void
+    {
+        $mailbox = $this->mailbox();
+        $this->client->mails = [self::mail('domyslne@klient.pl', 'jan@klient.pl', 'Pytanie', 'Treść')];
+
+        app(SyncMailbox::class)->sync($mailbox);
+
+        $this->assertSame([Mailbox::DEFAULT_ARCHIVE_FOLDER => [$this->client->mails[0]->uid]], $this->client->moved);
+    }
+
+    public function test_sender_addresses_are_encrypted_at_rest_and_found_by_their_index(): void
+    {
+        $this->client->mails = [self::mail('adres@klient.pl', 'Jan@Klient.pl', 'Awaria', 'Treść')];
+
+        app(SyncMailbox::class)->sync($this->mailbox());
+
+        $ticket = Ticket::query()->sole();
+        $this->assertSame('Jan@Klient.pl', $ticket->requester_email);
+        $this->assertStringNotContainsString('klient.pl', strtolower((string) DB::table(Ticket::TABLE)->value(Ticket::REQUESTER_EMAIL)));
+        $this->assertStringNotContainsString('klient.pl', strtolower((string) DB::table(TicketMessage::TABLE)->value(TicketMessage::SENDER_EMAIL)));
+        $this->assertSame($ticket->id, Ticket::query()->whereEmail(Ticket::REQUESTER_EMAIL, 'jan@klient.pl')->value('id'));
+        $this->assertSame(1, TicketMessage::query()->whereEmail(TicketMessage::SENDER_EMAIL, 'jan@klient.pl')->count());
+    }
+
+    public function test_plain_addresses_saved_before_encryption_are_encrypted_by_the_command(): void
+    {
+        $this->client->mails = [self::mail('stary@klient.pl', 'jan@klient.pl', 'Awaria', 'Treść')];
+        app(SyncMailbox::class)->sync($this->mailbox());
+        DB::table(Ticket::TABLE)->update([Ticket::REQUESTER_EMAIL => 'jan@klient.pl', Ticket::REQUESTER_EMAIL_HASH => null]);
+
+        $this->artisan('board:emails:encrypt')->assertSuccessful();
+        $this->artisan('board:emails:encrypt')->expectsOutputToContain('0')->assertSuccessful();
+
+        $this->assertNotSame('jan@klient.pl', DB::table(Ticket::TABLE)->value(Ticket::REQUESTER_EMAIL));
+        $this->assertSame('jan@klient.pl', Ticket::query()->sole()->requester_email);
+        $this->assertSame(1, Ticket::query()->whereEmail(Ticket::REQUESTER_EMAIL, 'jan@klient.pl')->count());
+    }
+
     public function test_failed_sync_keeps_error_on_mailbox(): void
     {
         $mailbox = $this->mailbox();

@@ -15,8 +15,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
   linkuje opublikowane polityki prywatności i cookies, a pasek zgody na cookies polygonu ma okno ustawień kategorii
   i odsyła do ustawień przeglądarki. Formularz dopasowania (okno modalne, bez JS sekcja) z przyciskami opcji
   z ikonami, suwakiem liczby użytkowników 1–100+ i pytaniem o opisane i stosowane procesy działania ocenia zgłoszenie (pozytywne dopasowanie z pakietem, budżet poniżej progu albo brak dopasowania), pokazuje wynik
-  i wysyła zgłoszenie mailem na `BOARD_LANDING_CONTACT_EMAIL` (pusty — `MAIL_FROM_ADDRESS`), z limitem żądań, zgodą
-  na kontakt i pułapką na boty. Landing jest indeksowany; zalogowany członek zespołu trafia jak dotąd na swoją stronę
+  i zapisuje zgłoszenie w bazie jako zgłoszenie board (bez maila; organizacja `BOARD_LANDING_ORGANIZATION`, kolejka ze
+  źródłem „Formularz na stronie”, brak dopasowania z niskim priorytetem) — zespół odpowiada z wątku zgłoszenia; z
+  limitem żądań, zgodą na kontakt i pułapką na boty. Landing jest indeksowany; zalogowany członek zespołu trafia jak dotąd na swoją stronę
   startową.
 - Szkielet paczki (etap 0): strefa zespołu `board` na mechanizmie stref polygon (`BOARD_SLUG`), logowanie kodem
   z e-maila i PIN-em (ekrany polygonu do etapu 1), komenda `board:account:create`, role `owner`, `manager`,
@@ -67,11 +68,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
 
 ### Zmienione
 
+- Adresy e-mail zgłaszającego (`board_tickets.requester_email`) i nadawcy wiadomości
+  (`board_ticket_messages.sender_email`) szyfrowane w bazie (cast `encrypted`) z indeksem ślepym HMAC polygonu
+  (`requester_email_hash`, `sender_email_hash`, wyszukiwanie `whereEmail()`). Po migracji adresy zapisane wcześniej
+  jawnie szyfruje raz `php artisan board:emails:encrypt`.
 - Poczta na wspólnym kliencie IMAP polygonu (`Contracts\ImapClient`, DirectoryTree/ImapEngine) zamiast
   `webklex/php-imap` (zależność usunięta): szyfrowanie skrzynki wymagane (bez opcji „bez szyfrowania”), certyfikat
   zawsze weryfikowany, HTML maili zamieniany na czysty tekst. Treść wiadomości zgłoszeń szyfrowana w bazie (cast
-  `encrypted`, kolumna `mediumText`), nowy opcjonalny folder archiwum skrzynki (`archive_folder`) — przetworzone maile
-  są przenoszone ze skrzynki. Usunięte `Contracts\MailboxClient`, `Mail\Inbox\WebklexMailboxClient`, `IncomingMail`,
+  `encrypted`, kolumna `mediumText`), folder archiwum skrzynki (`archive_folder`, pusty — `Archiwum`) — przetworzone
+  maile są zawsze przenoszone ze skrzynki. Usunięte `Contracts\MailboxClient`, `Mail\Inbox\WebklexMailboxClient`, `IncomingMail`,
   `MailboxUnavailable`. Model skrzynki na `ImapMailbox` polygonu (dziedziczenie), walidacja na `ImapSettingsRules`, testy na
   `FakeImapClient` polygonu (usunięty własny fake); hasło skrzynki najwyżej 255 znaków.
 - Przegląd SOLID i DRY (etap 9): formularze strefy dziedziczą `Http\Requests\BoardFormRequest`, a tokeny klienta,

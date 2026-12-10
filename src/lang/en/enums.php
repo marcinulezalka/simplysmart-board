@@ -25,6 +25,7 @@ return [
     'queue_source' => [
         'manual' => 'Manual',
         'email' => 'E-mail',
+        'landing' => 'Website form',
     ],
     'ticket_priority' => [
         'low' => 'Low',

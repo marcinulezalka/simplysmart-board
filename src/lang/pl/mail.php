@@ -28,7 +28,7 @@ return [
     'sync_queued' => 'Synchronizacja dodana do kolejki.',
     'never' => 'jeszcze nie',
     'from_mail' => 'Z poczty (:count)',
-    'archive_hint' => 'Folder archiwum (opcjonalny): po imporcie wiadomości są przenoszone ze skrzynki do tego folderu, żeby nie zostawała druga kopia. Folder powstanie sam, jeśli go nie ma.',
+    'archive_hint' => 'Folder archiwum: po imporcie wiadomości są zawsze przenoszone ze skrzynki do tego folderu, żeby nie zostawała druga kopia. Puste pole — folder „:folder”. Folder powstanie sam, jeśli go nie ma.',
     'no_subject' => '(bez tematu)',
     'empty_body' => '(pusta wiadomość)',
     'state' => [

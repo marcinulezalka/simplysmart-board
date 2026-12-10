@@ -51,13 +51,13 @@ skrzynki IMAP z kolejką nowych zgłoszeń i pasek akcji „Testuj połączenie�
             <x-board::select id="encryption" name="encryption" :label="text_data($model, 'encryption')" :options="$encryptions" :selected="old('encryption', $mailbox->encryption?->value ?? '')" required />
             <x-board::field id="port" name="port" type="number" min="1" max="65535" :label="text_data($model, 'port')" :value="old('port', $mailbox->port)" required />
             <x-board::field id="folder" name="folder" :label="text_data($model, 'folder')" :value="old('folder', $mailbox->folder)" required maxlength="100" />
-            <x-board::field id="archive_folder" name="archive_folder" :label="text_data($model, 'archive_folder')" :value="old('archive_folder', $mailbox->archive_folder)" maxlength="100" />
+            <x-board::field id="archive_folder" name="archive_folder" :label="text_data($model, 'archive_folder')" :value="old('archive_folder', $mailbox->archive_folder)" maxlength="100" :placeholder="\Simplysmart\Board\Models\Mailbox::DEFAULT_ARCHIVE_FOLDER" />
             <x-board::field id="username" name="username" :label="text_data($model, 'username')" :value="old('username', $mailbox->username)" required maxlength="255" autocomplete="off" />
             <x-board::field id="password" name="password" type="password" :label="text_data($model, 'password')" autocomplete="new-password" maxlength="500" :required="! $mailbox->exists" />
             <x-board::select wide id="queue" name="queue" :label="text_data($model, 'queue_id')" :options="$queues->mapWithKeys(static fn ($queue): array => [$queue->token => $queue->name])->all()" :selected="old('queue', $mailbox->queue?->token)" />
             <label class="bd-check bd-form__wide"><input type="hidden" name="is_active" value="0"><input type="checkbox" name="is_active" value="1" @checked(old('is_active', $mailbox->is_active))> {{ text('board::mail.active') }}</label>
         </div>
-        <p class="bd-hint">{{ text('board::mail.archive_hint') }}</p>
+        <p class="bd-hint">{{ text('board::mail.archive_hint', ['folder' => \Simplysmart\Board\Models\Mailbox::DEFAULT_ARCHIVE_FOLDER]) }}</p>
         @if ($mailbox->exists)
             <p class="bd-hint">{{ text('board::mail.password_keep') }}</p>
         @endif

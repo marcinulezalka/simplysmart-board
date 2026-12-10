@@ -14,13 +14,14 @@ declare(strict_types=1);
 namespace Simplysmart\Board\Enums;
 
 /**
- * Źródło zgłoszeń kolejki (kolumna `source` tabeli `board_queues`): zakładane ręcznie przez zespół albo importowane
- * ze skrzynki pocztowej (etap 6). Etykiety: `board::enums.queue_source.*`.
+ * Źródło zgłoszeń kolejki (kolumna `source` tabeli `board_queues`): zakładane ręcznie przez zespół, importowane
+ * ze skrzynki pocztowej (etap 6) albo z formularza dopasowania landingu (Landing\LandingTickets). Etykiety: `board::enums.queue_source.*`.
  */
 enum QueueSource: string
 {
     case Manual = 'manual';
     case Email = 'email';
+    case Landing = 'landing';
 
     public function label(): string
     {

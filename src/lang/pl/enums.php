@@ -25,6 +25,7 @@ return [
     'queue_source' => [
         'manual' => 'Ręcznie',
         'email' => 'E-mail',
+        'landing' => 'Formularz na stronie',
     ],
     'ticket_priority' => [
         'low' => 'Niski',

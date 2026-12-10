@@ -13,19 +13,17 @@ declare(strict_types=1);
 
 namespace Simplysmart\Board\Http\Controllers;
 
-use Illuminate\Config\Repository;
-use Illuminate\Contracts\Mail\Mailer;
 use Illuminate\Http\RedirectResponse;
 use Simplysmart\Board\Http\Requests\LandingMatchRequest;
+use Simplysmart\Board\Landing\LandingTickets;
 use Simplysmart\Board\Landing\MatchAssessment;
 use Simplysmart\Board\Landing\MatchForm;
-use Simplysmart\Board\Mail\LandingMatchMail;
 use Simplysmart\Board\Providers\BoardServiceProvider;
 
 /**
- * Formularz dopasowania z landingu: ocena (Landing\MatchAssessment), jeden mail ze zgłoszeniem i wynikiem
- * (Mail\LandingMatchMail) na adres kontaktu landingu (`board.landing.contact_email`, pusty — MAIL_FROM_ADDRESS)
- * i powrót do sekcji formularza z wynikiem w sesji (`landing_match`). Wypełniona pułapka — powrót bez maila i wyniku.
+ * Formularz dopasowania z landingu: ocena (Landing\MatchAssessment), zgłoszenie z odpowiedziami i wynikiem
+ * zapisane w bazie (Landing\LandingTickets — zespół odpowiada z wątku zgłoszenia) i powrót do sekcji formularza
+ * z wynikiem w sesji (`landing_match`). Wypełniona pułapka — powrót bez zgłoszenia i wyniku.
  */
 final readonly class LandingMatchController
 {
@@ -36,8 +34,7 @@ final readonly class LandingMatchController
 
     public function __construct(
         private MatchAssessment $assessment,
-        private Mailer $mailer,
-        private Repository $config,
+        private LandingTickets $tickets,
     ) {}
 
     public function __invoke(LandingMatchRequest $request): RedirectResponse
@@ -52,21 +49,9 @@ final readonly class LandingMatchController
         $answers = $request->safe()->except([MatchForm::CONSENT, MatchForm::TRAP]);
         $result = $this->assessment->assess($answers);
 
-        $this->mailer->to($this->contactEmail())->send(new LandingMatchMail($answers, $result));
+        $this->tickets->open($answers, $result);
 
         return $back->with(self::SESSION_KEY, $result->toArray());
     }
 
-    private function contactEmail(): string
-    {
-        foreach (['board.landing.contact_email', 'mail.from.address'] as $key) {
-            $email = $this->config->get($key);
-
-            if (is_string($email) && $email !== '') {
-                return $email;
-            }
-        }
-
-        return '';
-    }
 }
