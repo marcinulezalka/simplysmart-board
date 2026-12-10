@@ -100,7 +100,7 @@ class ProjectsTest extends BoardTestCase
         $this->post(route('board.projects.store'), ['name' => 'Szkic projektu', 'code' => 'S-1', 'draft' => '1']);
 
         $this->get(route('board.projects.index'))->assertOk()->assertSee('Aktywny projekt')->assertSee('Szkic projektu');
-        $this->get(route('board.projects.index', ['status' => 'draft']))->assertOk()->assertDontSee('Aktywny projekt')->assertSee('Szkic projektu');
+        $this->get(route('board.projects.index', ['status' => 'draft']))->assertOk()->assertDontSee('">Aktywny projekt</a>', false)->assertSee('Szkic projektu');
     }
 
     public function test_a_manager_changes_the_project_status_and_milestones(): void

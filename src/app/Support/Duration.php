@@ -14,7 +14,8 @@ declare(strict_types=1);
 namespace Simplysmart\Board\Support;
 
 /**
- * Krótki zapis czasu z minut do plakietek i list: „2 d 3 h”, „3 h 20 min”, „45 min” (jednostki z `board::layout.units`).
+ * Zapis czasu do plakietek i list (jednostki z `board::layout.units`): krótki z minut („2 d 3 h”, „3 h 20 min”,
+ * „45 min”), suma pracy z sekund („1 h 05”) i licznik („01:05:09”).
  */
 final class Duration
 {
@@ -38,5 +39,25 @@ final class Duration
         }
 
         return $rest . ' ' . text('board::layout.units.minute');
+    }
+
+    /**
+     * Suma czasu pracy z sekund: „{h} h {mm}” (np. „1 h 05”, „0 h 40”).
+     */
+    public static function hours(int $seconds): string
+    {
+        $minutes = intdiv(max(0, $seconds), self::MINUTES_PER_HOUR);
+
+        return intdiv($minutes, self::MINUTES_PER_HOUR) . ' ' . text('board::layout.units.hour') . ' ' . str_pad((string) ($minutes % self::MINUTES_PER_HOUR), 2, '0', STR_PAD_LEFT);
+    }
+
+    /**
+     * Licznik z sekund: „hh:mm:ss”.
+     */
+    public static function clock(int $seconds): string
+    {
+        $seconds = max(0, $seconds);
+
+        return sprintf('%02d:%02d:%02d', intdiv($seconds, 3600), intdiv($seconds % 3600, 60), $seconds % 60);
     }
 }

@@ -46,6 +46,9 @@ enum Icon: string
     case Check = 'checkmark-20-regular';
     case Undo = 'arrow-undo-20-regular';
     case Person = 'person-20-regular';
+    case Play = 'play-20-regular';
+    case Stop = 'stop-20-regular';
+    case Delete = 'delete-20-regular';
 
     /** Prefiks zestawu Iconify. */
     public const string SET = 'fluent';

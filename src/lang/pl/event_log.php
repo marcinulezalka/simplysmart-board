@@ -21,5 +21,7 @@ return [
         'board_queues' => 'kolejka zgłoszeń',
         'board_tickets' => 'zgłoszenie',
         'board_ticket_messages' => 'wiadomość zgłoszenia',
+        'board_time_tasks' => 'zadanie czasu pracy',
+        'board_time_segments' => 'wpis czasu pracy',
     ],
 ];

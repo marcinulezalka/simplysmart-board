@@ -8,7 +8,7 @@ Plan i decyzje: dokument „Plan przeniesienia Wellserwis Core do paczki board�
 | 1 | motyw Fluent 2, layout (pasek boczny, navbar), ekrany logowania | gotowy |
 | 2 | klienci (kontrahenci polygonu) i projekty | gotowy |
 | 3 | zgłoszenia, kolejki, SLA (godziny kalendarzowe albo godziny pracy) | gotowy |
-| 4 | czas pracy: zadania, segmenty, licznik, widok zespołu | — |
+| 4 | czas pracy: zadania, segmenty, licznik, widok zespołu | gotowy |
 | 5 | sejf haseł: szyfrowanie, PIN, dziennik, linki czasowe | — |
 | 6 | integracja poczty IMAP | — |
 | 7 | import danych startowych i pierwsze wdrożenie produkcyjne | — |

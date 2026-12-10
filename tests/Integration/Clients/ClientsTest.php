@@ -54,7 +54,7 @@ class ClientsTest extends BoardTestCase
         $this->post(route('board.projects.store'), ['name' => 'Sklep B2B', 'code' => 'WEB-1', 'client' => $client->token]);
 
         $this->get(route('board.clients.index'))->assertOk()->assertSee('Sklep Kowalski')->assertSee('Jan Kowalski')->assertSee('Hotel Morski');
-        $this->get(route('board.clients.index', ['q' => 'morski']))->assertOk()->assertSee('Hotel Morski')->assertDontSee('Sklep Kowalski');
+        $this->get(route('board.clients.index', ['q' => 'morski']))->assertOk()->assertSee('Hotel Morski')->assertDontSee('bd-table__primary">Sklep Kowalski', false);
         $this->assertSame(1, Project::query()->where('contractor_id', $client->id)->count());
     }
 

@@ -1,6 +1,6 @@
 {{-- Pulpit strefy `board` (C1): kafelki sekcji konta (Navigation\BoardNavigation), a z podglądem zgłoszeń i projektów —
 karty „Kolejka SLA” (najbliższe terminy), „Projekty w toku” i „Ostatnie zgłoszenia” (Http\Controllers\DashboardController;
-null — karta ukryta). Monitoring czasu pracy dochodzi w etapie 4. --}}
+null — karta ukryta) oraz monitoring czasu pracy z `time.track` (time._day). --}}
 @extends('board::layouts.app')
 @php($zone = \Simplysmart\Board\Providers\BoardServiceProvider::ZONE)
 @php($tiles = array_filter(array_merge(...array_values($navigation)), static fn ($tile): bool => ! $tile->current))
@@ -9,6 +9,10 @@ null — karta ukryta). Monitoring czasu pracy dochodzi w etapie 4. --}}
 @section('lead', text('board::layout.dashboard.lead'))
 
 @section('content')
+    @if ($tracksTime)
+        @include('board::time._day', ['showFullView' => true])
+    @endif
+
     @if ($slaQueue !== null || $activeProjects !== null)
         <div class="bd-grid">
             @if ($slaQueue !== null)

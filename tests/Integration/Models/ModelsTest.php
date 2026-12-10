@@ -25,6 +25,8 @@ use Simplysmart\Board\Models\ProjectStage;
 use Simplysmart\Board\Models\Ticket;
 use Simplysmart\Board\Models\TicketMessage;
 use Simplysmart\Board\Models\TicketQueue;
+use Simplysmart\Board\Models\TimeSegment;
+use Simplysmart\Board\Models\TimeTask;
 use Simplysmart\Polygon\Database\History;
 use Tests\TestCase;
 
@@ -50,6 +52,8 @@ class ModelsTest extends TestCase
             'ticket queue' => [TicketQueue::class],
             'ticket' => [Ticket::class],
             'ticket message' => [TicketMessage::class],
+            'time task' => [TimeTask::class],
+            'time segment' => [TimeSegment::class],
         ];
     }
 

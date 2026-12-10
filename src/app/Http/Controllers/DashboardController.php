@@ -24,8 +24,8 @@ use Simplysmart\Board\Support\BoardContext;
 
 /**
  * Pulpit (C1): kafelki sekcji konta, a z podglądem zgłoszeń — kolejka SLA (najbliższe terminy) i ostatnie zgłoszenia;
- * z podglądem projektów — projekty w toku. Konto bez organizacji widzi same kafelki. Monitoring czasu dochodzi
- * w etapie 4.
+ * z podglądem projektów — projekty w toku, z `time.track` — monitoring czasu pracy. Konto bez organizacji widzi same
+ * kafelki.
  */
 final readonly class DashboardController
 {
@@ -45,6 +45,7 @@ final readonly class DashboardController
 
         return view('board::home.dashboard', [
             'navigation' => $this->navigation->groups($request),
+            'tracksTime' => $organization !== null && $this->context->can(BoardPermission::TimeTrack),
             'slaQueue' => $seesTickets ? $tickets->slaQueue($organization, self::CARD_ROWS) : null,
             'recentTickets' => $seesTickets ? $tickets->recent($organization, self::CARD_ROWS) : null,
             'activeProjects' => $seesProjects ? $projects->in($organization, ProjectStatus::Active)->take(self::CARD_ROWS) : null,

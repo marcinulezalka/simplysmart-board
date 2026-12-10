@@ -29,3 +29,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
   Pulpit z kartami „Kolejka SLA”, „Projekty w toku” i „Ostatnie zgłoszenia”; liczba zgłoszeń na liście klientów,
   zgłoszenia i kolejka na widoku projektu. Nowe tabele `board_queues`, `board_tickets`, `board_ticket_messages`
   i kolumna `board_projects.queue_id`; uprawnienia tras `tickets.*` i `settings.manage`.
+- Czas pracy (etap 4): licznik z jednym trwającym segmentem na konto, start i stop JSON-em (bez JS zwykłym
+  formularzem), start zadania o tym samym tytule i projekcie tego dnia dopisuje segment, segment kończy się sam
+  o północy albo po `BOARD_TIME_MAX_RUNNING_HOURS`; monitoring dnia na pulpicie z edycją godzin i usuwaniem
+  z dwustopniowym potwierdzeniem, ekran „Czas pracy” z kartami zespołu (`time.team`) i panel czasu na pływającym
+  panelu polygonu z licznikiem liczonym od chwili startu z serwera. Nowe tabele `board_time_tasks`
+  i `board_time_segments`, skrypt strefy `resources/js/board.js`.

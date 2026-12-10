@@ -23,6 +23,7 @@ use Simplysmart\Board\Http\Controllers\SettingsController;
 use Simplysmart\Board\Http\Controllers\TicketMessagesController;
 use Simplysmart\Board\Http\Controllers\TicketsController;
 use Simplysmart\Board\Http\Controllers\TicketStateController;
+use Simplysmart\Board\Http\Controllers\TimeController;
 use Simplysmart\Polygon\Zones\ZonePermission;
 
 /*
@@ -73,4 +74,13 @@ Route::middleware(ZonePermission::middleware(BoardPermission::SettingsManage))->
     Route::post('settings/queues', [QueuesController::class, 'store'])->name('settings.queues.store');
     Route::get('settings/queues/{queue}/edit', [QueuesController::class, 'edit'])->name('settings.queues.edit');
     Route::put('settings/queues/{queue}', [QueuesController::class, 'update'])->name('settings.queues.update');
+});
+
+Route::middleware(ZonePermission::middleware(BoardPermission::TimeTrack))->group(static function (): void {
+    Route::get('time', [TimeController::class, 'index'])->name('time.index');
+    Route::get('time/state', [TimeController::class, 'state'])->name('time.state');
+    Route::post('time/start', [TimeController::class, 'start'])->name('time.start');
+    Route::post('time/stop', [TimeController::class, 'stop'])->name('time.stop');
+    Route::patch('time/segments/{segment}', [TimeController::class, 'update'])->name('time.segments.update')->where('segment', '[A-Za-z0-9]{64}');
+    Route::delete('time/segments/{segment}', [TimeController::class, 'destroy'])->name('time.segments.destroy')->where('segment', '[A-Za-z0-9]{64}');
 });

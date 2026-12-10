@@ -5,10 +5,15 @@ Sekcje: `title` (h1, ostatni okruszek i <title>), `lead`, `page-actions` (przyci
 w navbarze), `content`. --}}
 @extends('board::layouts.document')
 @inject('boardNavigation', \Simplysmart\Board\Navigation\BoardNavigation::class)
+@inject('boardContext', \Simplysmart\Board\Support\BoardContext::class)
 @inject('panelScreen', \Simplysmart\Polygon\Panel\PanelScreen::class)
 @php($zone = \Simplysmart\Board\Providers\BoardServiceProvider::ZONE)
 @php($navigation ??= $boardNavigation->groups(request()))
 @php($boardAvatar = $panelScreen->avatar())
+
+@push('head')
+    @packageAssets('polygon', \Simplysmart\Polygon\FloatingPanel\FloatingPanelAssets::ENTRIES)
+@endpush
 
 @section('body')
     <a class="bd-skip-link" href="#bd-content">{{ text('board::layout.skip') }}</a>
@@ -58,4 +63,7 @@ w navbarze), `content`. --}}
             </main>
         </div>
     </div>
+    @if ($boardContext->organizationOrNull() !== null && $boardContext->can(\Simplysmart\Board\Enums\BoardPermission::TimeTrack))
+        @include('board::time._panel')
+    @endif
 @endsection

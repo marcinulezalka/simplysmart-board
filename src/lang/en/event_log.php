@@ -21,5 +21,7 @@ return [
         'board_queues' => 'ticket queue',
         'board_tickets' => 'ticket',
         'board_ticket_messages' => 'ticket message',
+        'board_time_tasks' => 'time task',
+        'board_time_segments' => 'time entry',
     ],
 ];

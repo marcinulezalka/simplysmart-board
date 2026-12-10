@@ -1,5 +1,5 @@
 {{-- Dokument HTML strefy `board`: tryb koloru i rozmiar tekstu z preferencji (View\ColorThemePreference,
-View\FontSizePreference polygonu) na <html>, arkusze Fluent 2 paczki (Support\BoardAssets). Sekcje: `title`, `body`;
+View\FontSizePreference polygonu) na <html>, arkusze Fluent 2 i skrypt paczki (Support\BoardAssets). Sekcje: `title`, `body`;
 stos `head`. Nazwa marki z APP_NAME. --}}
 @inject('themePreference', \Simplysmart\Polygon\View\ColorThemePreference::class)
 @inject('fontSizePreference', \Simplysmart\Polygon\View\FontSizePreference::class)

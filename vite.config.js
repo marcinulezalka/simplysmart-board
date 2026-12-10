@@ -23,6 +23,7 @@ export default {
                 'resources/scss/board/theme.scss',
                 'resources/scss/board/wcag/theme.scss',
                 'resources/scss/board/wcag-contrast/theme.scss',
+                'resources/js/board.js',
             ],
         },
     },
