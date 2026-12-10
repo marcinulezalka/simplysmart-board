@@ -24,6 +24,7 @@ use Simplysmart\Board\Http\Controllers\TicketMessagesController;
 use Simplysmart\Board\Http\Controllers\TicketsController;
 use Simplysmart\Board\Http\Controllers\TicketStateController;
 use Simplysmart\Board\Http\Controllers\TimeController;
+use Simplysmart\Board\Http\Controllers\VaultController;
 use Simplysmart\Polygon\Zones\ZonePermission;
 
 /*
@@ -83,4 +84,19 @@ Route::middleware(ZonePermission::middleware(BoardPermission::TimeTrack))->group
     Route::post('time/stop', [TimeController::class, 'stop'])->name('time.stop');
     Route::patch('time/segments/{segment}', [TimeController::class, 'update'])->name('time.segments.update')->where('segment', '[A-Za-z0-9]{64}');
     Route::delete('time/segments/{segment}', [TimeController::class, 'destroy'])->name('time.segments.destroy')->where('segment', '[A-Za-z0-9]{64}');
+});
+
+Route::middleware(ZonePermission::middleware(BoardPermission::VaultView))->group(static function (): void {
+    Route::get('vault', [VaultController::class, 'index'])->name('vault.index');
+    Route::get('vault/{entry}', [VaultController::class, 'show'])->name('vault.show')->where('entry', '[A-Za-z0-9]{64}');
+    Route::get('vault/{entry}/edit', [VaultController::class, 'edit'])->name('vault.edit')->where('entry', '[A-Za-z0-9]{64}');
+    Route::put('vault/{entry}', [VaultController::class, 'update'])->name('vault.update')->where('entry', '[A-Za-z0-9]{64}');
+    Route::post('vault/{entry}/reveal', [VaultController::class, 'reveal'])->name('vault.reveal')->where('entry', '[A-Za-z0-9]{64}')->middleware('throttle:20,1');
+    Route::post('vault/{entry}/copied', [VaultController::class, 'copied'])->name('vault.copied')->where('entry', '[A-Za-z0-9]{64}');
+    Route::post('vault/{entry}/links', [VaultController::class, 'link'])->name('vault.links.store')->where('entry', '[A-Za-z0-9]{64}');
+});
+
+Route::middleware(ZonePermission::middleware(BoardPermission::VaultManage))->group(static function (): void {
+    Route::get('vault-entries/create', [VaultController::class, 'create'])->name('vault.create');
+    Route::post('vault', [VaultController::class, 'store'])->name('vault.store');
 });

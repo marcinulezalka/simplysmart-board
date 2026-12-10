@@ -43,4 +43,24 @@ return [
         'outgoing' => 'Reply',
         'note' => 'Internal note',
     ],
+    'vault_entry_kind' => [
+        'ftp' => 'FTP',
+        'ssh' => 'SSH',
+        'panel' => 'Panel',
+        'database' => 'Database',
+        'other' => 'Other',
+    ],
+    'vault_access_level' => [
+        'view' => 'View',
+        'edit' => 'Edit',
+    ],
+    'vault_action' => [
+        'reveal' => 'Reveal',
+        'copy' => 'Copy',
+        'pin_failed' => 'Wrong PIN',
+        'link_created' => 'Link created',
+        'link_opened' => 'Link opened',
+        'link_expired' => 'Expired link',
+        'updated' => 'Entry changed',
+    ],
 ];

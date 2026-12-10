@@ -43,4 +43,24 @@ return [
         'outgoing' => 'Odpowiedź',
         'note' => 'Notatka wewnętrzna',
     ],
+    'vault_entry_kind' => [
+        'ftp' => 'FTP',
+        'ssh' => 'SSH',
+        'panel' => 'Panel',
+        'database' => 'Baza danych',
+        'other' => 'Inne',
+    ],
+    'vault_access_level' => [
+        'view' => 'Podgląd',
+        'edit' => 'Edycja',
+    ],
+    'vault_action' => [
+        'reveal' => 'Odsłonięcie',
+        'copy' => 'Kopia',
+        'pin_failed' => 'Błędny PIN',
+        'link_created' => 'Link utworzony',
+        'link_opened' => 'Link otwarty',
+        'link_expired' => 'Link wygasły',
+        'updated' => 'Zmiana wpisu',
+    ],
 ];

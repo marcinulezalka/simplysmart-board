@@ -13,7 +13,8 @@ import { initFloatingPanel } from '../../../../polygon/src/resources/js/floating
  * Zachowanie strefy board: pływający panel czasu (mechanizm polygonu), licznik hh:mm:ss liczony od chwili startu
  * z serwera ([data-bd-timer]), start i stop licznika JSON-em z błędem przy formularzu i odświeżeniem widoku po sukcesie,
  * wyszukiwarka projektów panelu i dwustopniowe potwierdzenie usunięcia ([data-bd-confirm]: pierwsze kliknięcie zmienia
- * przycisk na „Potwierdź”, drugie wysyła, po 5 s wraca kosz). Bez JS wszystko działa zwykłymi formularzami.
+ * przycisk na „Potwierdź”, drugie wysyła, po 5 s wraca kosz), modal PIN-u sejfu z odsłonięciem JSON-em, ukryciem po
+ * czasie z serwera i kopiowaniem z zapisem w dzienniku. Bez JS wszystko działa zwykłymi formularzami.
  */
 initFloatingPanel();
 
@@ -103,6 +104,77 @@ document.querySelectorAll('[data-bd-confirm]').forEach((form) => {
         }, CONFIRM_TIMEOUT);
     });
     form.addEventListener('reset', () => window.clearTimeout(timeout));
+});
+
+const csrf = () => document.querySelector('input[name="_token"]')?.value ?? '';
+
+function maskSecret(root) {
+    const value = root.querySelector('[data-bd-secret]');
+    value.textContent = '••••••••••';
+    delete value.dataset.bdRevealed;
+    delete root.dataset.bdValue;
+    root.querySelector('[data-bd-reveal-button]').hidden = false;
+    root.querySelector('[data-bd-copy-button]').hidden = true;
+}
+
+function showSecret(root, secret) {
+    const value = root.querySelector('[data-bd-secret]');
+    value.textContent = secret;
+    root.dataset.bdValue = secret;
+    root.querySelector('[data-bd-reveal-button]').hidden = true;
+    root.querySelector('[data-bd-copy-button]').hidden = false;
+    window.setTimeout(() => maskSecret(root), Number(root.dataset.bdHideAfter || 30) * 1000);
+}
+
+const pinDialog = document.querySelector('[data-bd-pin-dialog]');
+let pinTarget = null;
+
+document.querySelectorAll('[data-bd-secret-root]').forEach((root) => {
+    const value = root.querySelector('[data-bd-secret]');
+    if (value.dataset.bdRevealed !== undefined) {
+        showSecret(root, value.textContent);
+    }
+    root.querySelector('[data-bd-reveal-button]').addEventListener('click', () => {
+        if (!pinDialog) {
+            return;
+        }
+        pinTarget = root;
+        pinDialog.querySelector('[data-bd-pin-subject]').textContent = root.dataset.bdSubject;
+        pinDialog.querySelector('[data-bd-pin-error]').textContent = '';
+        pinDialog.querySelector('input[name="pin"]').value = '';
+        pinDialog.showModal();
+    });
+    root.querySelector('[data-bd-copy-button]').addEventListener('click', async () => {
+        if (!root.dataset.bdValue) {
+            return;
+        }
+        await navigator.clipboard.writeText(root.dataset.bdValue);
+        fetch(root.dataset.bdCopied, { method: 'POST', headers: { Accept: 'application/json', 'X-CSRF-TOKEN': csrf() }, credentials: 'same-origin' });
+    });
+});
+
+pinDialog?.querySelector('[data-bd-pin-cancel]').addEventListener('click', () => pinDialog.close());
+pinDialog?.querySelector('[data-bd-pin-form]').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!pinTarget) {
+        return;
+    }
+    const pin = pinDialog.querySelector('input[name="pin"]');
+    const response = await fetch(pinTarget.dataset.bdReveal, {
+        method: 'POST',
+        body: new URLSearchParams({ pin: pin.value }),
+        headers: { Accept: 'application/json', 'X-CSRF-TOKEN': csrf() },
+        credentials: 'same-origin',
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (response.ok) {
+        pinDialog.close();
+        showSecret(pinTarget, payload.secret);
+        return;
+    }
+    pin.value = '';
+    pin.focus();
+    pinDialog.querySelector('[data-bd-pin-error]').textContent = payload.message ?? Object.values(payload.errors ?? {}).flat()[0] ?? '';
 });
 
 tickTimers();

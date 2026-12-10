@@ -12,13 +12,13 @@
     "src": "resources/fonts/selawik/selawik-semibold.woff2"
   },
   "resources/js/board.js": {
-    "file": "assets/board-gxTj3RTc.js",
+    "file": "assets/board-3ErytNCi.js",
     "name": "board",
     "src": "resources/js/board.js",
     "isEntry": true
   },
   "resources/scss/app.scss": {
-    "file": "assets/app-zobBtpzM.css",
+    "file": "assets/app-rO1J3rS5.css",
     "name": "app",
     "names": [
       "app.css"

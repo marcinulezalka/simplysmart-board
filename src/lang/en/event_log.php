@@ -23,5 +23,7 @@ return [
         'board_ticket_messages' => 'ticket message',
         'board_time_tasks' => 'time task',
         'board_time_segments' => 'time entry',
+        'board_vault_entries' => 'vault entry',
+        'board_vault_grants' => 'vault entry access',
     ],
 ];

@@ -35,3 +35,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
   z dwustopniowym potwierdzeniem, ekran „Czas pracy” z kartami zespołu (`time.team`) i panel czasu na pływającym
   panelu polygonu z licznikiem liczonym od chwili startu z serwera. Nowe tabele `board_time_tasks`
   i `board_time_segments`, skrypt strefy `resources/js/board.js`.
+- Sejf haseł (etap 5): wpisy projektów z sekretem szyfrowanym osobnym kluczem `BOARD_VAULT_KEY`
+  (`board:vault:key` zapisuje go w `.env` bez wypisywania, `board:vault:reencrypt` przepisuje wpisy po zmianie
+  klucza), widoczność dla zespołu projektu, osób z dostępem (podgląd / edycja) i `vault.manage`, odsłonięcie po PIN-ie
+  konta w modalu z ukryciem po 30 s i kopiowaniem, jednorazowe linki czasowe (do 24 h, skrót HMAC tokenu), dziennik
+  dostępu tylko do dopisywania, karta „Zasady sejfu” w ustawieniach. Nowe tabele `board_vault_entries`,
+  `board_vault_grants`, `board_vault_access_log`, `board_vault_links`; trasy `vault.*`.

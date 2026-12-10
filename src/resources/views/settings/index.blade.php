@@ -1,5 +1,5 @@
-{{-- Ustawienia strefy (C12): karta „Kolejki zgłoszeń” — nazwa, źródło, SLA (pierwsza odpowiedź / rozwiązanie, zegar),
-stan; „Nowa kolejka”. Zasady sejfu i integracja poczty dochodzą w etapach 5 i 6. --}}
+{{-- Ustawienia strefy (C12): karta „Zasady sejfu” (każda zasada włączona na stałe) i karta „Kolejki zgłoszeń” — nazwa, źródło, SLA (pierwsza odpowiedź / rozwiązanie, zegar),
+stan; „Nowa kolejka”. Integracja poczty dochodzi w etapie 6. --}}
 @extends('board::layouts.app')
 @php($zone = \Simplysmart\Board\Providers\BoardServiceProvider::ZONE)
 @php($model = 'board::' . \Simplysmart\Board\Models\TicketQueue::class)
@@ -8,6 +8,15 @@ stan; „Nowa kolejka”. Zasady sejfu i integracja poczty dochodzą w etapach 5
 @section('title', text('board::layout.sections.settings.label'))
 
 @section('content')
+    <section class="bd-card" aria-labelledby="vault-rules">
+        <h2 class="bd-card__title" id="vault-rules">{{ text('board::vault.rules.title') }}</h2>
+        <ul class="bd-list">
+            @foreach ([text('board::vault.rules.pin'), text('board::vault.rules.hide', ['seconds' => \Simplysmart\Board\Http\Controllers\VaultController::HIDE_AFTER_SECONDS]), text('board::vault.rules.links'), text('board::vault.rules.log')] as $rule)
+                <li class="bd-list__item"><span class="bd-list__text">{{ $rule }}</span><span class="bd-badge bd-badge--success">{{ text('board::vault.rules.on') }}</span></li>
+            @endforeach
+        </ul>
+    </section>
+
     <section class="bd-card bd-card--flush" aria-labelledby="queues-title">
         <div class="bd-card__header">
             <h2 class="bd-card__title" id="queues-title">{{ text('board::settings.queues.title') }}</h2>

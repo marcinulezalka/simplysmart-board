@@ -49,6 +49,7 @@ enum Icon: string
     case Play = 'play-20-regular';
     case Stop = 'stop-20-regular';
     case Delete = 'delete-20-regular';
+    case Copy = 'copy-20-regular';
 
     /** Prefiks zestawu Iconify. */
     public const string SET = 'fluent';

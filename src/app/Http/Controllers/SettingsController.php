@@ -18,8 +18,8 @@ use Simplysmart\Board\Queries\QueueList;
 use Simplysmart\Board\Support\BoardContext;
 
 /**
- * Ustawienia strefy (C12, uprawnienie `settings.manage`): karta „Kolejki zgłoszeń” z nazwą, źródłem i SLA. Zasady sejfu
- * i integracja poczty dochodzą w etapach 5 i 6.
+ * Ustawienia strefy (C12, uprawnienie `settings.manage`): karta „Zasady sejfu” i „Kolejki zgłoszeń” z nazwą, źródłem
+ * i SLA. Integracja poczty dochodzi w etapie 6.
  */
 final readonly class SettingsController
 {

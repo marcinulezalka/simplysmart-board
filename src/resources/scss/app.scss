@@ -850,6 +850,22 @@ a.bd-table__primary:hover { color: var(--bd-color-brand-foreground-link-hover); 
     list-style: none;
 }
 
+// ---------- Sejf ----------
+.bd-secret { display: inline-flex; align-items: center; gap: var(--bd-spacing-xxs); }
+.bd-secret__value { min-width: 6rem; word-break: break-all; }
+
+.bd-dialog {
+    width: min(26.25rem, calc(100vw - 2rem));
+    padding: var(--bd-spacing-xl);
+    border: var(--bd-stroke-width-thin) solid var(--bd-color-neutral-stroke2);
+    border-radius: var(--bd-border-radius-x-large);
+    background: var(--bd-color-neutral-background1);
+    color: var(--bd-color-neutral-foreground1);
+    box-shadow: var(--bd-shadow28);
+
+    &::backdrop { background: rgb(15 23 42 / 45%); }
+}
+
 @media (width < 52.5rem) {
     .bd-split { grid-template-columns: minmax(0, 1fr); }
     .bd-message-item--outgoing { margin-left: 0; }

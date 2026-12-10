@@ -23,5 +23,7 @@ return [
         'board_ticket_messages' => 'wiadomość zgłoszenia',
         'board_time_tasks' => 'zadanie czasu pracy',
         'board_time_segments' => 'wpis czasu pracy',
+        'board_vault_entries' => 'wpis sejfu',
+        'board_vault_grants' => 'dostęp do wpisu sejfu',
     ],
 ];

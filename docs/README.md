@@ -9,7 +9,7 @@ Plan i decyzje: dokument „Plan przeniesienia Wellserwis Core do paczki board�
 | 2 | klienci (kontrahenci polygonu) i projekty | gotowy |
 | 3 | zgłoszenia, kolejki, SLA (godziny kalendarzowe albo godziny pracy) | gotowy |
 | 4 | czas pracy: zadania, segmenty, licznik, widok zespołu | gotowy |
-| 5 | sejf haseł: szyfrowanie, PIN, dziennik, linki czasowe | — |
+| 5 | sejf haseł: szyfrowanie, PIN, dziennik, linki czasowe | gotowy |
 | 6 | integracja poczty IMAP | — |
 | 7 | import danych startowych i pierwsze wdrożenie produkcyjne | — |
 | 8 | portal klienta (osobna strefa) | — |

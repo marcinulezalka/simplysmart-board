@@ -54,6 +54,15 @@ return [
     ],
 
     /*
+     * Sejf haseł (etap 5): klucz szyfrowania sekretów (`base64:` + 32 bajty, `php artisan board:vault:key`), osobny od
+     * APP_KEY; klucz poprzedni tylko na czas `board:vault:reencrypt` po zmianie klucza.
+     */
+    'vault' => [
+        'key' => env('BOARD_VAULT_KEY'),
+        'previous_key' => env('BOARD_VAULT_PREVIOUS_KEY'),
+    ],
+
+    /*
      * Czas pracy (etap 4): po ilu godzinach działający licznik zatrzymuje się sam (zapomniany licznik); czytany przez
      * `Repository::integer()`.
      */

@@ -29,6 +29,8 @@ php artisan board:account:create anna@example.com "Anna Kowalska" --role=owner
 | `BOARD_WORK_DAYS` | `1,2,3,4,5` | dni pracy, ISO (1 = poniedziałek) |
 | `BOARD_SLA_DEFAULT_CLOCK` | `business` | domyślny zegar SLA nowej kolejki: `calendar` (24/7) albo `business` (godziny pracy) |
 | `BOARD_TIME_MAX_RUNNING_HOURS` | `10` | po ilu godzinach licznik czasu zatrzymuje się sam (etap 4) |
+| `BOARD_VAULT_KEY` | — | klucz sejfu (`base64:` + 32 bajty), zapisuje go `php artisan board:vault:key`; bez niego sejf nie zapisze ani nie odsłoni wpisu (etap 5) |
+| `BOARD_VAULT_PREVIOUS_KEY` | — | poprzedni klucz sejfu tylko na czas `board:vault:reencrypt` |
 
 ## Wygląd
 
@@ -56,6 +58,10 @@ php artisan board:account:create anna@example.com "Anna Kowalska" --role=owner
 | `board_time_tasks` | `Models\TimeTask` | zadanie dnia: konto, projekt, `work_date`, tytuł i tytuł znormalizowany (unikalne z kontem, projektem i dniem) |
 | `board_time_segments` | `Models\TimeSegment` | segment zadania: początek, koniec (null — trwa) |
 | `board_ticket_messages` | `Models\TicketMessage` | wątek: kierunek (zgłaszający, odpowiedź, notatka), autor albo nadawca, `message_id` maila (unikalny), chwila wysłania |
+| `board_vault_entries` | `Models\VaultEntry` | wpis sejfu: projekt, rodzaj `Enums\VaultEntryKind`, login, adres, notatki, sekret zaszyfrowany kluczem sejfu (ukryty w serializacji) |
+| `board_vault_grants` | `Models\VaultGrant` | dostęp osoby do wpisu: podgląd albo edycja |
+| `board_vault_access_log` | `Models\VaultAccess` | dziennik dostępu (tylko dopisywanie): konto, zdarzenie `Enums\VaultAction`, IP, przeglądarka |
+| `board_vault_links` | `Models\VaultLink` | link czasowy: skrót HMAC tokenu, ważność (do 24 h), chwila otwarcia |
 
 Termin SLA (`Tickets\SlaCalendar`): start plus czas rozwiązania kolejki; godziny kalendarzowe biegną całą dobę,
 godziny pracy tylko w `BOARD_WORK_HOURS_*` w dni `BOARD_WORK_DAYS` strefy `APP_TIMEZONE`, bez dni wolnych kraju
@@ -65,6 +71,14 @@ aplikacji (`HolidaysIn` polygonu). Zmiana czasu kolejki nie przelicza otwartych 
 Czas pracy (`Time\TimeTracker`, reguła w `Time\TimeClock`): jeden trwający segment na konto, dzień pracy w strefie
 `APP_TIMEZONE`, trwający segment kończy się przy odczycie licznika o północy albo po `BOARD_TIME_MAX_RUNNING_HOURS`
 (co pierwsze), więc zapomniany licznik nie nalicza godzin bez cronu.
+
+Sejf (`Vault\*`): sekret szyfruje `Vault\VaultCipher` kluczem `BOARD_VAULT_KEY` (AES-256-GCM, nie APP_KEY — zrzut bazy
+bez klucza nic nie odsłania). Wpis widzą osoby z `vault.manage`, zespół projektu z `vault.view` i osoby z dostępem
+(`Vault\VaultAccessPolicy`); spoza tego kręgu wpis daje 404. Odsłonięcie (`Vault\VaultReveal`) sprawdza PIN konta
+przez `PinVerifier` polygonu (limit prób i blokada konta), każda próba, kopia i link trafiają do dziennika, a sekret
+znika z ekranu po 30 s. Link czasowy (`Vault\VaultLinks`) działa raz i najwyżej 24 h, w bazie zostaje skrót HMAC
+tokenu. Zmiana klucza: `board:vault:key --force` (stary klucz do `BOARD_VAULT_PREVIOUS_KEY`), potem
+`board:vault:reencrypt`. Kopię klucza trzymaj poza serwerem — bez niej wpisów nie da się odzyskać.
 
 Klient to kontrahent polygonu (bez własnej tabeli). Zapis: `Projects\SaveProject`, `Projects\ProjectMilestones`,
 `Projects\AddProjectNote`; odczyt: `Queries\ProjectList`, `Queries\TeamAccounts`. Testy ekranów dziedziczą
