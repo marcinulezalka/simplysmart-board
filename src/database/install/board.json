@@ -1,0 +1,54 @@
+{
+    "zones": {
+        "board": {
+            "permissions": [
+                "clients.view",
+                "clients.manage",
+                "projects.view",
+                "projects.manage",
+                "tickets.view",
+                "tickets.manage",
+                "time.track",
+                "time.team",
+                "vault.view",
+                "vault.manage",
+                "settings.manage"
+            ],
+            "roles": {
+                "support": {
+                    "permissions": [
+                        "clients.view",
+                        "projects.view",
+                        "tickets.view",
+                        "tickets.manage",
+                        "time.track"
+                    ]
+                },
+                "developer": {
+                    "permissions": [
+                        "clients.view",
+                        "projects.view",
+                        "tickets.view",
+                        "tickets.manage",
+                        "time.track",
+                        "vault.view"
+                    ]
+                },
+                "manager": {
+                    "inherits": [
+                        "developer"
+                    ],
+                    "permissions": [
+                        "clients.manage",
+                        "projects.manage",
+                        "time.team",
+                        "vault.manage"
+                    ]
+                },
+                "owner": {
+                    "permissions": "*"
+                }
+            }
+        }
+    }
+}

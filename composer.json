@@ -1,0 +1,76 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "simplysmart/board",
+    "type": "library",
+    "description": "Board: paczka zarządzania pracą zespołu na mechanizmie stref simplysmart/polygon — projekty, zgłoszenia z SLA, czas pracy, sejf haseł i integracja poczty (strefa board).",
+    "keywords": [
+        "simplysmart",
+        "polygon",
+        "board",
+        "projects",
+        "helpdesk"
+    ],
+    "homepage": "https://github.com/marcinulezalka/simplysmart-board",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Marcin Ulezalka",
+            "email": "marcin.ulezalka@simplysmart.pl",
+            "role": "Founder"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/marcinulezalka/simplysmart-board/issues",
+        "source": "https://github.com/marcinulezalka/simplysmart-board"
+    },
+    "require": {
+        "php": "^8.4",
+        "laravel/framework": "^13.0",
+        "simplysmart/polygon": "@dev"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.27",
+        "phpstan/phpstan": "^2.1"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../polygon",
+            "options": {
+                "symlink": true
+            }
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Simplysmart\\Board\\Database\\Seeders\\": "src/database/seeders/",
+            "Simplysmart\\Board\\": "src/app/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Simplysmart\\Board\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "lint": "pint --test",
+        "format": "pint",
+        "analyse": "phpstan analyse --memory-limit=512M",
+        "check": [
+            "@lint",
+            "@analyse"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Simplysmart\\Board\\Providers\\BoardServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

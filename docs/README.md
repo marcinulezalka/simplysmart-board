@@ -1,0 +1,16 @@
+# Dokumentacja paczki board
+
+Plan i decyzje: dokument „Plan przeniesienia Wellserwis Core do paczki board” (Claude Docs). Etapy:
+
+| Etap | Zakres | Stan |
+| --- | --- | --- |
+| 0 | szkielet, strefa `board`, role, logowanie | gotowy |
+| 1 | motyw Fluent 2, layout (pasek boczny, navbar), ekrany logowania, toasty | — |
+| 2 | klienci (kontrahenci polygonu) i projekty | — |
+| 3 | zgłoszenia, kolejki, SLA (godziny kalendarzowe albo godziny pracy) | — |
+| 4 | czas pracy: zadania, segmenty, licznik, widok zespołu | — |
+| 5 | sejf haseł: szyfrowanie, PIN, dziennik, linki czasowe | — |
+| 6 | integracja poczty IMAP | — |
+| 7 | import danych startowych i pierwsze wdrożenie produkcyjne | — |
+| 8 | portal klienta (osobna strefa) | — |
+| 9 | przegląd SOLID i DRY całego ekosystemu | — |

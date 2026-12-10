@@ -1,0 +1,58 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * This file is part of simplysmart/board.
+ *
+ * Copyright (c) 2026 Marcin Ulezalka <marcin.ulezalka@simplysmart.pl>
+ *
+ * Licensed under the Simplysmart Restricted Source License 1.0.
+ * See the LICENSE file distributed with this source code.
+ */
+
+namespace Simplysmart\Board\Providers;
+
+use Illuminate\Config\Repository;
+use Simplysmart\Board\Console\Commands\CreateBoardAccount;
+use Simplysmart\Polygon\Install\InstallFiles;
+use Simplysmart\Polygon\Zones\ZoneServiceProvider;
+
+/**
+ * Provider paczki board (auto-discovery) i strefy zespołu `board` na mechanizmie stref polygon: config `board.*`,
+ * migracje, widoki i teksty `board::`, plik instalacji ról i uprawnień oraz komenda zakładania kont.
+ */
+final class BoardServiceProvider extends ZoneServiceProvider
+{
+    public const string ZONE = 'board';
+
+    public const string ROOT = __DIR__ . '/../..';
+
+    public function register(): void
+    {
+        $this->mergeConfigFrom(self::ROOT . '/config/board.php', self::ZONE);
+        $this->loadMigrationsFrom(self::ROOT . '/database/migrations');
+        $this->loadViewsFrom(self::ROOT . '/resources/views', self::ZONE);
+        $this->loadTranslationsFrom(self::ROOT . '/lang', self::ZONE);
+        $this->callAfterResolving(InstallFiles::class, static fn(InstallFiles $files) => $files->add(self::ROOT . '/database/install/board.json'));
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([CreateBoardAccount::class]);
+        }
+    }
+
+    protected function routeNamePrefix(): string
+    {
+        return self::ZONE;
+    }
+
+    protected function zoneConfig(): array
+    {
+        return $this->app->make(Repository::class)->array(self::ZONE . '.zone', []);
+    }
+
+    protected function routesPath(): string
+    {
+        return self::ROOT . '/routes';
+    }
+}
