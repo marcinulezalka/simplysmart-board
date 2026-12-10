@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Simplysmart\Board\Support;
 
+use Simplysmart\Board\Enums\BoardPermission;
 use Simplysmart\Board\Models\BoardAccount;
 use Simplysmart\Polygon\Contracts\CurrentAccount;
 use Simplysmart\Polygon\Contracts\CurrentOrganization;
@@ -47,7 +48,23 @@ final readonly class BoardContext
 
     public function organization(): Organization
     {
-        return $this->organization->get() ?? throw new AccessDeniedHttpException();
+        return $this->organizationOrNull() ?? throw new AccessDeniedHttpException();
+    }
+
+    /**
+     * Organizacja konta albo null (konto bez organizacji — np. pulpit pokazuje wtedy same kafelki).
+     */
+    public function organizationOrNull(): ?Organization
+    {
+        return $this->organization->get();
+    }
+
+    /**
+     * Konto ma uprawnienie strefy w bieżącej organizacji (role liczone przez polygon w kontekście organizacji).
+     */
+    public function can(BoardPermission $permission): bool
+    {
+        return $this->account()->can($permission->value);
     }
 
     /**

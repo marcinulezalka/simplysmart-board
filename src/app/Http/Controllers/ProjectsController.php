@@ -22,7 +22,9 @@ use Simplysmart\Board\Models\Project;
 use Simplysmart\Board\Models\ProjectStage;
 use Simplysmart\Board\Projects\SaveProject;
 use Simplysmart\Board\Queries\ProjectList;
+use Simplysmart\Board\Queries\QueueList;
 use Simplysmart\Board\Queries\TeamAccounts;
+use Simplysmart\Board\Queries\TicketList;
 use Simplysmart\Board\Support\BoardContext;
 use Simplysmart\Polygon\Database\ColumnNames;
 use Simplysmart\Polygon\Http\StatusMessage;
@@ -66,9 +68,9 @@ final readonly class ProjectsController
     public function show(string $project): View
     {
         $model = $this->find($project);
-        $model->load(['client', 'stage', 'manager', 'members.account', 'milestones', 'notes.author']);
+        $model->load(['client', 'stage', 'manager', 'queue', 'members.account', 'milestones', 'notes.author']);
 
-        return view('board::projects.show', ['project' => $model]);
+        return view('board::projects.show', ['project' => $model, 'tickets' => app(TicketList::class)->ofProject($model)]);
     }
 
     public function edit(string $project): View
@@ -101,6 +103,7 @@ final readonly class ProjectsController
             'clients' => app(ContractorSearch::class)->in($organization),
             'stages' => ProjectStage::query()->where(ColumnNames::IS_ACTIVE, true)->orderBy(ColumnNames::SORT_ORDER)->get(),
             'team' => app(TeamAccounts::class)->of($organization),
+            'queues' => app(QueueList::class)->in($organization),
         ]);
     }
 

@@ -1,5 +1,5 @@
-{{-- Klienci (C9): wyszukiwarka (`?q=`), tabela — klient (z NIP-em), kontakt główny, liczba projektów. Opiekun,
-zgłoszenia, SLA i portal dochodzą w etapach 3 i 8. „Nowy klient” z uprawnieniem `clients.manage`. --}}
+{{-- Klienci (C9): wyszukiwarka (`?q=`), tabela — klient (z NIP-em), kontakt główny, liczba projektów i zgłoszeń. Opiekun,
+SLA i portal dochodzą w etapach 3 i 8. „Nowy klient” z uprawnieniem `clients.manage`. --}}
 @extends('board::layouts.app')
 @php($zone = \Simplysmart\Board\Providers\BoardServiceProvider::ZONE)
 
@@ -28,6 +28,7 @@ zgłoszenia, SLA i portal dochodzą w etapach 3 i 8. „Nowy klient” z uprawni
                         <th scope="col">{{ text('board::clients.company') }}</th>
                         <th scope="col">{{ text('board::clients.contact') }}</th>
                         <th scope="col" class="bd-table__number">{{ text('board::clients.projects') }}</th>
+                        <th scope="col" class="bd-table__number">{{ text('board::clients.tickets') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -49,6 +50,7 @@ zgłoszenia, SLA i portal dochodzą w etapach 3 i 8. „Nowy klient” z uprawni
                                 @endif
                             </td>
                             <td class="bd-table__number">{{ $projectCounts[$client->id] ?? 0 }}</td>
+                            <td class="bd-table__number">{{ $ticketCounts[$client->id] ?? 0 }}</td>
                         </tr>
                     @endforeach
                 </tbody>

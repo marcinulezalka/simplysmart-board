@@ -1,5 +1,5 @@
 {{-- Formularz projektu (C10): nowy projekt — „Zapisz szkic” (`draft=1`) albo „Utwórz projekt”; istniejący — stan
-z listy i „Zapisz zmiany”. Pola: nazwa, kod, klient (token kontrahenta), opiekun, etap, terminy, budżet i stawka
+z listy i „Zapisz zmiany”. Pola: nazwa, kod, klient (token kontrahenta), opiekun, etap, kolejka zgłoszeń, terminy, budżet i stawka
 w złotych, zespół, opis. --}}
 @extends('board::layouts.app')
 @php($zone = \Simplysmart\Board\Providers\BoardServiceProvider::ZONE)
@@ -24,6 +24,7 @@ w złotych, zespół, opis. --}}
             <x-board::select id="client" name="client" :label="text_data($model, 'contractor_id')" :options="$clients->mapWithKeys(static fn ($client): array => [$client->token => $client->displayName()])->all()" :selected="old('client', $project->client?->token)" :placeholder="text('board::projects.no_client')" />
             <x-board::select id="manager_id" name="manager_id" :label="text_data($model, 'manager_id')" :options="$team->mapWithKeys(static fn ($account): array => [$account->getKey() => $account->displayName()])->all()" :selected="old('manager_id', $project->manager_id)" :placeholder="text('board::projects.none')" />
             <x-board::select id="stage_id" name="stage_id" :label="text_data($model, 'stage_id')" :options="$stages->mapWithKeys(static fn ($stage): array => [$stage->id => $stage->translatedName()])->all()" :selected="old('stage_id', $project->stage_id)" :placeholder="text('board::projects.none')" />
+            <x-board::select id="queue_id" name="queue_id" :label="text_data($model, 'queue_id')" :options="$queues->mapWithKeys(static fn ($queue): array => [$queue->id => $queue->name])->all()" :selected="old('queue_id', $project->queue_id)" :placeholder="text('board::projects.none')" />
             @unless ($isNew)
                 <x-board::select id="status" name="status" :label="text_data($model, 'status')" :options="collect(\Simplysmart\Board\Enums\ProjectStatus::cases())->mapWithKeys(static fn ($status): array => [$status->value => $status->label()])->all()" :selected="old('status', $project->status->value)" />
             @endunless

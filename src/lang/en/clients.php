@@ -16,6 +16,7 @@ return [
     'search' => 'Search client or tax ID',
     'empty' => 'No clients.',
     'contact' => 'Contact',
+    'tickets' => 'Tickets',
     'projects' => 'Projects',
     'company' => 'Company',
     'contact_person' => 'Contact person',

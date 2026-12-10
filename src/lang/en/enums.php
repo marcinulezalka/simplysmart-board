@@ -18,4 +18,29 @@ return [
         'on_hold' => 'On hold',
         'completed' => 'Completed',
     ],
+    'sla_clock' => [
+        'calendar' => 'Calendar hours',
+        'business' => 'Business hours',
+    ],
+    'queue_source' => [
+        'manual' => 'Manual',
+        'email' => 'E-mail',
+    ],
+    'ticket_priority' => [
+        'low' => 'Low',
+        'normal' => 'Normal',
+        'high' => 'High',
+        'urgent' => 'Urgent',
+    ],
+    'ticket_status' => [
+        'new' => 'New',
+        'open' => 'In progress',
+        'waiting' => 'Waiting for client',
+        'resolved' => 'Resolved',
+    ],
+    'message_direction' => [
+        'incoming' => 'Requester',
+        'outgoing' => 'Reply',
+        'note' => 'Internal note',
+    ],
 ];

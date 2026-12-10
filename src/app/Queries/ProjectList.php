@@ -62,20 +62,7 @@ final readonly class ProjectList
      */
     public function countsByClient(Organization $organization, array $clientIds): array
     {
-        if ($clientIds === []) {
-            return [];
-        }
-
-        /** @var array<int, int> $counts */
-        $counts = $this->query($organization)
-            ->whereIn(Contractor::FOREIGN_KEY, $clientIds)
-            ->selectRaw(Contractor::FOREIGN_KEY . ', count(*) as aggregate')
-            ->groupBy(Contractor::FOREIGN_KEY)
-            ->pluck('aggregate', Contractor::FOREIGN_KEY)
-            ->map(static fn(mixed $count): int => is_numeric($count) ? (int) $count : 0)
-            ->all();
-
-        return $counts;
+        return ClientCounts::of($this->query($organization), $clientIds);
     }
 
     /**

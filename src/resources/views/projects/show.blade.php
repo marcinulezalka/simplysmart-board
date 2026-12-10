@@ -1,6 +1,6 @@
 {{-- Widok projektu (C3, część etapu 2): nagłówek z kodem i stanem, karta szczegółów (klient, etap, opiekun, terminy,
-budżet, stawka), zespół, kamienie milowe (dodanie i przełączenie z `projects.manage`) i notatki (dopisuje każdy
-z podglądem projektów). Zgłoszenia i czas projektu dochodzą w etapach 3–4. --}}
+budżet, stawka), zespół, kamienie milowe (dodanie i przełączenie z `projects.manage`), zgłoszenia projektu i notatki (dopisuje każdy
+z podglądem projektów). Czas projektu dochodzi w etapie 4. --}}
 @extends('board::layouts.app')
 @php($zone = \Simplysmart\Board\Providers\BoardServiceProvider::ZONE)
 @php($model = 'board::' . \Simplysmart\Board\Models\Project::class)
@@ -22,6 +22,7 @@ z podglądem projektów). Zgłoszenia i czas projektu dochodzą w etapach 3–4.
             <h2 class="bd-card__title" id="project-details">{{ text('board::projects.details') }}</h2>
             <dl class="bd-details">
                 <dt>{{ text_data($model, 'stage_id') }}</dt><dd>{{ $project->stage?->translatedName() ?? text('board::projects.none') }}</dd>
+                <dt>{{ text_data($model, 'queue_id') }}</dt><dd>{{ $project->queue?->name ?? text('board::projects.none') }}</dd>
                 <dt>{{ text_data($model, 'manager_id') }}</dt><dd>{{ $project->manager?->displayName() ?? text('board::projects.none') }}</dd>
                 <dt>{{ text_data($model, 'starts_on') }}</dt><dd>{{ $project->starts_on === null ? text('board::projects.none') : local_date($project->starts_on) }}</dd>
                 <dt>{{ text_data($model, 'due_on') }}</dt><dd>{{ $project->due_on === null ? text('board::projects.none') : local_date($project->due_on) }}</dd>
@@ -71,6 +72,20 @@ z podglądem projektów). Zgłoszenia i czas projektu dochodzą w etapach 3–4.
                     <x-board::field id="milestone-due" name="due_on" type="date" :label="text_data('board::' . \Simplysmart\Board\Models\Milestone::class, 'due_on')" />
                     <button class="bd-btn" type="submit"><x-board::icon :icon="\Simplysmart\Board\Enums\Icon::Add" />{{ text('board::projects.milestones.add') }}</button>
                 </form>
+            @endif
+        </section>
+
+        <section class="bd-card bd-card--flush bd-grid__wide" aria-labelledby="project-tickets">
+            <div class="bd-card__header">
+                <h2 class="bd-card__title" id="project-tickets">{{ text('board::tickets.project_tickets') }}</h2>
+                @if (auth($zone)->user()?->can(\Simplysmart\Board\Enums\BoardPermission::TicketsManage->value))
+                    <a class="bd-btn" href="{{ route($zone . '.tickets.create', ['project' => $project->token]) }}"><x-board::icon :icon="\Simplysmart\Board\Enums\Icon::Add" />{{ text('board::tickets.new') }}</a>
+                @endif
+            </div>
+            @if ($tickets->isEmpty())
+                <p class="bd-empty bd-card__body">{{ text('board::tickets.project_tickets_empty') }}</p>
+            @else
+                @include('board::tickets._table', ['tickets' => $tickets])
             @endif
         </section>
 

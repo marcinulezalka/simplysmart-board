@@ -17,23 +17,25 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 use Simplysmart\Board\Enums\ProjectStatus;
+use Simplysmart\Board\Http\Requests\Concerns\ResolvesTeamRecords;
 use Simplysmart\Board\Models\Project;
 use Simplysmart\Board\Models\ProjectStage;
+use Simplysmart\Board\Models\TicketQueue;
 use Simplysmart\Board\Projects\ProjectData;
-use Simplysmart\Board\Queries\TeamAccounts;
-use Simplysmart\Board\Support\BoardContext;
 use Simplysmart\Polygon\Database\ColumnNames;
 use Simplysmart\Polygon\Http\RequestInput;
 use Simplysmart\Polygon\Models\Contractor;
-use Simplysmart\Polygon\Queries\Contractors\ContractorSearch;
+use Simplysmart\Polygon\Models\Organization;
 
 /**
  * Formularz projektu (C10): nazwa, kod, klient, opiekun, etap, terminy, budżet i stawka w złotych (zapis w groszach),
- * zespół, opis. Klient i konta po tokenach / id sprawdzane w organizacji kontekstu. Przycisk „Zapisz szkic”
+ * kolejka zgłoszeń, zespół, opis. Klient i konta po tokenach / id sprawdzane w organizacji kontekstu. Przycisk „Zapisz szkic”
  * (`draft=1`) zapisuje projekt jako szkic, „Utwórz projekt” — w toku; zmiana istniejącego projektu bierze stan z pola.
  */
 final class ProjectRequest extends FormRequest
 {
+    use ResolvesTeamRecords;
+
     public const string CLIENT = 'client';
 
     public const string MEMBERS = 'members';
@@ -55,6 +57,7 @@ final class ProjectRequest extends FormRequest
             self::CLIENT => ['nullable', 'string'],
             ProjectStage::FOREIGN_KEY => ['nullable', 'integer', Rule::exists(ProjectStage::TABLE, ColumnNames::ID)->whereNull(ColumnNames::DELETED_AT)],
             Project::MANAGER_ID => ['nullable', 'integer'],
+            TicketQueue::FOREIGN_KEY => ['nullable', 'integer', Rule::exists(TicketQueue::TABLE, ColumnNames::ID)->where(Organization::FOREIGN_KEY, $this->context()->organization()->id)->whereNull(ColumnNames::DELETED_AT)],
             self::MEMBERS => ['array'],
             self::MEMBERS . '.*' => ['integer'],
             Project::STARTS_ON => ['nullable', 'date'],
@@ -87,21 +90,12 @@ final class ProjectRequest extends FormRequest
     {
         return [
             function (Validator $validator): void {
-                $context = $this->context();
-                $organization = $context->organization();
-
-                if ($this->clientId() === false) {
+                if ($this->clientIdFrom(self::CLIENT) === false) {
                     $validator->errors()->add(self::CLIENT, text('board::projects.client_unknown'));
                 }
 
-                $team = app(TeamAccounts::class);
-
-                foreach (array_filter([$this->integer(Project::MANAGER_ID), ...$this->memberIds()]) as $accountId) {
-                    if (! $team->includes($organization, $accountId)) {
-                        $validator->errors()->add(self::MEMBERS, text('board::projects.member_unknown'));
-
-                        return;
-                    }
+                if (! $this->inTeam([$this->integer(Project::MANAGER_ID), ...$this->memberIds()])) {
+                    $validator->errors()->add(self::MEMBERS, text('board::projects.member_unknown'));
                 }
             },
         ];
@@ -109,15 +103,16 @@ final class ProjectRequest extends FormRequest
 
     public function toProjectData(ProjectStatus $fallbackStatus): ProjectData
     {
-        $clientId = $this->clientId();
+        $clientId = $this->clientIdFrom(self::CLIENT);
 
         return new ProjectData(
             name: RequestInput::required($this, ColumnNames::NAME),
             code: RequestInput::required($this, Project::CODE),
             status: $this->boolean(self::DRAFT) ? ProjectStatus::Draft : (ProjectStatus::tryFrom($this->string(ColumnNames::STATUS)->value()) ?? $fallbackStatus),
             clientId: is_int($clientId) ? $clientId : null,
-            stageId: $this->filled(ProjectStage::FOREIGN_KEY) ? $this->integer(ProjectStage::FOREIGN_KEY) : null,
-            managerId: $this->filled(Project::MANAGER_ID) ? $this->integer(Project::MANAGER_ID) : null,
+            stageId: $this->optionalId(ProjectStage::FOREIGN_KEY),
+            managerId: $this->optionalId(Project::MANAGER_ID),
+            queueId: $this->optionalId(TicketQueue::FOREIGN_KEY),
             startsOn: $this->date(Project::STARTS_ON)?->toImmutable(),
             dueOn: $this->date(Project::DUE_ON)?->toImmutable(),
             budget: $this->minor(Project::BUDGET),
@@ -127,21 +122,6 @@ final class ProjectRequest extends FormRequest
         );
     }
 
-    /**
-     * Id klienta z tokenu: null — bez klienta, false — token spoza organizacji.
-     */
-    private function clientId(): int|false|null
-    {
-        $token = RequestInput::text($this, self::CLIENT);
-
-        if ($token === null) {
-            return null;
-        }
-
-        $client = app(ContractorSearch::class)->findByToken($this->context()->organization(), $token);
-
-        return $client === null ? false : $client->id;
-    }
 
     /**
      * @return list<int>
@@ -163,10 +143,6 @@ final class ProjectRequest extends FormRequest
         return $value === null ? null : (int) round((float) str_replace(',', '.', $value) * 100);
     }
 
-    private function context(): BoardContext
-    {
-        return app(BoardContext::class);
-    }
 
     protected function prepareForValidation(): void
     {

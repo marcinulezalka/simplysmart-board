@@ -29,7 +29,12 @@ return [
         'vault' => ['label' => 'Password manager', 'description' => 'Encrypted credentials vault.'],
         'settings' => ['label' => 'Settings', 'description' => 'Roles, vault rules and mail integration.'],
     ],
+    'units' => [
+        'day' => 'd',
+        'hour' => 'h',
+        'minute' => 'min',
+    ],
     'dashboard' => [
-        'lead' => 'Projects, tickets, time tracking and the password vault will appear here.',
+        'lead' => 'SLA due dates, recent tickets and projects in progress.',
     ],
 ];

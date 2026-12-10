@@ -22,6 +22,9 @@ use Simplysmart\Board\Models\Project;
 use Simplysmart\Board\Models\ProjectMember;
 use Simplysmart\Board\Models\ProjectNote;
 use Simplysmart\Board\Models\ProjectStage;
+use Simplysmart\Board\Models\Ticket;
+use Simplysmart\Board\Models\TicketMessage;
+use Simplysmart\Board\Models\TicketQueue;
 use Simplysmart\Polygon\Database\History;
 use Tests\TestCase;
 
@@ -44,6 +47,9 @@ class ModelsTest extends TestCase
             'project member' => [ProjectMember::class],
             'milestone' => [Milestone::class],
             'project note' => [ProjectNote::class],
+            'ticket queue' => [TicketQueue::class],
+            'ticket' => [Ticket::class],
+            'ticket message' => [TicketMessage::class],
         ];
     }
 

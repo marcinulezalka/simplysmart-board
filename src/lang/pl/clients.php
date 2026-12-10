@@ -16,6 +16,7 @@ return [
     'search' => 'Szukaj klienta lub NIP-u',
     'empty' => 'Brak klientów.',
     'contact' => 'Kontakt',
+    'tickets' => 'Zgłoszenia',
     'projects' => 'Projekty',
     'company' => 'Firma',
     'contact_person' => 'Osoba kontaktowa',

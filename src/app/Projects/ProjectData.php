@@ -17,7 +17,7 @@ use Carbon\CarbonImmutable;
 use Simplysmart\Board\Enums\ProjectStatus;
 
 /**
- * Dane formularza projektu (Http\Requests\ProjectRequest → Projects\SaveProject): klient, opiekun i etap jako id
+ * Dane formularza projektu (Http\Requests\ProjectRequest → Projects\SaveProject): klient, opiekun, etap i kolejka zgłoszeń jako id
  * sprawdzone w organizacji, kwoty w groszach, zespół jako lista id kont strefy.
  */
 final readonly class ProjectData
@@ -32,6 +32,7 @@ final readonly class ProjectData
         public ?int $clientId = null,
         public ?int $stageId = null,
         public ?int $managerId = null,
+        public ?int $queueId = null,
         public ?CarbonImmutable $startsOn = null,
         public ?CarbonImmutable $dueOn = null,
         public ?int $budget = null,

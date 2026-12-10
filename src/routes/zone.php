@@ -14,16 +14,22 @@ declare(strict_types=1);
 use Illuminate\Support\Facades\Route;
 use Simplysmart\Board\Enums\BoardPermission;
 use Simplysmart\Board\Http\Controllers\ClientsController;
+use Simplysmart\Board\Http\Controllers\DashboardController;
 use Simplysmart\Board\Http\Controllers\MilestonesController;
 use Simplysmart\Board\Http\Controllers\ProjectNotesController;
 use Simplysmart\Board\Http\Controllers\ProjectsController;
+use Simplysmart\Board\Http\Controllers\QueuesController;
+use Simplysmart\Board\Http\Controllers\SettingsController;
+use Simplysmart\Board\Http\Controllers\TicketMessagesController;
+use Simplysmart\Board\Http\Controllers\TicketsController;
+use Simplysmart\Board\Http\Controllers\TicketStateController;
 use Simplysmart\Polygon\Zones\ZonePermission;
 
 /*
  * Ekrany po zalogowaniu (strefa `board`): `dashboard` to cel po logowaniu; każda sekcja z uprawnieniem trasy
  * z Enums\BoardPermission (`ZonePermission::middleware()`) — pasek boczny pokazuje tylko sekcje, które konto otworzy.
  */
-Route::view('dashboard', 'board::home.dashboard')->name('dashboard');
+Route::get('dashboard', DashboardController::class)->name('dashboard');
 
 Route::middleware(ZonePermission::middleware(BoardPermission::ProjectsView))->group(static function (): void {
     Route::get('projects', [ProjectsController::class, 'index'])->name('projects.index');
@@ -45,4 +51,26 @@ Route::get('clients', [ClientsController::class, 'index'])->name('clients.index'
 Route::middleware(ZonePermission::middleware(BoardPermission::ClientsManage))->group(static function (): void {
     Route::get('clients/create', [ClientsController::class, 'create'])->name('clients.create');
     Route::post('clients', [ClientsController::class, 'store'])->name('clients.store');
+});
+
+Route::middleware(ZonePermission::middleware(BoardPermission::TicketsView))->group(static function (): void {
+    Route::get('tickets', [TicketsController::class, 'index'])->name('tickets.index');
+    Route::get('tickets/{ticket}', [TicketsController::class, 'show'])->name('tickets.show')->where('ticket', '[A-Za-z0-9]{64}');
+});
+
+Route::middleware(ZonePermission::middleware(BoardPermission::TicketsManage))->group(static function (): void {
+    Route::get('tickets/create', [TicketsController::class, 'create'])->name('tickets.create');
+    Route::post('tickets', [TicketsController::class, 'store'])->name('tickets.store');
+    Route::post('tickets/{ticket}/messages', [TicketMessagesController::class, 'store'])->name('tickets.messages.store');
+    Route::patch('tickets/{ticket}/assignee', [TicketStateController::class, 'assign'])->name('tickets.assign');
+    Route::patch('tickets/{ticket}/resolve', [TicketStateController::class, 'resolve'])->name('tickets.resolve');
+    Route::patch('tickets/{ticket}/reopen', [TicketStateController::class, 'reopen'])->name('tickets.reopen');
+});
+
+Route::middleware(ZonePermission::middleware(BoardPermission::SettingsManage))->group(static function (): void {
+    Route::get('settings', [SettingsController::class, 'index'])->name('settings.index');
+    Route::get('settings/queues/create', [QueuesController::class, 'create'])->name('settings.queues.create');
+    Route::post('settings/queues', [QueuesController::class, 'store'])->name('settings.queues.store');
+    Route::get('settings/queues/{queue}/edit', [QueuesController::class, 'edit'])->name('settings.queues.edit');
+    Route::put('settings/queues/{queue}', [QueuesController::class, 'update'])->name('settings.queues.update');
 });

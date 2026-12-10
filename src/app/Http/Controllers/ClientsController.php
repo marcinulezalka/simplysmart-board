@@ -19,6 +19,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Simplysmart\Board\Http\Requests\ClientRequest;
 use Simplysmart\Board\Queries\ProjectList;
+use Simplysmart\Board\Queries\TicketList;
 use Simplysmart\Board\Support\BoardContext;
 use Simplysmart\Polygon\Contractors\SaveContact;
 use Simplysmart\Polygon\Contractors\SaveContractor;
@@ -41,17 +42,19 @@ final readonly class ClientsController
         private ContractorSearch $clients,
     ) {}
 
-    public function index(Request $request, ProjectList $projects): View
+    public function index(Request $request, ProjectList $projects, TicketList $tickets): View
     {
         $organization = $this->context->organization();
         $term = RequestInput::text($request, self::SEARCH);
         $clients = $this->clients->in($organization, $term);
         $clients->load(['contacts' => static fn($query) => $query->where(ContractorContact::IS_PRIMARY, true)]);
+        $clientIds = array_values(array_filter($clients->modelKeys(), is_int(...)));
 
         return view('board::clients.index', [
             'term' => $term,
             'clients' => $clients,
-            'projectCounts' => $projects->countsByClient($organization, array_values(array_filter($clients->modelKeys(), is_int(...)))),
+            'projectCounts' => $projects->countsByClient($organization, $clientIds),
+            'ticketCounts' => $tickets->countsByClient($organization, $clientIds),
         ]);
     }
 

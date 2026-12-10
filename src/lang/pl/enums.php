@@ -18,4 +18,29 @@ return [
         'on_hold' => 'Wstrzymany',
         'completed' => 'Zakończony',
     ],
+    'sla_clock' => [
+        'calendar' => 'Godziny kalendarzowe',
+        'business' => 'Godziny pracy',
+    ],
+    'queue_source' => [
+        'manual' => 'Ręcznie',
+        'email' => 'E-mail',
+    ],
+    'ticket_priority' => [
+        'low' => 'Niski',
+        'normal' => 'Normalny',
+        'high' => 'Wysoki',
+        'urgent' => 'Pilny',
+    ],
+    'ticket_status' => [
+        'new' => 'Nowe',
+        'open' => 'W toku',
+        'waiting' => 'Czeka na klienta',
+        'resolved' => 'Rozwiązane',
+    ],
+    'message_direction' => [
+        'incoming' => 'Zgłaszający',
+        'outgoing' => 'Odpowiedź',
+        'note' => 'Notatka wewnętrzna',
+    ],
 ];

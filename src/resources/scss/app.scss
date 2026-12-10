@@ -662,7 +662,75 @@ a.bd-table__primary:hover { color: var(--bd-color-brand-foreground-link-hover); 
     border-top: var(--bd-stroke-width-thin) solid var(--bd-color-neutral-stroke3);
 }
 
+// ---------- Zgłoszenia ----------
+.bd-card__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bd-spacing-s);
+}
+
+.bd-card--flush > .bd-card__header { padding: var(--bd-spacing-l) var(--bd-spacing-l) 0; }
+.bd-card__body { padding: 0 var(--bd-spacing-l) var(--bd-spacing-l); }
+
+.bd-person {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bd-spacing-xs);
+    margin: 0;
+}
+
+.bd-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 21.25rem);
+    gap: var(--bd-spacing-l);
+    align-items: start;
+}
+
+.bd-thread {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bd-spacing-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bd-message-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bd-spacing-xs);
+    padding: var(--bd-spacing-m);
+    border: var(--bd-stroke-width-thin) solid var(--bd-color-neutral-stroke2);
+    border-radius: var(--bd-border-radius-large);
+    background: var(--bd-color-neutral-background1);
+}
+
+.bd-message-item--outgoing {
+    margin-left: var(--bd-spacing-xxl);
+    border-color: var(--bd-color-compound-brand-stroke);
+    background: var(--bd-color-brand-background2);
+}
+
+.bd-message-item--note {
+    border-style: dashed;
+    background: var(--bd-color-status-warning-background1);
+}
+
+.bd-message-item__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bd-spacing-s);
+}
+
+.bd-message-item__author { font-weight: 600; }
+
 @media (width < 52.5rem) {
+    .bd-split { grid-template-columns: minmax(0, 1fr); }
+    .bd-message-item--outgoing { margin-left: 0; }
+
     .bd-shell { flex-direction: column; align-items: stretch; padding: var(--bd-spacing-s); }
 
     .bd-sidebar {

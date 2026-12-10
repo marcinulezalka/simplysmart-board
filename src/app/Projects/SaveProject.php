@@ -17,6 +17,7 @@ use Illuminate\Database\ConnectionInterface;
 use Simplysmart\Board\Models\Project;
 use Simplysmart\Board\Models\ProjectMember;
 use Simplysmart\Board\Models\ProjectStage;
+use Simplysmart\Board\Models\TicketQueue;
 use Simplysmart\Polygon\Database\ColumnNames;
 use Simplysmart\Polygon\Models\Contractor;
 use Simplysmart\Polygon\Models\Organization;
@@ -52,6 +53,7 @@ final readonly class SaveProject
                 Contractor::FOREIGN_KEY => $data->clientId,
                 ProjectStage::FOREIGN_KEY => $data->stageId,
                 Project::MANAGER_ID => $data->managerId,
+                TicketQueue::FOREIGN_KEY => $data->queueId,
                 Project::STARTS_ON => $data->startsOn,
                 Project::DUE_ON => $data->dueOn,
                 Project::BUDGET => $data->budget,

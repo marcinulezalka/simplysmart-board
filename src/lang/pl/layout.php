@@ -29,7 +29,12 @@ return [
         'vault' => ['label' => 'Menedżer haseł', 'description' => 'Szyfrowany sejf dostępów.'],
         'settings' => ['label' => 'Ustawienia', 'description' => 'Role, zasady sejfu i integracja poczty.'],
     ],
+    'units' => [
+        'day' => 'd',
+        'hour' => 'h',
+        'minute' => 'min',
+    ],
     'dashboard' => [
-        'lead' => 'Tu pojawią się projekty, zgłoszenia, czas pracy i sejf haseł.',
+        'lead' => 'Terminy SLA, ostatnie zgłoszenia i projekty w toku.',
     ],
 ];

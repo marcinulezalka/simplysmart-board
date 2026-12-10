@@ -18,5 +18,8 @@ return [
         'board_project_members' => 'zespół projektu',
         'board_milestones' => 'kamień milowy',
         'board_project_notes' => 'notatka projektu',
+        'board_queues' => 'kolejka zgłoszeń',
+        'board_tickets' => 'zgłoszenie',
+        'board_ticket_messages' => 'wiadomość zgłoszenia',
     ],
 ];

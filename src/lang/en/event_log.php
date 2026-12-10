@@ -18,5 +18,8 @@ return [
         'board_project_members' => 'project team',
         'board_milestones' => 'milestone',
         'board_project_notes' => 'project note',
+        'board_queues' => 'ticket queue',
+        'board_tickets' => 'ticket',
+        'board_ticket_messages' => 'ticket message',
     ],
 ];

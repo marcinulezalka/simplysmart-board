@@ -4,8 +4,8 @@ Zarządzanie pracą zespołu na rdzeniu `simplysmart/polygon`: projekty klientó
 i integracja poczty (strefa `board`). Wygląd: Fluent 2 (tokeny jasny/ciemny i dwa tryby WCAG, krój Segoe UI
 z zamiennikiem Selawik, ikony Fluent UI), układ: pasek boczny 264 px, navbar 60 px, treść.
 
-Paczka Composer: `simplysmart/board`, namespace `Simplysmart\Board\`. Stan: **etap 2** (strefa, logowanie i powłoka
-aplikacji w Fluent 2, klienci i projekty). Plan etapów: [docs/README.md](docs/README.md).
+Paczka Composer: `simplysmart/board`, namespace `Simplysmart\Board\`. Stan: **etap 3** (strefa, logowanie i powłoka
+aplikacji w Fluent 2, klienci, projekty, zgłoszenia i SLA). Plan etapów: [docs/README.md](docs/README.md).
 
 ## Instalacja w projekcie
 
@@ -51,6 +51,14 @@ php artisan board:account:create anna@example.com "Anna Kowalska" --role=owner
 | `board_project_members` | `Models\ProjectMember` | zespół projektu (tabela łącząca) |
 | `board_milestones` | `Models\Milestone` | kamienie milowe z chwilą ukończenia |
 | `board_project_notes` | `Models\ProjectNote` | notatki z autorem |
+| `board_queues` | `Models\TicketQueue` | kolejki zgłoszeń organizacji: źródło, SLA odpowiedzi i rozwiązania w minutach, zegar `Enums\SlaClock` |
+| `board_tickets` | `Models\Ticket` | zgłoszenie: numer w organizacji (ZG-n), klient, projekt, kolejka, priorytet, przypisany, e-mail zgłaszającego, termin SLA, stan `Enums\TicketStatus` |
+| `board_ticket_messages` | `Models\TicketMessage` | wątek: kierunek (zgłaszający, odpowiedź, notatka), autor albo nadawca, `message_id` maila (unikalny), chwila wysłania |
+
+Termin SLA (`Tickets\SlaCalendar`): start plus czas rozwiązania kolejki; godziny kalendarzowe biegną całą dobę,
+godziny pracy tylko w `BOARD_WORK_HOURS_*` w dni `BOARD_WORK_DAYS` strefy `APP_TIMEZONE`, bez dni wolnych kraju
+aplikacji (`HolidaysIn` polygonu). Zmiana czasu kolejki nie przelicza otwartych zgłoszeń. Odpowiedź
+(`Tickets\TicketReplies`) zapisuje się w wątku zawsze, a mailem idzie przez skrzynkę „noreply” organizacji, gdy ją ma.
 
 Klient to kontrahent polygonu (bez własnej tabeli). Zapis: `Projects\SaveProject`, `Projects\ProjectMilestones`,
 `Projects\AddProjectNote`; odczyt: `Queries\ProjectList`, `Queries\TeamAccounts`. Testy ekranów dziedziczą

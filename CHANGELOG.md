@@ -21,3 +21,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
   filtr stanu, widok projektu z kamieniami milowymi i notatkami. Nowe tabele `board_project_stages`, `board_projects`,
   `board_project_members`, `board_milestones`, `board_project_notes` (z historią); uprawnienia tras `clients.*`
   i `projects.*`.
+- Zgłoszenia i SLA (etap 3): kolejki zgłoszeń w ustawieniach (źródło, SLA pierwszej odpowiedzi i rozwiązania
+  w godzinach, zegar: godziny kalendarzowe albo godziny pracy bez dni wolnych kraju z polygonu), zgłoszenia
+  z numerem ZG w organizacji, terminem SLA z kolejki, priorytetem, osobą przypisaną i klientem oraz kolejką
+  z projektu; wątek z odpowiedzią wysyłaną mailem przez mailer organizacji (`Message-ID`, `In-Reply-To`)
+  i notatkami wewnętrznymi, „Przypisz”, „Rozwiąż”, ponowne otwarcie, lista z filtrem stanu i plakietką SLA.
+  Pulpit z kartami „Kolejka SLA”, „Projekty w toku” i „Ostatnie zgłoszenia”; liczba zgłoszeń na liście klientów,
+  zgłoszenia i kolejka na widoku projektu. Nowe tabele `board_queues`, `board_tickets`, `board_ticket_messages`
+  i kolumna `board_projects.queue_id`; uprawnienia tras `tickets.*` i `settings.manage`.

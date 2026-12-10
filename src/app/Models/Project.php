@@ -16,10 +16,12 @@ namespace Simplysmart\Board\Models;
 use Simplysmart\Board\Enums\ProjectStatus;
 use Simplysmart\Board\Models\Relations\BelongsToClient;
 use Simplysmart\Board\Models\Relations\BelongsToManager;
+use Simplysmart\Board\Models\Relations\BelongsToQueue;
 use Simplysmart\Board\Models\Relations\BelongsToStage;
 use Simplysmart\Board\Models\Relations\HasMilestones;
 use Simplysmart\Board\Models\Relations\HasProjectMembers;
 use Simplysmart\Board\Models\Relations\HasProjectNotes;
+use Simplysmart\Board\Models\Relations\HasTickets;
 use Simplysmart\Polygon\Database\ColumnNames;
 use Simplysmart\Polygon\Models\DataModel;
 use Simplysmart\Polygon\Models\Organization;
@@ -28,7 +30,7 @@ use Simplysmart\Polygon\Models\Relations\BelongsToOrganization;
 /**
  * Projekt klienta (`board_projects`): organizacja, klient (kontrahent polygonu, opcjonalny — projekt wewnętrzny),
  * kod unikalny w organizacji (np. WEB-142), etap ze słownika, opiekun (konto strefy), terminy, budżet i stawka
- * godzinowa w groszach, opis. `status` to stan projektu (Enums\ProjectStatus), nie stan wiersza polygonu. Zapis:
+ * godzinowa w groszach, kolejka zgłoszeń projektu (domyślna dla jego zgłoszeń), opis. `status` to stan projektu (Enums\ProjectStatus), nie stan wiersza polygonu. Zapis:
  * Projects\SaveProject; odczyt: Queries\ProjectList.
  *
  * @property int $organization_id
@@ -36,6 +38,7 @@ use Simplysmart\Polygon\Models\Relations\BelongsToOrganization;
  * @property string $code
  * @property int|null $stage_id
  * @property int|null $manager_id
+ * @property int|null $queue_id
  * @property \Carbon\CarbonImmutable|null $starts_on
  * @property \Carbon\CarbonImmutable|null $due_on
  * @property int|null $budget
@@ -48,10 +51,12 @@ final class Project extends DataModel
     use BelongsToClient;
     use BelongsToManager;
     use BelongsToOrganization;
+    use BelongsToQueue;
     use BelongsToStage;
     use HasMilestones;
     use HasProjectMembers;
     use HasProjectNotes;
+    use HasTickets;
 
     public const string TABLE = 'board_projects';
 
@@ -97,6 +102,7 @@ final class Project extends DataModel
             self::CODE => 'string',
             ProjectStage::FOREIGN_KEY => 'integer',
             self::MANAGER_ID => 'integer',
+            TicketQueue::FOREIGN_KEY => 'integer',
             self::STARTS_ON => 'immutable_date',
             self::DUE_ON => 'immutable_date',
             self::BUDGET => 'integer',
