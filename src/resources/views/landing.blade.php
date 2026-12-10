@@ -91,13 +91,13 @@ lang `board::landing.*`. --}}
                         <ellipse cx="160" cy="150" rx="126" ry="36" transform="rotate(-16 160 150)" stroke="rgba(184,230,0,0.5)" stroke-width="1.5" stroke-dasharray="6 6" />
                         <rect x="112" y="20" width="96" height="240" rx="48" fill="url(#lp-glass)" />
                         <g clip-path="url(#lp-pill)">
+                            <rect class="lp-core__fill" x="112" y="{{ $phases[$phaseKeys[0]] }}" width="96" height="260" fill="url(#lp-liquid)" data-lp-fill />
+                            <ellipse class="lp-core__fill" cx="160" cy="{{ $phases[$phaseKeys[0]] }}" rx="48" ry="7" fill="#eeff99" data-lp-cap />
                             <g transform="translate(126 96) scale(0.56)" fill="#0d110f" opacity="0.92">
                                 <path d="M10 15C22 5 41 10 49 25L68 62C74 74 68 86 55 89L10 15Z" />
                                 <path d="M47 15C59 5 78 10 86 25L105 62C111 74 105 86 92 89L47 15Z" />
                                 <path d="M92 26C98 13 111 9 120 15L102 50C94 44 88 35 92 26Z" />
                             </g>
-                            <rect class="lp-core__fill" x="112" y="{{ $phases[$phaseKeys[0]] }}" width="96" height="260" fill="url(#lp-liquid)" data-lp-fill />
-                            <ellipse class="lp-core__fill" cx="160" cy="{{ $phases[$phaseKeys[0]] }}" rx="48" ry="7" fill="#eeff99" data-lp-cap />
                         </g>
                         <rect x="112" y="20" width="96" height="240" rx="48" stroke="rgba(255,255,255,0.38)" stroke-width="2.5" />
                         <line x1="128" y1="50" x2="128" y2="150" stroke="rgba(255,255,255,0.45)" stroke-width="3" stroke-linecap="round" />
