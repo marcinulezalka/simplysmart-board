@@ -71,6 +71,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
 
 ### Zmienione
 
+- Nowy klient z osobą kontaktową zapisywany przez `Clients\AddClient` (transakcja poza kontrolerem) — bez zmiany
+  zachowania.
 - Konto strefy w `BoardContext` i `PortalContext` przez `CurrentAccount::requireOf()` polygonu zamiast własnego
   sprawdzenia klasy (bez zmiany zachowania — 403 jak dotąd).
 - Adresy e-mail zgłaszającego (`board_tickets.requester_email`) i nadawcy wiadomości

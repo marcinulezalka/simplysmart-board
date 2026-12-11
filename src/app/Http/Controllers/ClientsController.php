@@ -16,13 +16,11 @@ namespace Simplysmart\Board\Http\Controllers;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use Simplysmart\Board\Clients\AddClient;
 use Simplysmart\Board\Http\Requests\ClientRequest;
 use Simplysmart\Board\Queries\ProjectList;
 use Simplysmart\Board\Queries\TicketList;
 use Simplysmart\Board\Support\BoardContext;
-use Simplysmart\Polygon\Contractors\SaveContact;
-use Simplysmart\Polygon\Contractors\SaveContractor;
 use Simplysmart\Polygon\Http\RequestInput;
 use Simplysmart\Polygon\Http\StatusMessage;
 use Simplysmart\Polygon\Models\ContractorContact;
@@ -63,17 +61,15 @@ final readonly class ClientsController
         return view('board::clients.form');
     }
 
-    public function store(ClientRequest $request, SaveContractor $save, SaveContact $contacts): RedirectResponse
+    public function store(ClientRequest $request, AddClient $add): RedirectResponse
     {
-        $contactName = RequestInput::text($request, ClientRequest::CONTACT_NAME);
-
-        DB::transaction(function () use ($request, $save, $contacts, $contactName): void {
-            $client = $save->save($this->context->organization(), $request->toClientData());
-
-            if ($contactName !== null) {
-                $contacts->save($client, $contactName, null, RequestInput::text($request, ClientRequest::CONTACT_PHONE), RequestInput::text($request, ClientRequest::CONTACT_EMAIL), true);
-            }
-        });
+        $add->add(
+            $this->context->organization(),
+            $request->toClientData(),
+            RequestInput::text($request, ClientRequest::CONTACT_NAME),
+            RequestInput::text($request, ClientRequest::CONTACT_PHONE),
+            RequestInput::text($request, ClientRequest::CONTACT_EMAIL),
+        );
 
         return redirect()->route($this->context->route('clients.index'))->with(StatusMessage::KEY, text('board::clients.created'));
     }
