@@ -41,9 +41,7 @@ final readonly class BoardContext
 
     public function account(): BoardAccount
     {
-        $account = $this->account->require();
-
-        return $account instanceof BoardAccount ? $account : throw new AccessDeniedHttpException();
+        return $this->account->requireOf(BoardAccount::class);
     }
 
     public function organization(): Organization

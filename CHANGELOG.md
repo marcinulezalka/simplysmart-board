@@ -71,6 +71,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
 
 ### Zmienione
 
+- Konto strefy w `BoardContext` i `PortalContext` przez `CurrentAccount::requireOf()` polygonu zamiast własnego
+  sprawdzenia klasy (bez zmiany zachowania — 403 jak dotąd).
 - Adresy e-mail zgłaszającego (`board_tickets.requester_email`) i nadawcy wiadomości
   (`board_ticket_messages.sender_email`) szyfrowane w bazie (cast `encrypted`) z indeksem ślepym HMAC polygonu
   (`requester_email_hash`, `sender_email_hash`, wyszukiwanie `whereEmail()`). Po migracji adresy zapisane wcześniej

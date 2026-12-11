@@ -32,9 +32,7 @@ final readonly class PortalContext
 
     public function account(): ClientAccount
     {
-        $account = $this->account->require();
-
-        return $account instanceof ClientAccount ? $account : throw new AccessDeniedHttpException();
+        return $this->account->requireOf(ClientAccount::class);
     }
 
     public function access(): PortalAccess
