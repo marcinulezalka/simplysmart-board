@@ -26,6 +26,7 @@ php artisan board:account:create anna@example.com "Anna Kowalska" --role=owner
 | --- | --- | --- |
 | `BOARD_SLUG` | `board` | segment URL strefy; pusty (`BOARD_SLUG=`) — strefa w katalogu głównym domeny, a jej wejście (landing dla gości) jest stroną główną |
 | `BOARD_CLIENT_SLUG` | `portal` | segment URL portalu klienta (strefa `board_client`, etap 8) |
+| `BOARD_LANDING_ROOT` | `false` | `true` przy niepustym `BOARD_SLUG` — landing na stronie głównej domeny (`/`, trasa `board.landing`, `Landing\LandingRoutes`), a strefa zespołu pod swoim slugiem (logowanie `/<slug>/signin`, wejście `/<slug>` prowadzi gościa na logowanie); formularz dopasowania zostaje pod `/<slug>/dopasowanie` |
 | `BOARD_LANDING_TAGLINE` | — | opis pod nagłówkiem landingu (wejście do strefy); pusty — tekst `board::landing.hero.lead` z pakietami z cennika |
 | `BOARD_LANDING_ORGANIZATION` | — | klucz organizacji z pliku instalacji (np. `welcon`), w której formularz dopasowania z landingu zakłada zgłoszenia (kolejka ze źródłem „Formularz na stronie”, jeśli jest); pusty — jedyna organizacja poza hero |
 | `BOARD_RBH_RATE_MIN` / `_MAX` | `200` / `260` | stawka netto za RBH (zł) przy największym i najmniejszym pakiecie (`board.landing.rbh.packages`: 5 000, 10 000, 15 000 zł); kalkulator (krok 500 zł, suwak do `board.landing.rbh.calculator_max`, domyślnie 30 000 zł) i formularz liczą stawki pośrednie liniowo; powyżej największego pakietu obowiązuje `BOARD_RBH_RATE_MIN` |

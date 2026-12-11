@@ -20,6 +20,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Simplysmart\Board\Landing\LandingContent;
+use Simplysmart\Board\Landing\LandingRoutes;
 use Simplysmart\Board\Landing\MatchForm;
 use Simplysmart\Board\Landing\RbhPricing;
 use Simplysmart\Board\Providers\BoardServiceProvider;
@@ -34,6 +35,8 @@ use Simplysmart\Polygon\Zones\ZoneRedirects;
  * partnerzy, formularz dopasowania — Http\Controllers\LandingMatchController) z wejściem do portalu klienta (strefa
  * `board_client`), dyskretnym logowaniem zespołu i opublikowanymi dokumentami prawnymi polygonu; zalogowany członek
  * zespołu — jak dotąd jego strona startowa (Zones\ZoneRedirects::entry()). Opis pod nagłówkiem z `BOARD_LANDING_TAGLINE`.
+ * Przy landingu na stronie głównej domeny (Landing\LandingRoutes::atRoot()) wejście do strefy (`board.home`) prowadzi
+ * gościa na logowanie zespołu, a landing jest pod `board.landing`.
  */
 final readonly class LandingController
 {
@@ -43,11 +46,12 @@ final readonly class LandingController
         private LegalDocumentVersions $legal,
         private Repository $config,
         private RbhPricing $pricing,
+        private LandingRoutes $routes,
     ) {}
 
     public function __invoke(Request $request): View|RedirectResponse
     {
-        if ($this->auth->guard(BoardServiceProvider::ZONE)->check()) {
+        if ($this->auth->guard(BoardServiceProvider::ZONE)->check() || ! $request->routeIs($this->routes->routeName())) {
             return redirect()->to($this->redirects->entry());
         }
 

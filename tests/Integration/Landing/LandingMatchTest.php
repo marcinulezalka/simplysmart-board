@@ -15,6 +15,7 @@ namespace Simplysmart\Board\Tests\Integration\Landing;
 
 use Illuminate\Support\Facades\Mail;
 use Simplysmart\Board\Enums\TicketPriority;
+use Simplysmart\Board\Landing\LandingRoutes;
 use Simplysmart\Board\Landing\MatchResult;
 use Simplysmart\Board\Models\Ticket;
 use Simplysmart\Board\Models\TicketMessage;
@@ -24,7 +25,7 @@ use Simplysmart\Board\Tests\Integration\BoardTestCase;
 /**
  * Formularz dopasowania z landingu: zgłoszenie trafia do bazy jako zgłoszenie board (bez maila) w kolejce landingu,
  * z wynikiem oceny i odpowiedziami, wynik wraca na landing, „najtaniej i bez planowania” nie pasuje, budżet poniżej
- * progu, walidacja i pułapka na boty.
+ * progu, walidacja i pułapka na boty, powrót na landing na stronie głównej domeny.
  */
 class LandingMatchTest extends BoardTestCase
 {
@@ -99,6 +100,16 @@ class LandingMatchTest extends BoardTestCase
             ->assertSessionMissing('landing_match');
 
         $this->assertSame(0, Ticket::query()->count());
+    }
+
+    public function test_with_the_landing_on_the_domain_root_the_form_returns_to_the_root_landing(): void
+    {
+        config(['board.landing.root' => true]);
+        $this->app->make(LandingRoutes::class)->register();
+        $this->app->make('router')->getRoutes()->refreshNameLookups();
+
+        $this->post(route('board.landing.match'), $this->answers(['website' => 'https://spam.example']))
+            ->assertRedirect(route('board.landing') . '#dopasowanie');
     }
 
     /**

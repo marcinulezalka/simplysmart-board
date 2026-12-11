@@ -6,6 +6,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
 
 ### Dodane
 
+- `BOARD_LANDING_ROOT=true` (przy niepustym `BOARD_SLUG`): landing na stronie głównej domeny (`/`), a strefa zespołu
+  pod swoim slugiem — logowanie `/board/signin`, wejście `/board` prowadzi gościa na logowanie, a formularz
+  dopasowania wraca na landing na `/`.
 - Landing welcon na wejściu do strefy (strona główna przy pustym `BOARD_SLUG`) w osobnym ciemnym motywie (obsydian
   i neonowa limonka, bez arkuszy Fluent 2): hero z kartą „Rdzeń inżynieryjny” (kapsuła z fazami planowanie, omówienie,
   wdrożenie), schemat przepływu z wyborem etapu, sekcja „Kasujemy dług i zabezpieczamy” z przełącznikiem stanu

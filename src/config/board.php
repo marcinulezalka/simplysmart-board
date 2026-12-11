@@ -68,8 +68,11 @@ return [
      * (pusty — tekst `board::landing.hero.lead`), organizacja, w której formularz dopasowania zakłada zgłoszenia
      * (klucz z pliku instalacji; pusty — jedyna organizacja poza hero, Landing\LandingTickets), i cennik RBH (Landing\RbhPricing): pakiety budżetu startowego w zł netto, stawka za RBH
      * malejąca od `rate_max` (najmniejszy pakiet) do `rate_min` (największy), krok i górna granica suwaka kalkulatora.
+     * `root` (`BOARD_LANDING_ROOT=true`, przy niepustym BOARD_SLUG) — landing na stronie głównej domeny (`/`,
+     * Landing\LandingRoutes), a strefa zespołu pod swoim slugiem (np. logowanie `/board/signin`).
      */
     'landing' => [
+        'root' => (bool) env('BOARD_LANDING_ROOT', false),
         'tagline' => env('BOARD_LANDING_TAGLINE', ''),
         'organization' => env('BOARD_LANDING_ORGANIZATION', ''),
         'rbh' => [

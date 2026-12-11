@@ -19,7 +19,8 @@ use Simplysmart\Board\Vault\VaultLinks;
 
 /*
  * Wejście do strefy (`/board` albo `/` przy pustym BOARD_SLUG): zalogowany — pulpit, gość — landing z portalem klienta
- * i logowaniem zespołu.
+ * i logowaniem zespołu; przy BOARD_LANDING_ROOT landing jest na `/` domeny (Landing\LandingRoutes), a gość stąd idzie
+ * na logowanie.
  */
 Route::get('/', LandingController::class)->name('home');
 

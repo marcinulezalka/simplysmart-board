@@ -15,14 +15,15 @@ namespace Simplysmart\Board\Http\Controllers;
 
 use Illuminate\Http\RedirectResponse;
 use Simplysmart\Board\Http\Requests\LandingMatchRequest;
+use Simplysmart\Board\Landing\LandingRoutes;
 use Simplysmart\Board\Landing\LandingTickets;
 use Simplysmart\Board\Landing\MatchAssessment;
 use Simplysmart\Board\Landing\MatchForm;
-use Simplysmart\Board\Providers\BoardServiceProvider;
 
 /**
  * Formularz dopasowania z landingu: ocena (Landing\MatchAssessment), zgłoszenie z odpowiedziami i wynikiem
- * zapisane w bazie (Landing\LandingTickets — zespół odpowiada z wątku zgłoszenia) i powrót do sekcji formularza
+ * zapisane w bazie (Landing\LandingTickets — zespół odpowiada z wątku zgłoszenia) i powrót do sekcji formularza na landingu
+ * (Landing\LandingRoutes)
  * z wynikiem w sesji (`landing_match`). Wypełniona pułapka — powrót bez zgłoszenia i wyniku.
  */
 final readonly class LandingMatchController
@@ -35,11 +36,12 @@ final readonly class LandingMatchController
     public function __construct(
         private MatchAssessment $assessment,
         private LandingTickets $tickets,
+        private LandingRoutes $routes,
     ) {}
 
     public function __invoke(LandingMatchRequest $request): RedirectResponse
     {
-        $back = redirect()->to(route(BoardServiceProvider::ZONE . '.home') . '#' . self::ANCHOR);
+        $back = redirect()->to(route($this->routes->routeName()) . '#' . self::ANCHOR);
 
         if ($request->isTrapped()) {
             return $back;
