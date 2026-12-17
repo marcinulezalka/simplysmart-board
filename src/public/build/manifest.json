@@ -41,7 +41,7 @@
     ]
   },
   "resources/scss/board/theme.scss": {
-    "file": "assets/theme-BXyDrLdW.css",
+    "file": "assets/theme-DHDYXC2w.css",
     "name": "theme",
     "names": [
       "theme.css"
@@ -54,7 +54,7 @@
     ]
   },
   "resources/scss/board/wcag-contrast/theme.scss": {
-    "file": "assets/theme-DrAq9RmX.css",
+    "file": "assets/theme-CXTO4u-3.css",
     "name": "theme",
     "names": [
       "theme.css"
@@ -63,7 +63,7 @@
     "isEntry": true
   },
   "resources/scss/board/wcag/theme.scss": {
-    "file": "assets/theme-BIF7vWol.css",
+    "file": "assets/theme-DEOT4Nvz.css",
     "name": "theme",
     "names": [
       "theme.css"

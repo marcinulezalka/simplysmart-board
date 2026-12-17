@@ -3,7 +3,8 @@
 // docs/assety.md → „Prefiks paczki”), więc komponenty i widoki ich nie zmieniają; wartości pochodzą z ModernGrad
 // (tokens.json: surface, surface-raised, surface-tint, ink, violet, grad-primary, shadow-card, shadow-cta, radius-lg).
 // Krój: Plus Jakarta Sans (OFL, resources/fonts/plus-jakarta-sans/LICENSE.txt, wersja zmienna 200–800) hostowany
-// w paczce. Rozmiary tekstu w rem, więc skalują się z `data-font-size`. Tryby WCAG: wcag/theme.scss
+// w paczce. Akcent kolorystyki (`data-accent`, Enums\ThemeAccent): fiolet domyślnie, zieleń — mixiny green-*.
+// Rozmiary tekstu w rem, więc skalują się z `data-font-size`. Tryby WCAG: wcag/theme.scss
 // i wcag-contrast/theme.scss.
 
 @mixin light {
@@ -214,6 +215,122 @@
 
 @media (prefers-color-scheme: dark) {
     :root[data-theme='auto'] { @include dark; }
+}
+
+// Akcent zielony (`data-accent='green'`, BOARD_THEME_ACCENT=green): ta sama struktura ModernGrad, fiolet zastąpiony
+// zielenią (szmaragd) — tło miętowa biel, karty białe, akcja główna w gradiencie zieleni. Tekst na marce min. 5:1.
+@mixin green-light {
+    --bd-color-neutral-foreground1: #0a2418;
+    --bd-color-neutral-foreground2: #1f3b2e;
+    --bd-color-neutral-foreground3: #43594e;
+    --bd-color-neutral-foreground4: #556b60;
+    --bd-color-neutral-foreground-disabled: #a9c2b5;
+    --bd-color-neutral-foreground-inverted: #ffffff;
+    --bd-color-brand-foreground1: #047857;
+    --bd-color-brand-foreground2: #065f46;
+    --bd-color-brand-foreground-link: #047857;
+    --bd-color-brand-foreground-link-hover: #065f46;
+    --bd-color-brand-ink: #065f46;
+    --bd-color-neutral-background1-hover: #f2fbf6;
+    --bd-color-neutral-background1-pressed: #dcf5e8;
+    --bd-color-neutral-background1-selected: #dcf5e8;
+    --bd-color-neutral-background2: #f8fdfa;
+    --bd-color-neutral-background3: #f2fbf6;
+    --bd-color-neutral-background4: #e9f8f0;
+    --bd-color-neutral-background5: #dcf5e8;
+    --bd-color-neutral-background6: #d3efe0;
+    --bd-color-neutral-background-inverted: #0a2418;
+    --bd-color-neutral-background-disabled: #e9f8f0;
+    --bd-color-subtle-background-hover: #f2fbf6;
+    --bd-color-subtle-background-pressed: #dcf5e8;
+    --bd-color-tint-background: #dcf5e8;
+    --bd-color-brand-background: #047857;
+    --bd-color-brand-background-hover: #065f46;
+    --bd-color-brand-background-pressed: #064e3b;
+    --bd-color-brand-background-selected: #064e3b;
+    --bd-color-brand-background2: #dcf5e8;
+    --bd-color-compound-brand-stroke: #059669;
+    --bd-color-compound-brand-background: #059669;
+    --bd-color-neutral-stroke1: #bfe6d0;
+    --bd-color-neutral-stroke1-hover: #a3dbbd;
+    --bd-color-neutral-stroke1-pressed: #7fcaa2;
+    --bd-color-neutral-stroke2: #d3efe0;
+    --bd-color-neutral-stroke3: #e8f7ef;
+    --bd-color-neutral-stroke-accessible: #5f7a6c;
+    --bd-color-neutral-stroke-disabled: #d3efe0;
+    --bd-color-stroke-focus1: #f2fbf6;
+    --bd-color-stroke-focus2: #047857;
+    --bd-color-background-overlay: rgba(10,36,24,0.4);
+    --bd-grad-primary: linear-gradient(135deg, #0b7f58 0%, #065f46 100%);
+    --bd-grad-banner: linear-gradient(90deg, #065f46 0%, #0b7f58 100%);
+    --bd-grad-glow: linear-gradient(160deg, #cdf3df 0%, #f2fbf6 55%);
+    --bd-grad-brand-text: linear-gradient(90deg, #059669 0%, #065f46 100%);
+    --bd-sign-in-scrim: linear-gradient(90deg, rgba(242,251,246,0.55) 0%, rgba(242,251,246,0) 60%);
+    --bd-shadow2: 0 1px 2px rgba(4,120,87,0.05), 0 4px 12px rgba(4,120,87,0.06);
+    --bd-shadow4: 0 2px 4px rgba(4,120,87,0.06), 0 8px 24px rgba(4,120,87,0.08);
+    --bd-shadow8: 0 4px 8px rgba(4,120,87,0.06), 0 12px 28px rgba(4,120,87,0.12);
+    --bd-shadow16: 0 8px 16px rgba(4,120,87,0.08), 0 16px 40px rgba(5,150,105,0.14);
+    --bd-shadow28: 0 14px 28px rgba(4,120,87,0.12), 0 24px 48px rgba(5,150,105,0.2);
+    --bd-shadow64: 0 32px 64px rgba(4,120,87,0.18), 0 24px 48px rgba(5,150,105,0.2);
+    --bd-shadow-cta: 0 8px 20px rgba(4,120,87,0.35);
+}
+
+@mixin green-dark {
+    --bd-color-neutral-foreground1: #effcf5;
+    --bd-color-neutral-foreground2: #d2ebdf;
+    --bd-color-neutral-foreground3: #a9c4b6;
+    --bd-color-neutral-foreground4: #91ae9f;
+    --bd-color-neutral-foreground-disabled: #4f6b5e;
+    --bd-color-neutral-foreground-inverted: #0a2418;
+    --bd-color-brand-foreground1: #6ee7b7;
+    --bd-color-brand-foreground2: #a7f3d0;
+    --bd-color-brand-foreground-link: #6ee7b7;
+    --bd-color-brand-foreground-link-hover: #a7f3d0;
+    --bd-color-brand-ink: #6ee7b7;
+    --bd-color-neutral-background1: #16241f;
+    --bd-color-neutral-background1-hover: #1d2f28;
+    --bd-color-neutral-background1-pressed: #1c3a2e;
+    --bd-color-neutral-background1-selected: #1c3a2e;
+    --bd-color-neutral-background2: #13201b;
+    --bd-color-neutral-background3: #0f1a16;
+    --bd-color-neutral-background4: #0b1411;
+    --bd-color-neutral-background5: #070d0b;
+    --bd-color-neutral-background6: #2a4038;
+    --bd-color-neutral-background-inverted: #effcf5;
+    --bd-color-neutral-background-disabled: #13201b;
+    --bd-color-subtle-background-hover: #1d2f28;
+    --bd-color-subtle-background-pressed: #1c3a2e;
+    --bd-color-tint-background: #1c3a2e;
+    --bd-color-brand-background: #047857;
+    --bd-color-brand-background-hover: #059669;
+    --bd-color-brand-background-pressed: #065f46;
+    --bd-color-brand-background-selected: #065f46;
+    --bd-color-brand-background2: #1c3a2e;
+    --bd-color-compound-brand-stroke: #34d399;
+    --bd-color-compound-brand-background: #34d399;
+    --bd-color-neutral-stroke1: #2f4a40;
+    --bd-color-neutral-stroke1-hover: #3d5c50;
+    --bd-color-neutral-stroke1-pressed: #4a6d60;
+    --bd-color-neutral-stroke2: #22352e;
+    --bd-color-neutral-stroke3: #1c2c26;
+    --bd-color-neutral-stroke-accessible: #7f9e90;
+    --bd-color-neutral-stroke-disabled: #22352e;
+    --bd-color-stroke-focus1: #0f1a16;
+    --bd-color-stroke-focus2: #34d399;
+    --bd-grad-primary: linear-gradient(135deg, #0b7f58 0%, #065f46 100%);
+    --bd-grad-banner: linear-gradient(90deg, #065f46 0%, #0b7f58 100%);
+    --bd-grad-glow: linear-gradient(160deg, #14302a 0%, #0f1a16 55%);
+    --bd-grad-brand-text: linear-gradient(90deg, #a7f3d0 0%, #34d399 100%);
+    --bd-sign-in-card-background: rgba(22,36,31,0.9);
+    --bd-sign-in-scrim: linear-gradient(90deg, rgba(15,26,22,0.75) 0%, rgba(15,26,22,0.35) 100%);
+    --bd-shadow-cta: 0 8px 20px rgba(4,120,87,0.45);
+}
+
+:root[data-accent='green'] { @include green-light; }
+:root[data-accent='green'][data-theme='dark'] { @include green-dark; }
+
+@media (prefers-color-scheme: dark) {
+    :root[data-accent='green'][data-theme='auto'] { @include green-dark; }
 }
 
 :root[data-font-size='aa'] { font-size: 112.5%; }

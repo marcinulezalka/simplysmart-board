@@ -61,3 +61,28 @@
 @media (prefers-contrast: more) {
     :root[data-theme='auto'] { @include wcag-contrast; }
 }
+
+// Akcent zielony w trybie WCAG duży kontrast (AAA): marka #064e3b (9.7:1 na bieli).
+@mixin wcag-contrast-green {
+    --bd-color-brand-foreground1: #064e3b;
+    --bd-color-brand-foreground2: #053d2e;
+    --bd-color-brand-foreground-link: #064e3b;
+    --bd-color-brand-foreground-link-hover: #022c22;
+    --bd-color-brand-ink: #053d2e;
+    --bd-color-brand-background: #064e3b;
+    --bd-color-brand-background-hover: #053d2e;
+    --bd-color-brand-background-pressed: #022c22;
+    --bd-color-compound-brand-stroke: #064e3b;
+    --bd-grad-primary: #064e3b;
+    --bd-grad-brand-text: #064e3b;
+}
+
+:root[data-accent='green'][data-theme='wcag-contrast'] { @include wcag-contrast-green; }
+
+// Pełny zestaw także tutaj: `:root[data-accent='green'][data-theme='dark']` ma wyższą specyficzność niż `auto` powyżej.
+@media (prefers-contrast: more) {
+    :root[data-accent='green'][data-theme='auto'] {
+        @include wcag-contrast;
+        @include wcag-contrast-green;
+    }
+}

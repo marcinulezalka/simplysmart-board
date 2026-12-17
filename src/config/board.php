@@ -64,6 +64,14 @@ return [
     ],
 
     /*
+     * Kolorystyka motywu ModernGrad strefy zespołu i portalu klienta (Enums\ThemeAccent): `violet` (domyślny) albo
+     * `green` — przełącza tokeny marki (przyciski, linki, pola w fokusie, tła i cienie).
+     */
+    'theme' => [
+        'accent' => env('BOARD_THEME_ACCENT', 'violet'),
+    ],
+
+    /*
      * Landing na wejściu do strefy (`/` przy pustym BOARD_SLUG, Http\Controllers\LandingController): opis pod nagłówkiem
      * (pusty — tekst `board::landing.hero.lead`), organizacja, w której formularz dopasowania zakłada zgłoszenia
      * (klucz z pliku instalacji; pusty — jedyna organizacja poza hero, Landing\LandingTickets), i cennik RBH (Landing\RbhPricing): pakiety budżetu startowego w zł netto, stawka za RBH

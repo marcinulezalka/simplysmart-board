@@ -39,6 +39,7 @@ php artisan board:account:create anna@example.com "Anna Kowalska" --role=owner
 | `BOARD_MAIL_SYNC_MINUTES` | `5` | co ile minut cron kolejkuje synchronizację skrzynek IMAP (`0` — tylko „Synchronizuj teraz”; etap 6) |
 | `BOARD_MAIL_INITIAL_DAYS` | `7` | ile dni wstecz sięga pierwsza synchronizacja skrzynki |
 | `BOARD_MAIL_BATCH` | `100` | najwięcej wiadomości w jednej synchronizacji |
+| `BOARD_THEME_ACCENT` | `violet` | kolorystyka motywu ModernGrad strefy i portalu: `violet` albo `green` |
 
 ## Wygląd
 

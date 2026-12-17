@@ -15,6 +15,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
 - Ekrany logowania (logowanie, kod, PIN, reset PIN-u, blokada): tło na całą stronę z `src/resources/backgrounds/`
   (zdjęcie poziome z kartą po lewej, pionowe z kartą u góry), karta półprzezroczysta z rozmyciem tła (w trybach WCAG
   pełna).
+- Kolorystyka motywu do wyboru w konfiguracji wdrożenia: `BOARD_THEME_ACCENT=violet` (domyślnie) albo `green`
+  (`board.theme.accent`, `Enums\ThemeAccent`, atrybut `data-accent` na `<html>`) — zielony akcent ma własne tokeny
+  dla motywu jasnego, ciemnego i obu trybów WCAG.
 - Krój Plus Jakarta Sans (OFL, wersja zmienna, latin i latin-ext) hostowany w paczce zamiast Segoe UI z Selawikiem;
   pliki Selawik usunięte.
 

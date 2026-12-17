@@ -42,3 +42,20 @@
 }
 
 :root[data-theme='wcag'] { @include wcag; }
+
+// Akcent zielony w trybie WCAG (AA): marka #047857 (5.5:1 na bieli), tekst marki #065f46.
+:root[data-accent='green'][data-theme='wcag'] {
+    --bd-color-brand-foreground1: #047857;
+    --bd-color-brand-foreground2: #065f46;
+    --bd-color-brand-foreground-link: #047857;
+    --bd-color-brand-foreground-link-hover: #065f46;
+    --bd-color-brand-ink: #065f46;
+    --bd-color-brand-background: #047857;
+    --bd-color-brand-background-hover: #065f46;
+    --bd-color-brand-background2: #dcf5e8;
+    --bd-color-compound-brand-stroke: #047857;
+    --bd-color-stroke-focus2: #065f46;
+    --bd-color-neutral-background3: #f2fbf6;
+    --bd-grad-primary: #047857;
+    --bd-grad-brand-text: #047857;
+}
