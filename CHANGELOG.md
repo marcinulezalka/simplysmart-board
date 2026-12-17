@@ -117,3 +117,5 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
   („must be an integer, string given”) — `env()` nie rzutuje liczbowego stringa z `.env` na `int`. Config czyta je
   teraz przez `$envInt` (jak `polygon.php`), więc zostają natywnym `int` niezależnie od tego, czy zmienna jest
   ustawiona.
+- Pole kolejki na stronie integracji poczty (`settings/mail`) miało etykietę „Kolejka nowych zgłoszeń” — niejasną
+  przy pustej kolejce i błędzie walidacji „wymagane”. Nazwa to teraz „Kolejka zgłoszeń z poczty”.

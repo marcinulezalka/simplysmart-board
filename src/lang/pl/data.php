@@ -129,7 +129,7 @@ return [
     'mailbox' => [
         'name' => 'Skrzynka',
         'organization_id' => 'Organizacja',
-        'queue_id' => 'Kolejka nowych zgłoszeń',
+        'queue_id' => 'Kolejka zgłoszeń z poczty',
         'host' => 'Serwer IMAP',
         'port' => 'Port',
         'encryption' => 'Szyfrowanie',
