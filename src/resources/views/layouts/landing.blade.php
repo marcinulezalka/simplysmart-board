@@ -1,5 +1,5 @@
 {{-- Dokument landingu na wejściu do strefy `board` (widok `board::landing`): zawsze ciemny motyw landingu
-(Support\BoardAssets::LANDING — bez arkuszy Fluent 2 strefy), indeksowany, z opisem strony. Sekcje: `title`, `description`,
+(Support\BoardAssets::LANDING — bez arkuszy ModernGrad strefy), indeksowany, z opisem strony. Sekcje: `title`, `description`,
 `body`. --}}
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">

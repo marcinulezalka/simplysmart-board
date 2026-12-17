@@ -3,5 +3,5 @@
     "name": "@simplysmart/board",
     "private": true,
     "type": "module",
-    "description": "Assety paczki board (SCSS, tokeny Fluent 2, krój Selawik); build: npm run build w projekcie (orkiestrator simplysmart/polygon bin/assets.mjs)."
+    "description": "Assety paczki board (SCSS, tokeny ModernGrad, krój Plus Jakarta Sans); build: npm run build w projekcie (orkiestrator simplysmart/polygon bin/assets.mjs)."
 }

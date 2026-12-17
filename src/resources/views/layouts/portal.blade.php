@@ -1,4 +1,4 @@
-{{-- Powłoka portalu klienta (strefa `board_client`) w tym samym Fluent 2 co strefa zespołu: pasek boczny z marką
+{{-- Powłoka portalu klienta (strefa `board_client`) w tym samym ModernGrad co strefa zespołu: pasek boczny z marką
 (APP_NAME), nazwą klienta i sekcjami „Zgłoszenia” i „Projekty”, w stopce konto i wylogowanie; navbar z okruszkami
 i bezpieczeństwem konta. Sekcje: `title`, `lead`, `page-actions`, `content`. --}}
 @extends('board::layouts.document')

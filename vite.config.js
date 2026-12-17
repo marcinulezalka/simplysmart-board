@@ -10,7 +10,7 @@
 /**
  * Assety paczki board budowane orkiestratorem polygonu (`npm run build` / `npm run dev` w projekcie,
  * vendor/simplysmart/polygon/bin/assets.mjs) do src/public/build/ (commitowany; `root: 'src'`). Zwykły obiekt
- * konfiguracji Vite, bez importu `vite` — zależności są w projekcie. Wejścia: Support\BoardAssets (komponenty Fluent 2,
+ * konfiguracji Vite, bez importu `vite` — zależności są w projekcie. Wejścia: Support\BoardAssets (komponenty ModernGrad,
  * potem tokeny trybów: jasny/ciemny, WCAG, WCAG duży kontrast; osobno landing — BoardAssets::LANDING).
  */
 export default {

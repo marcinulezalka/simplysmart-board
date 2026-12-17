@@ -16,7 +16,8 @@ Opis: `README.md`, plan etapów: `docs/README.md`.
 - **Migracje bez danych:** schemat w migracjach, dane referencyjne w seederach dopisanych do `PackageSeeders`.
 - **Układ paczki:** klasy w `src/app/`, zasoby w `src/{config,database,lang,public,resources,routes}`; ścieżki od
   `BoardServiceProvider::ROOT`.
-- **Wygląd:** Fluent 2 (tokeny i komponenty w SCSS paczki, bez Tailwinda), krój Segoe UI z zamiennikiem Selawik (OFL).
+- **Wygląd:** design system ModernGrad (tokeny `--bd-*` i komponenty w SCSS paczki, bez Tailwinda), krój Plus Jakarta
+  Sans (OFL) hostowany w paczce, ikony Fluent UI; tła ekranów logowania w `src/resources/backgrounds/`.
 
 ## Bramki
 

@@ -1,145 +1,165 @@
-// Motyw strefy `board` — Fluent 2 (webLightTheme / webDarkTheme): tokeny kolorów, cieni, odstępów, zaokrągleń, obrysów
-// i typografii z design systemu „Fluent 2” (tokens.json) z prefiksem paczki `--bd-` (polygon docs/assety.md → „Prefiks
-// paczki”). Kroje: Segoe UI z systemu, a gdzie go nie ma — Selawik (OFL, resources/fonts/selawik/LICENSE.txt), metrycznie
-// zgodny zamiennik hostowany w paczce. Rozmiary tekstu w rem, więc skalują się z `data-font-size`. Tryby WCAG:
-// wcag/theme.scss i wcag-contrast/theme.scss.
+// Motyw strefy `board` — design system ModernGrad (jasny i ciemny): lawendowe tło, białe karty z miękkim fioletowym
+// cieniem, fiolet marki z gradientem na akcji głównej. Nazwy tokenów zostają z Fluent 2 (prefiks paczki `--bd-`, polygon
+// docs/assety.md → „Prefiks paczki”), więc komponenty i widoki ich nie zmieniają; wartości pochodzą z ModernGrad
+// (tokens.json: surface, surface-raised, surface-tint, ink, violet, grad-primary, shadow-card, shadow-cta, radius-lg).
+// Krój: Plus Jakarta Sans (OFL, resources/fonts/plus-jakarta-sans/LICENSE.txt, wersja zmienna 200–800) hostowany
+// w paczce. Rozmiary tekstu w rem, więc skalują się z `data-font-size`. Tryby WCAG: wcag/theme.scss
+// i wcag-contrast/theme.scss.
 
 @mixin light {
     color-scheme: light;
-    --bd-color-neutral-foreground1: #242424;
-    --bd-color-neutral-foreground2: #424242;
-    --bd-color-neutral-foreground3: #616161;
-    --bd-color-neutral-foreground4: #707070;
-    --bd-color-neutral-foreground-disabled: #bdbdbd;
+    --bd-color-neutral-foreground1: #0f0a24;
+    --bd-color-neutral-foreground2: #2b2544;
+    --bd-color-neutral-foreground3: #4b4566;
+    --bd-color-neutral-foreground4: #5e5878;
+    --bd-color-neutral-foreground-disabled: #b9b2cf;
     --bd-color-neutral-foreground-on-brand: #ffffff;
     --bd-color-neutral-foreground-inverted: #ffffff;
-    --bd-color-brand-foreground1: #0f6cbd;
-    --bd-color-brand-foreground2: #115ea3;
-    --bd-color-brand-foreground-link: #115ea3;
-    --bd-color-brand-foreground-link-hover: #0e4775;
+    --bd-color-brand-foreground1: #7c3aed;
+    --bd-color-brand-foreground2: #5b21c8;
+    --bd-color-brand-foreground-link: #5b21c8;
+    --bd-color-brand-foreground-link-hover: #4c1d95;
+    --bd-color-brand-ink: #4c1d95;
     --bd-color-neutral-background1: #ffffff;
-    --bd-color-neutral-background1-hover: #f5f5f5;
-    --bd-color-neutral-background1-pressed: #e0e0e0;
-    --bd-color-neutral-background1-selected: #ebebeb;
-    --bd-color-neutral-background2: #fafafa;
-    --bd-color-neutral-background3: #f5f5f5;
-    --bd-color-neutral-background4: #f0f0f0;
-    --bd-color-neutral-background5: #ebebeb;
-    --bd-color-neutral-background6: #e6e6e6;
-    --bd-color-neutral-background-inverted: #292929;
-    --bd-color-neutral-background-disabled: #f0f0f0;
-    --bd-color-subtle-background-hover: #f5f5f5;
-    --bd-color-subtle-background-pressed: #e0e0e0;
-    --bd-color-brand-background: #0f6cbd;
-    --bd-color-brand-background-hover: #115ea3;
-    --bd-color-brand-background-pressed: #0c3b5e;
-    --bd-color-brand-background-selected: #0f548c;
-    --bd-color-brand-background2: #ebf3fc;
-    --bd-color-compound-brand-stroke: #0f6cbd;
-    --bd-color-compound-brand-background: #0f6cbd;
-    --bd-color-neutral-stroke1: #d1d1d1;
-    --bd-color-neutral-stroke1-hover: #c7c7c7;
-    --bd-color-neutral-stroke1-pressed: #b3b3b3;
-    --bd-color-neutral-stroke2: #e0e0e0;
-    --bd-color-neutral-stroke3: #f0f0f0;
-    --bd-color-neutral-stroke-accessible: #616161;
-    --bd-color-neutral-stroke-disabled: #e0e0e0;
-    --bd-color-stroke-focus1: #ffffff;
-    --bd-color-stroke-focus2: #000000;
-    --bd-color-neutral-shadow-ambient: rgba(0,0,0,0.12);
-    --bd-color-neutral-shadow-key: rgba(0,0,0,0.14);
-    --bd-color-background-overlay: rgba(0,0,0,0.4);
-    --bd-color-status-danger-background1: #fdf3f4;
-    --bd-color-status-danger-background3: #c50f1f;
-    --bd-color-status-danger-foreground1: #b10e1c;
-    --bd-color-status-danger-border1: #eeacb2;
-    --bd-color-status-danger-border2: #c50f1f;
-    --bd-color-status-success-background1: #f1faf1;
-    --bd-color-status-success-background3: #107c10;
-    --bd-color-status-success-foreground1: #0e700e;
-    --bd-color-status-success-border1: #9fd89f;
-    --bd-color-status-warning-background1: #fff9f5;
-    --bd-color-status-warning-background3: #f7630c;
-    --bd-color-status-warning-foreground1: #bc4b09;
-    --bd-color-status-warning-border1: #fdcfb4;
-    --bd-shadow2: 0 0 2px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.14);
-    --bd-shadow4: 0 0 2px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.14);
-    --bd-shadow8: 0 0 2px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.14);
-    --bd-shadow16: 0 0 2px rgba(0,0,0,0.12), 0 8px 16px rgba(0,0,0,0.14);
-    --bd-shadow28: 0 0 8px rgba(0,0,0,0.12), 0 14px 28px rgba(0,0,0,0.14);
-    --bd-shadow64: 0 0 8px rgba(0,0,0,0.12), 0 32px 64px rgba(0,0,0,0.14);
+    --bd-color-neutral-background1-hover: #f7f2ff;
+    --bd-color-neutral-background1-pressed: #ede3fd;
+    --bd-color-neutral-background1-selected: #ede3fd;
+    --bd-color-neutral-background2: #fbf8ff;
+    --bd-color-neutral-background3: #f7f2ff;
+    --bd-color-neutral-background4: #f1eafe;
+    --bd-color-neutral-background5: #ede3fd;
+    --bd-color-neutral-background6: #e4d9f7;
+    --bd-color-neutral-background-inverted: #0f0a24;
+    --bd-color-neutral-background-disabled: #f1eafe;
+    --bd-color-subtle-background-hover: #f7f2ff;
+    --bd-color-subtle-background-pressed: #ede3fd;
+    --bd-color-tint-background: #ede3fd;
+    --bd-color-input-stroke: transparent;
+    --bd-color-brand-background: #7c3aed;
+    --bd-color-brand-background-hover: #6d28d9;
+    --bd-color-brand-background-pressed: #5b21c8;
+    --bd-color-brand-background-selected: #5b21c8;
+    --bd-color-brand-background2: #ede3fd;
+    --bd-color-compound-brand-stroke: #7c3aed;
+    --bd-color-compound-brand-background: #7c3aed;
+    --bd-color-neutral-stroke1: #d8cbf2;
+    --bd-color-neutral-stroke1-hover: #c4b1ec;
+    --bd-color-neutral-stroke1-pressed: #a98de3;
+    --bd-color-neutral-stroke2: #e4d9f7;
+    --bd-color-neutral-stroke3: #f0e9fc;
+    --bd-color-neutral-stroke-accessible: #6b6488;
+    --bd-color-neutral-stroke-disabled: #e4d9f7;
+    --bd-color-stroke-focus1: #f7f2ff;
+    --bd-color-stroke-focus2: #7c3aed;
+    --bd-color-neutral-shadow-ambient: rgba(91,33,200,0.06);
+    --bd-color-neutral-shadow-key: rgba(91,33,200,0.08);
+    --bd-color-background-overlay: rgba(15,10,36,0.4);
+    --bd-color-status-danger-background1: #fee2e2;
+    --bd-color-status-danger-background3: #b91c1c;
+    --bd-color-status-danger-foreground1: #b91c1c;
+    --bd-color-status-danger-border1: #fca5a5;
+    --bd-color-status-danger-border2: #b91c1c;
+    --bd-color-status-success-background1: #dcfce7;
+    --bd-color-status-success-background3: #15803d;
+    --bd-color-status-success-foreground1: #15803d;
+    --bd-color-status-success-border1: #86efac;
+    --bd-color-status-warning-background1: #fff4e5;
+    --bd-color-status-warning-background3: #ea580c;
+    --bd-color-status-warning-foreground1: #b45309;
+    --bd-color-status-warning-border1: #fdcfa0;
+    --bd-grad-primary: linear-gradient(135deg, #8b3df5 0%, #5b21c8 100%);
+    --bd-grad-banner: linear-gradient(90deg, #5724c7 0%, #8d35f9 100%);
+    --bd-grad-glow: linear-gradient(160deg, #e4d2ff 0%, #f7f2ff 55%);
+    --bd-grad-brand-text: linear-gradient(90deg, #7c3aed 0%, #5b21c8 100%);
+    --bd-sign-in-card-background: rgba(255,255,255,0.86);
+    --bd-sign-in-scrim: linear-gradient(90deg, rgba(247,242,255,0.55) 0%, rgba(247,242,255,0) 60%);
+    --bd-shadow2: 0 1px 2px rgba(91,33,200,0.05), 0 4px 12px rgba(91,33,200,0.06);
+    --bd-shadow4: 0 2px 4px rgba(91,33,200,0.06), 0 8px 24px rgba(91,33,200,0.08);
+    --bd-shadow8: 0 4px 8px rgba(91,33,200,0.06), 0 12px 28px rgba(91,33,200,0.12);
+    --bd-shadow16: 0 8px 16px rgba(91,33,200,0.08), 0 16px 40px rgba(124,58,237,0.14);
+    --bd-shadow28: 0 14px 28px rgba(91,33,200,0.12), 0 24px 48px rgba(124,58,237,0.22);
+    --bd-shadow64: 0 32px 64px rgba(91,33,200,0.18), 0 24px 48px rgba(124,58,237,0.22);
+    --bd-shadow-cta: 0 8px 20px rgba(124,58,237,0.35);
 }
 
 @mixin dark {
     color-scheme: dark;
-    --bd-color-neutral-foreground1: #ffffff;
-    --bd-color-neutral-foreground2: #d6d6d6;
-    --bd-color-neutral-foreground3: #adadad;
-    --bd-color-neutral-foreground4: #999999;
-    --bd-color-neutral-foreground-disabled: #5c5c5c;
+    --bd-color-neutral-foreground1: #f5f3ff;
+    --bd-color-neutral-foreground2: #dcd8f0;
+    --bd-color-neutral-foreground3: #b4b0cc;
+    --bd-color-neutral-foreground4: #9c97b8;
+    --bd-color-neutral-foreground-disabled: #5a5673;
     --bd-color-neutral-foreground-on-brand: #ffffff;
-    --bd-color-neutral-foreground-inverted: #242424;
-    --bd-color-brand-foreground1: #479ef5;
-    --bd-color-brand-foreground2: #62abf5;
-    --bd-color-brand-foreground-link: #479ef5;
-    --bd-color-brand-foreground-link-hover: #62abf5;
-    --bd-color-neutral-background1: #292929;
-    --bd-color-neutral-background1-hover: #3d3d3d;
-    --bd-color-neutral-background1-pressed: #1f1f1f;
-    --bd-color-neutral-background1-selected: #383838;
-    --bd-color-neutral-background2: #1f1f1f;
-    --bd-color-neutral-background3: #141414;
-    --bd-color-neutral-background4: #0a0a0a;
-    --bd-color-neutral-background5: #000000;
-    --bd-color-neutral-background6: #333333;
-    --bd-color-neutral-background-inverted: #ffffff;
-    --bd-color-neutral-background-disabled: #141414;
-    --bd-color-subtle-background-hover: #383838;
-    --bd-color-subtle-background-pressed: #2e2e2e;
-    --bd-color-brand-background: #115ea3;
-    --bd-color-brand-background-hover: #0f6cbd;
-    --bd-color-brand-background-pressed: #0c3b5e;
-    --bd-color-brand-background-selected: #0f548c;
-    --bd-color-brand-background2: #082338;
-    --bd-color-compound-brand-stroke: #479ef5;
-    --bd-color-compound-brand-background: #479ef5;
-    --bd-color-neutral-stroke1: #666666;
-    --bd-color-neutral-stroke1-hover: #757575;
-    --bd-color-neutral-stroke1-pressed: #6b6b6b;
-    --bd-color-neutral-stroke2: #525252;
-    --bd-color-neutral-stroke3: #3d3d3d;
-    --bd-color-neutral-stroke-accessible: #adadad;
-    --bd-color-neutral-stroke-disabled: #424242;
-    --bd-color-stroke-focus1: #000000;
-    --bd-color-stroke-focus2: #ffffff;
+    --bd-color-neutral-foreground-inverted: #0f0a24;
+    --bd-color-brand-foreground1: #c4b5fd;
+    --bd-color-brand-foreground2: #ddd6fe;
+    --bd-color-brand-foreground-link: #c4b5fd;
+    --bd-color-brand-foreground-link-hover: #ddd6fe;
+    --bd-color-brand-ink: #c4b5fd;
+    --bd-color-neutral-background1: #1a1b2b;
+    --bd-color-neutral-background1-hover: #23243a;
+    --bd-color-neutral-background1-pressed: #2a2440;
+    --bd-color-neutral-background1-selected: #2a2440;
+    --bd-color-neutral-background2: #161725;
+    --bd-color-neutral-background3: #12131f;
+    --bd-color-neutral-background4: #0d0e17;
+    --bd-color-neutral-background5: #08080f;
+    --bd-color-neutral-background6: #2e2e45;
+    --bd-color-neutral-background-inverted: #f5f3ff;
+    --bd-color-neutral-background-disabled: #161725;
+    --bd-color-subtle-background-hover: #23243a;
+    --bd-color-subtle-background-pressed: #2a2440;
+    --bd-color-tint-background: #2a2440;
+    --bd-color-input-stroke: transparent;
+    --bd-color-brand-background: #7c3aed;
+    --bd-color-brand-background-hover: #8b3df5;
+    --bd-color-brand-background-pressed: #5b21c8;
+    --bd-color-brand-background-selected: #5b21c8;
+    --bd-color-brand-background2: #2a2440;
+    --bd-color-compound-brand-stroke: #a78bfa;
+    --bd-color-compound-brand-background: #a78bfa;
+    --bd-color-neutral-stroke1: #3a3a55;
+    --bd-color-neutral-stroke1-hover: #4a4a68;
+    --bd-color-neutral-stroke1-pressed: #57577a;
+    --bd-color-neutral-stroke2: #2e2e45;
+    --bd-color-neutral-stroke3: #25253a;
+    --bd-color-neutral-stroke-accessible: #8f8aad;
+    --bd-color-neutral-stroke-disabled: #2e2e45;
+    --bd-color-stroke-focus1: #12131f;
+    --bd-color-stroke-focus2: #a78bfa;
     --bd-color-neutral-shadow-ambient: rgba(0,0,0,0.24);
-    --bd-color-neutral-shadow-key: rgba(0,0,0,0.28);
+    --bd-color-neutral-shadow-key: rgba(0,0,0,0.35);
     --bd-color-background-overlay: rgba(0,0,0,0.5);
-    --bd-color-status-danger-background1: #3b0509;
-    --bd-color-status-danger-background3: #c50f1f;
-    --bd-color-status-danger-foreground1: #e37d80;
-    --bd-color-status-danger-border1: #c50f1f;
-    --bd-color-status-danger-border2: #dc626d;
-    --bd-color-status-success-background1: #052505;
-    --bd-color-status-success-background3: #107c10;
-    --bd-color-status-success-foreground1: #54b054;
-    --bd-color-status-success-border1: #107c10;
-    --bd-color-status-warning-background1: #4a1e04;
-    --bd-color-status-warning-background3: #f7630c;
-    --bd-color-status-warning-foreground1: #faa06b;
-    --bd-color-status-warning-border1: #f7630c;
-    --bd-shadow2: 0 0 2px rgba(0,0,0,0.24), 0 1px 2px rgba(0,0,0,0.28);
-    --bd-shadow4: 0 0 2px rgba(0,0,0,0.24), 0 2px 4px rgba(0,0,0,0.28);
-    --bd-shadow8: 0 0 2px rgba(0,0,0,0.24), 0 4px 8px rgba(0,0,0,0.28);
-    --bd-shadow16: 0 0 2px rgba(0,0,0,0.24), 0 8px 16px rgba(0,0,0,0.28);
-    --bd-shadow28: 0 0 8px rgba(0,0,0,0.24), 0 14px 28px rgba(0,0,0,0.28);
-    --bd-shadow64: 0 0 8px rgba(0,0,0,0.24), 0 32px 64px rgba(0,0,0,0.28);
+    --bd-color-status-danger-background1: #3b1618;
+    --bd-color-status-danger-background3: #b91c1c;
+    --bd-color-status-danger-foreground1: #f87171;
+    --bd-color-status-danger-border1: #7f1d1d;
+    --bd-color-status-danger-border2: #f87171;
+    --bd-color-status-success-background1: #14321f;
+    --bd-color-status-success-background3: #15803d;
+    --bd-color-status-success-foreground1: #4ade80;
+    --bd-color-status-success-border1: #166534;
+    --bd-color-status-warning-background1: #3a2410;
+    --bd-color-status-warning-background3: #ea580c;
+    --bd-color-status-warning-foreground1: #fbbf77;
+    --bd-color-status-warning-border1: #9a4a0c;
+    --bd-grad-glow: linear-gradient(160deg, #1d1734 0%, #12131f 55%);
+    --bd-grad-brand-text: linear-gradient(90deg, #ddd6fe 0%, #a78bfa 100%);
+    --bd-sign-in-card-background: rgba(26,27,43,0.9);
+    --bd-sign-in-scrim: linear-gradient(90deg, rgba(18,19,31,0.75) 0%, rgba(18,19,31,0.35) 100%);
+    --bd-shadow2: 0 1px 2px rgba(0,0,0,0.3), 0 4px 12px rgba(0,0,0,0.25);
+    --bd-shadow4: 0 2px 4px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+    --bd-shadow8: 0 4px 8px rgba(0,0,0,0.3), 0 12px 28px rgba(0,0,0,0.4);
+    --bd-shadow16: 0 8px 16px rgba(0,0,0,0.35), 0 16px 40px rgba(0,0,0,0.45);
+    --bd-shadow28: 0 14px 28px rgba(0,0,0,0.4), 0 24px 48px rgba(0,0,0,0.5);
+    --bd-shadow64: 0 32px 64px rgba(0,0,0,0.5), 0 24px 48px rgba(0,0,0,0.5);
+    --bd-shadow-cta: 0 8px 20px rgba(124,58,237,0.45);
 }
 
 @mixin base {
-    --bd-font-base: 'Segoe UI Variable Text', 'Segoe UI', selawik, -apple-system, blinkmacsystemfont, roboto, 'Helvetica Neue', sans-serif;
-    --bd-font-display: 'Segoe UI Variable Display', 'Segoe UI', selawik, -apple-system, blinkmacsystemfont, roboto, 'Helvetica Neue', sans-serif;
-    --bd-font-mono: consolas, 'Cascadia Mono', 'Courier New', monospace;
+    --bd-font-base: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', roboto, sans-serif;
+    --bd-font-display: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', roboto, sans-serif;
+    --bd-font-mono: 'JetBrains Mono', ui-monospace, sfmono-regular, consolas, monospace;
     --bd-duration-fast: 120ms;
     --bd-sidebar-width: 16.5rem;
     --bd-navbar-height: 3.75rem;
@@ -155,24 +175,25 @@
     --bd-spacing-xxl: 24px;
     --bd-spacing-xxxl: 32px;
     --bd-border-radius-none: 0px;
-    --bd-border-radius-small: 2px;
-    --bd-border-radius-medium: 4px;
-    --bd-border-radius-large: 6px;
-    --bd-border-radius-x-large: 8px;
+    --bd-border-radius-small: 4px;
+    --bd-border-radius-medium: 10px;
+    --bd-border-radius-large: 12px;
+    --bd-border-radius-x-large: 16px;
+    --bd-border-radius-xx-large: 24px;
     --bd-border-radius-circular: 10000px;
     --bd-stroke-width-thin: 1px;
     --bd-stroke-width-thick: 2px;
     --bd-stroke-width-thicker: 3px;
     --bd-stroke-width-thickest: 4px;
-    --bd-type-display: 600 4.25rem/5.75rem var(--bd-font-display);
-    --bd-type-large-title: 600 2.5rem/3.25rem var(--bd-font-display);
-    --bd-type-title1: 600 2rem/2.5rem var(--bd-font-display);
-    --bd-type-title2: 600 1.75rem/2.25rem var(--bd-font-display);
-    --bd-type-title3: 600 1.5rem/2rem var(--bd-font-display);
-    --bd-type-subtitle1: 600 1.25rem/1.75rem var(--bd-font-base);
-    --bd-type-subtitle2: 600 1rem/1.375rem var(--bd-font-base);
+    --bd-type-display: 800 4rem/4.25rem var(--bd-font-display);
+    --bd-type-large-title: 800 2.5rem/3rem var(--bd-font-display);
+    --bd-type-title1: 800 2rem/2.5rem var(--bd-font-display);
+    --bd-type-title2: 700 1.75rem/2.25rem var(--bd-font-display);
+    --bd-type-title3: 700 1.5rem/2rem var(--bd-font-display);
+    --bd-type-subtitle1: 700 1.25rem/1.75rem var(--bd-font-base);
+    --bd-type-subtitle2: 700 1rem/1.5rem var(--bd-font-base);
     --bd-type-subtitle2-stronger: 700 1rem/1.375rem var(--bd-font-base);
-    --bd-type-body2: 400 1rem/1.375rem var(--bd-font-base);
+    --bd-type-body2: 400 1rem/1.5rem var(--bd-font-base);
     --bd-type-body1: 400 0.875rem/1.25rem var(--bd-font-base);
     --bd-type-body1-strong: 600 0.875rem/1.25rem var(--bd-font-base);
     --bd-type-body1-stronger: 700 0.875rem/1.25rem var(--bd-font-base);
@@ -180,7 +201,8 @@
     --bd-type-caption1-strong: 600 0.75rem/1rem var(--bd-font-base);
     --bd-type-caption2: 400 0.625rem/0.875rem var(--bd-font-base);
     --bd-type-caption2-strong: 600 0.625rem/0.875rem var(--bd-font-base);
-    --bd-type-code: 400 0.875rem/1.25rem var(--bd-font-base);
+    --bd-type-code: 400 0.875rem/1.25rem var(--bd-font-mono);
+    --bd-letter-spacing-heading: -0.02em;
 }
 
 :root {
@@ -198,25 +220,19 @@
 :root[data-font-size='aaa'] { font-size: 131.25%; }
 
 @font-face {
-    font-family: Selawik;
+    font-family: 'Plus Jakarta Sans';
     font-style: normal;
-    font-weight: 400;
+    font-weight: 200 800;
     font-display: swap;
-    src: url('../../fonts/selawik/selawik-regular.woff2') format('woff2');
+    src: url('../../fonts/plus-jakarta-sans/plus-jakarta-sans-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-    font-family: Selawik;
+    font-family: 'Plus Jakarta Sans';
     font-style: normal;
-    font-weight: 600;
+    font-weight: 200 800;
     font-display: swap;
-    src: url('../../fonts/selawik/selawik-semibold.woff2') format('woff2');
-}
-
-@font-face {
-    font-family: Selawik;
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: url('../../fonts/selawik/selawik-bold.woff2') format('woff2');
+    src: url('../../fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }

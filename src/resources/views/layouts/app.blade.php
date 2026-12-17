@@ -1,4 +1,4 @@
-{{-- Powłoka strefy `board` w Fluent 2 według prototypu (poprawionego): z lewej pasek boczny 264 px — marka (APP_NAME),
+{{-- Powłoka strefy `board` w ModernGrad według prototypu (poprawionego): z lewej pasek boczny 264 px — marka (APP_NAME),
 sekcje z Navigation\BoardNavigation w grupach „Praca” i „Strefy”, w stopce konto (awatar i nazwa z Panel\PanelScreen
 polygonu) i wylogowanie; z prawej navbar 60 px z okruszkami i akcjami (bezpieczeństwo konta) oraz treść ekranu.
 Sekcje: `title` (h1, ostatni okruszek i <title>), `lead`, `page-actions` (przyciski obok h1), `actions` (przyciski

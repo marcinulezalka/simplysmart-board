@@ -4,6 +4,20 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
 
 ## [Unreleased]
 
+### Zmienione
+
+- Wygląd strefy zespołu i portalu klienta w design systemie ModernGrad zamiast Fluent 2: lawendowe tło z poświatą,
+  białe karty z obrysem i miękkim fioletowym cieniem, przycisk główny w gradiencie fioletu z poświatą, pola na
+  fioletowym tle z obrysem w fokusie, pigułki statusów, marka w pasku bocznym w gradiencie. Nazwy tokenów `--bd-*`
+  bez zmian (widoki i klasy `.bd-*` zostają), nowe tokeny: gradienty (`--bd-grad-*`), `--bd-shadow-cta`,
+  `--bd-color-tint-background`, `--bd-color-brand-ink`, `--bd-color-input-stroke`, `--bd-border-radius-xx-large`.
+  Motyw jasny, ciemny i oba tryby WCAG (AA, AAA) przeliczone na fiolet ModernGrad.
+- Ekrany logowania (logowanie, kod, PIN, reset PIN-u, blokada): tło na całą stronę z `src/resources/backgrounds/`
+  (zdjęcie poziome z kartą po lewej, pionowe z kartą u góry), karta półprzezroczysta z rozmyciem tła (w trybach WCAG
+  pełna).
+- Krój Plus Jakarta Sans (OFL, wersja zmienna, latin i latin-ext) hostowany w paczce zamiast Segoe UI z Selawikiem;
+  pliki Selawik usunięte.
+
 ### Dodane
 
 - `BOARD_LANDING_ROOT=true` (przy niepustym `BOARD_SLUG`): landing na stronie głównej domeny (`/`), a strefa zespołu
