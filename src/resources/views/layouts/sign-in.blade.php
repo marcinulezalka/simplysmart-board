@@ -1,5 +1,5 @@
-{{-- Obszar logowania strefy `board` w Fluent 2 (logowanie, kod, PIN, reset PIN-u, blokada ekranu): karta 420 px na środku
-strony z marką (APP_NAME), tytułem, wstępem, komunikatami i formularzem. Sekcje: `title`, `intro`, `error-fields`
+{{-- Obszar logowania strefy `board` w ModernGrad (logowanie, kod, PIN, reset PIN-u, blokada ekranu): tło na całą stronę
+(resources/backgrounds) i karta 448 px — po lewej na ekranach poziomych, u góry na pionowych — z marką (APP_NAME), tytułem, wstępem, komunikatami i formularzem. Sekcje: `title`, `intro`, `error-fields`
 (pola z błędem przy sobie, `email,code`), `panel`. --}}
 @extends('board::layouts.document')
 

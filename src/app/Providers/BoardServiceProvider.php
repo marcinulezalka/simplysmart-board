@@ -37,7 +37,7 @@ use Simplysmart\Polygon\Zones\ZoneServiceProvider;
 
 /**
  * Provider paczki board (auto-discovery) i strefy zespołu `board` na mechanizmie stref polygon: config `board.*`,
- * migracje, widoki i teksty `board::`, plik instalacji ról i uprawnień, seeder słownika etapów projektu, katalog `public/` z buildem motywu Fluent 2
+ * migracje, widoki i teksty `board::`, plik instalacji ról i uprawnień, seeder słownika etapów projektu, katalog `public/` z buildem motywu ModernGrad
  * (Assets\PackageAssets polygonu) oraz komenda zakładania kont. Przy `BOARD_LANDING_ROOT=true` landing dostaje stronę
  * główną domeny (Landing\LandingRoutes), a strefa zostaje pod swoim slugiem.
  */

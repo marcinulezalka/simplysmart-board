@@ -1,39 +1,47 @@
 {
-  "resources/fonts/selawik/selawik-bold.woff2": {
-    "file": "assets/selawik-bold-Bqnk0knP.woff2",
-    "src": "resources/fonts/selawik/selawik-bold.woff2"
+  "resources/backgrounds/crocodile-light-tall.jpg": {
+    "file": "assets/crocodile-light-tall-CBJFYm9z.jpg",
+    "src": "resources/backgrounds/crocodile-light-tall.jpg"
   },
-  "resources/fonts/selawik/selawik-regular.woff2": {
-    "file": "assets/selawik-regular-dOYqoPcB.woff2",
-    "src": "resources/fonts/selawik/selawik-regular.woff2"
+  "resources/backgrounds/crocodile-light-wide.jpg": {
+    "file": "assets/crocodile-light-wide-D4kyOMpW.jpg",
+    "src": "resources/backgrounds/crocodile-light-wide.jpg"
   },
-  "resources/fonts/selawik/selawik-semibold.woff2": {
-    "file": "assets/selawik-semibold-DJnRixAg.woff2",
-    "src": "resources/fonts/selawik/selawik-semibold.woff2"
+  "resources/fonts/plus-jakarta-sans/plus-jakarta-sans-latin-ext.woff2": {
+    "file": "assets/plus-jakarta-sans-latin-ext-DmpS2jIq.woff2",
+    "src": "resources/fonts/plus-jakarta-sans/plus-jakarta-sans-latin-ext.woff2"
+  },
+  "resources/fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2": {
+    "file": "assets/plus-jakarta-sans-latin-eXO_dkmS.woff2",
+    "src": "resources/fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2"
   },
   "resources/js/board.js": {
-    "file": "assets/board-3ErytNCi.js",
+    "file": "assets/board-Bc7Ewof7.js",
     "name": "board",
     "src": "resources/js/board.js",
     "isEntry": true
   },
   "resources/js/landing.js": {
-    "file": "assets/landing-CySHyvlk.js",
+    "file": "assets/landing-KJ1hUTq4.js",
     "name": "landing",
     "src": "resources/js/landing.js",
     "isEntry": true
   },
   "resources/scss/app.scss": {
-    "file": "assets/app-rO1J3rS5.css",
+    "file": "assets/app-CViOKz6Q.css",
     "name": "app",
     "names": [
       "app.css"
     ],
     "src": "resources/scss/app.scss",
-    "isEntry": true
+    "isEntry": true,
+    "assets": [
+      "assets/crocodile-light-wide-D4kyOMpW.jpg",
+      "assets/crocodile-light-tall-CBJFYm9z.jpg"
+    ]
   },
   "resources/scss/board/theme.scss": {
-    "file": "assets/theme-DZ5Nybhf.css",
+    "file": "assets/theme-DHDYXC2w.css",
     "name": "theme",
     "names": [
       "theme.css"
@@ -41,13 +49,12 @@
     "src": "resources/scss/board/theme.scss",
     "isEntry": true,
     "assets": [
-      "assets/selawik-regular-dOYqoPcB.woff2",
-      "assets/selawik-semibold-DJnRixAg.woff2",
-      "assets/selawik-bold-Bqnk0knP.woff2"
+      "assets/plus-jakarta-sans-latin-ext-DmpS2jIq.woff2",
+      "assets/plus-jakarta-sans-latin-eXO_dkmS.woff2"
     ]
   },
   "resources/scss/board/wcag-contrast/theme.scss": {
-    "file": "assets/theme-B_y7Rc_I.css",
+    "file": "assets/theme-CXTO4u-3.css",
     "name": "theme",
     "names": [
       "theme.css"
@@ -56,7 +63,7 @@
     "isEntry": true
   },
   "resources/scss/board/wcag/theme.scss": {
-    "file": "assets/theme-AjU-s4nd.css",
+    "file": "assets/theme-DEOT4Nvz.css",
     "name": "theme",
     "names": [
       "theme.css"

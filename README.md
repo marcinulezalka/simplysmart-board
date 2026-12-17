@@ -1,11 +1,11 @@
 # simplysmart/board
 
 Zarządzanie pracą zespołu na rdzeniu `simplysmart/polygon`: projekty klientów, zgłoszenia z SLA, czas pracy, sejf haseł
-i integracja poczty (strefa `board`). Wygląd: Fluent 2 (tokeny jasny/ciemny i dwa tryby WCAG, krój Segoe UI
-z zamiennikiem Selawik, ikony Fluent UI), układ: pasek boczny 264 px, navbar 60 px, treść.
+i integracja poczty (strefa `board`). Wygląd: design system ModernGrad (tokeny jasny/ciemny i dwa tryby
+WCAG, krój Plus Jakarta Sans, ikony Fluent UI), układ: pasek boczny 264 px, navbar 60 px, treść.
 
 Paczka Composer: `simplysmart/board`, namespace `Simplysmart\Board\`. Stan: **etap 4** (strefa, logowanie i powłoka
-aplikacji w Fluent 2, klienci, projekty, zgłoszenia i SLA, czas pracy). Plan etapów: [docs/README.md](docs/README.md).
+aplikacji, klienci, projekty, zgłoszenia i SLA, czas pracy). Plan etapów: [docs/README.md](docs/README.md).
 
 ## Instalacja w projekcie
 
@@ -39,13 +39,17 @@ php artisan board:account:create anna@example.com "Anna Kowalska" --role=owner
 | `BOARD_MAIL_SYNC_MINUTES` | `5` | co ile minut cron kolejkuje synchronizację skrzynek IMAP (`0` — tylko „Synchronizuj teraz”; etap 6) |
 | `BOARD_MAIL_INITIAL_DAYS` | `7` | ile dni wstecz sięga pierwsza synchronizacja skrzynki |
 | `BOARD_MAIL_BATCH` | `100` | najwięcej wiadomości w jednej synchronizacji |
+| `BOARD_THEME_ACCENT` | `violet` | kolorystyka motywu ModernGrad strefy i portalu: `violet` albo `green` |
 
 ## Wygląd
 
-- Arkusze: `src/resources/scss/app.scss` (komponenty `.bd-*`), `board/theme.scss` (tokeny Fluent 2 `--bd-*`, jasny
-  i ciemny, `auto` według systemu), `board/wcag/theme.scss` (AA) i `board/wcag-contrast/theme.scss` (AAA, także `auto`
+- Arkusze: `src/resources/scss/app.scss` (komponenty `.bd-*`), `board/theme.scss` (tokeny ModernGrad `--bd-*` — nazwy
+  z Fluent 2, wartości z ModernGrad — jasny i ciemny, `auto` według systemu), `board/wcag/theme.scss` (AA) i `board/wcag-contrast/theme.scss` (AAA, także `auto`
   przy `prefers-contrast: more`); wejścia: `Support\BoardAssets`.
-- Krój: Segoe UI z systemu, inaczej Selawik (OFL, `src/resources/fonts/selawik/LICENSE.txt`) hostowany w paczce.
+- Krój: Plus Jakarta Sans (OFL, `src/resources/fonts/plus-jakarta-sans/LICENSE.txt`, wersja zmienna 200–800, zakresy
+  latin i latin-ext) hostowany w paczce.
+- Tła logowania: `src/resources/backgrounds/crocodile-light-wide.jpg` (poziome, karta po lewej) i
+  `crocodile-light-tall.jpg` (pionowe, karta u góry), wybierane w CSS według proporcji ekranu.
 - Ikony: Fluent UI System Icons (MIT) z wycinka `src/resources/icons/fluent.json`, składane na serwerze
   (`<x-board::icon :icon="Icon::Home" />`, `Enums\Icon`, `Support\BoardIcons`). Nowa ikona: przypadek enuma, potem
   `php artisan polygon:icons:subset vendor/simplysmart/board/src/resources/icons fluent:<każda ikona enuma>`.

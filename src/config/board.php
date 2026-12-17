@@ -16,7 +16,7 @@ use Simplysmart\Board\Models\ClientAccount;
 
 /*
  * Strefa zespołu `board` na mechanizmie stref polygon (docs/strefy.md paczki polygon): ekrany logowania i blokady
- * w motywie Fluent 2 paczki, strona bezpieczeństwa konta i maile z polygonu. BOARD_SLUG pusty (`BOARD_SLUG=`) — strefa
+ * w motywie ModernGrad paczki, strona bezpieczeństwa konta i maile z polygonu. BOARD_SLUG pusty (`BOARD_SLUG=`) — strefa
  * bez segmentu URL, na środowisku, które ma board w katalogu głównym domeny; domyślnie `board`.
  */
 return [
@@ -61,6 +61,14 @@ return [
         'mail' => [
             'views' => 'polygon::mail',
         ],
+    ],
+
+    /*
+     * Kolorystyka motywu ModernGrad strefy zespołu i portalu klienta (Enums\ThemeAccent): `violet` (domyślny) albo
+     * `green` — przełącza tokeny marki (przyciski, linki, pola w fokusie, tła i cienie).
+     */
+    'theme' => [
+        'accent' => env('BOARD_THEME_ACCENT', 'violet'),
     ],
 
     /*

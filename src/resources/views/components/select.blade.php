@@ -1,4 +1,4 @@
-{{-- Lista wyboru Fluent 2 z etykietą i błędem pola. Props: $id, $name, $label, $options (wartość => etykieta), $selected, $wide (cała szerokość siatki formularza),
+{{-- Lista wyboru ModernGrad z etykietą i błędem pola. Props: $id, $name, $label, $options (wartość => etykieta), $selected, $wide (cała szerokość siatki formularza),
 $placeholder (pierwsza pozycja z pustą wartością, gdy podana). --}}
 @props(['id', 'name', 'label', 'wide' => false, 'options', 'selected' => null, 'placeholder' => null])
 @php($fieldError = $errors->first($name))

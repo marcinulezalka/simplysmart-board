@@ -50,7 +50,7 @@ class BoardZoneTest extends ZonePackageTestCase
             ->assertSee('aria-current="page"', false);
     }
 
-    public function test_the_sign_in_screens_use_the_fluent_theme_of_the_package_instead_of_polygons_material_design(): void
+    public function test_the_sign_in_screens_use_the_moderngrad_theme_of_the_package_instead_of_polygons_material_design(): void
     {
         $this->get(route('board.auth.login'))
             ->assertOk()
@@ -62,7 +62,18 @@ class BoardZoneTest extends ZonePackageTestCase
         $this->get(route('board.auth.forgot-pin'))->assertOk()->assertSee('class="bd-sign-in__card"', false);
     }
 
-    public function test_the_code_and_pin_setup_screens_are_shown_in_the_fluent_theme(): void
+    public function test_the_theme_accent_from_the_configuration_is_set_on_the_document(): void
+    {
+        $this->get(route('board.auth.login'))->assertOk()->assertSee('data-accent="violet"', false);
+
+        config(['board.theme.accent' => 'green']);
+        $this->get(route('board.auth.login'))->assertOk()->assertSee('data-accent="green"', false);
+
+        config(['board.theme.accent' => 'unknown']);
+        $this->get(route('board.auth.login'))->assertOk()->assertSee('data-accent="violet"', false);
+    }
+
+    public function test_the_code_and_pin_setup_screens_are_shown_in_the_moderngrad_theme(): void
     {
         $account = $this->zoneAccount('anna@example.com', 'Anna Kowalska');
 

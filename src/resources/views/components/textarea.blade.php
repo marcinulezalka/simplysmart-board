@@ -1,4 +1,4 @@
-{{-- Pole wielowierszowe Fluent 2 z etykietą i błędem pola. Props: $id, $name, $label, $value, $wide (cała szerokość siatki formularza). --}}
+{{-- Pole wielowierszowe ModernGrad z etykietą i błędem pola. Props: $id, $name, $label, $value, $wide (cała szerokość siatki formularza). --}}
 @props(['id', 'name', 'label', 'wide' => false, 'value' => null])
 @php($fieldError = $errors->first($name))
 <div @class(['bd-field', 'bd-form__wide' => $wide])>
