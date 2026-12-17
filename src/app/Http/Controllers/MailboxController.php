@@ -19,7 +19,6 @@ use Illuminate\Support\Str;
 use Simplysmart\Polygon\Contracts\ImapClient;
 use Simplysmart\Polygon\Enums\MailEncryption;
 use Simplysmart\Polygon\Mail\Imap\ImapUnavailable;
-use Simplysmart\Board\Enums\MailboxFilterField;
 use Simplysmart\Board\Http\Requests\MailboxRequest;
 use Simplysmart\Board\Jobs\SyncMailboxJob;
 use Simplysmart\Board\Models\Mailbox;
@@ -28,6 +27,8 @@ use Simplysmart\Board\Queries\OrganizationMailbox;
 use Simplysmart\Board\Queries\QueueList;
 use Simplysmart\Board\Support\BoardContext;
 use Simplysmart\Polygon\Http\StatusMessage;
+use Simplysmart\Polygon\Mail\Rules\MailboxRuleField;
+use Simplysmart\Polygon\Mail\Rules\MailboxRuleMode;
 use Simplysmart\Polygon\Models\Organization;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -52,7 +53,8 @@ final readonly class MailboxController
             'queues' => $queues->in($this->context->organization()),
             'encryptions' => MailEncryption::options(allowNone: false),
             'filters' => $mailbox->exists ? $this->filters->of($mailbox) : collect(),
-            'filterFields' => collect(MailboxFilterField::cases())->mapWithKeys(static fn(MailboxFilterField $field): array => [$field->value => $field->label()])->all(),
+            'filterFields' => collect(MailboxRuleField::cases())->mapWithKeys(static fn(MailboxRuleField $field): array => [$field->value => text('board::enums.mailbox_filter_field.' . $field->value)])->all(),
+            'filterModes' => collect(MailboxRuleMode::cases())->mapWithKeys(static fn(MailboxRuleMode $mode): array => [$mode->value => text('board::enums.mailbox_filter_mode.' . $mode->value)])->all(),
         ]);
     }
 

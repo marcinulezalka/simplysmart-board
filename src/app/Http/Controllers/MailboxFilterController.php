@@ -26,7 +26,8 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * Ustawienia → Integracja poczty: reguły filtra skrzynki (C11) — dodanie i usunięcie. Skrzynka bez żadnej reguły
- * zakłada zgłoszenie z każdego nowego wątku (zachowanie sprzed filtrów).
+ * `Include` zakłada zgłoszenie z każdego nowego wątku (zachowanie sprzed filtrów); reguła `Exclude`, która pasuje,
+ * zawsze go blokuje.
  */
 final readonly class MailboxFilterController
 {
@@ -40,12 +41,16 @@ final readonly class MailboxFilterController
     {
         $mailbox = $this->mailboxes->of($this->context->organization()) ?? throw new NotFoundHttpException();
 
+        $field = $request->field();
+        $mode = $request->mode();
+
         $filter = new MailboxFilter();
         $filter->forceFill([
             Mailbox::FOREIGN_KEY => $mailbox->id,
-            MailboxFilter::FIELD => $request->field(),
+            MailboxFilter::FIELD => $field,
+            MailboxFilter::MODE => $mode,
             MailboxFilter::VALUE => $request->value(),
-            ColumnNames::NAME => $request->field()->label() . ': ' . $request->value(),
+            ColumnNames::NAME => text('board::enums.mailbox_filter_mode.' . $mode->value) . ' — ' . text('board::enums.mailbox_filter_field.' . $field->value) . ': ' . $request->value(),
         ])->save();
 
         return redirect()->route($this->context->route('settings.mail.edit'))->with(StatusMessage::KEY, text('board::mail.filter_added'));

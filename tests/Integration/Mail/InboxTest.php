@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Simplysmart\Board\Tests\Integration\Mail;
 
 use Carbon\CarbonImmutable;
-use Simplysmart\Board\Enums\MailboxFilterField;
+use Simplysmart\Board\Mail\Inbox\RegisterInboxEntry;
 use Simplysmart\Board\Mail\Inbox\SyncMailbox;
 use Simplysmart\Board\Models\InboxEntry;
 use Simplysmart\Board\Models\Mailbox;
@@ -24,11 +24,14 @@ use Simplysmart\Board\Models\TicketQueue;
 use Simplysmart\Board\Tests\Integration\BoardTestCase;
 use Simplysmart\Polygon\Contracts\ImapClient;
 use Simplysmart\Polygon\Mail\Imap\ImapMessage;
+use Simplysmart\Polygon\Mail\Rules\MailboxRuleField;
+use Simplysmart\Polygon\Mail\Rules\MailboxRuleMode;
 use Simplysmart\Polygon\Tests\Fixtures\Mail\FakeImapClient;
 
 /**
- * Filtry skrzynki i dziennik Inbox (etap 6, rozszerzenie): bez reguł każdy nowy wątek nadal zakłada zgłoszenie
- * (zachowanie sprzed filtrów); z regułami wystarczy dopasowanie jednej (nadawca, temat albo odbiorca) — niedopasowany
+ * Filtry skrzynki i dziennik Inbox (etap 6, rozszerzenie): bez reguł `Include` każdy nowy wątek nadal zakłada
+ * zgłoszenie (zachowanie sprzed filtrów); z regułami `Include` wystarczy dopasowanie jednej (nadawca, temat albo
+ * odbiorca); reguła `Exclude`, która pasuje, zawsze blokuje, nawet gdy inna reguła też pasuje — niedopasowany
  * wątek trafia tylko do dziennika Inbox (INB-n), do ręcznej rejestracji. Odpowiedzi w wątku pomijają filtry.
  */
 final class InboxTest extends BoardTestCase
@@ -69,7 +72,7 @@ final class InboxTest extends BoardTestCase
     public function test_unmatched_mail_is_logged_to_inbox_without_opening_a_ticket(): void
     {
         $mailbox = $this->mailbox();
-        $this->addFilter($mailbox, MailboxFilterField::Subject, 'Faktura');
+        $this->addFilter($mailbox, MailboxRuleField::Subject, 'Faktura');
         $this->client->mails = [self::mail('xyz@klient.pl', 'jan@klient.pl', 'Awaria serwera', 'Nie działa')];
 
         $imported = app(SyncMailbox::class)->sync($mailbox);
@@ -89,7 +92,7 @@ final class InboxTest extends BoardTestCase
     public function test_subject_filter_match_opens_a_ticket(): void
     {
         $mailbox = $this->mailbox();
-        $this->addFilter($mailbox, MailboxFilterField::Subject, 'faktur');
+        $this->addFilter($mailbox, MailboxRuleField::Subject, 'faktur');
         $this->client->mails = [self::mail('a1@klient.pl', 'jan@klient.pl', 'Pytanie o fakturę', 'Treść')];
 
         app(SyncMailbox::class)->sync($mailbox);
@@ -100,7 +103,7 @@ final class InboxTest extends BoardTestCase
     public function test_sender_filter_match_opens_a_ticket(): void
     {
         $mailbox = $this->mailbox();
-        $this->addFilter($mailbox, MailboxFilterField::Sender, '@klient.pl');
+        $this->addFilter($mailbox, MailboxRuleField::Sender, '@klient.pl');
         $this->client->mails = [self::mail('a2@klient.pl', 'jan@KLIENT.pl', 'Pytanie', 'Treść')];
 
         app(SyncMailbox::class)->sync($mailbox);
@@ -111,7 +114,7 @@ final class InboxTest extends BoardTestCase
     public function test_recipient_filter_match_opens_a_ticket(): void
     {
         $mailbox = $this->mailbox();
-        $this->addFilter($mailbox, MailboxFilterField::Recipient, 'sprzedaz@');
+        $this->addFilter($mailbox, MailboxRuleField::Recipient, 'sprzedaz@');
         $this->client->mails = [self::mail('a3@klient.pl', 'jan@klient.pl', 'Pytanie', 'Treść', toEmails: ['sprzedaz@firma.pl'])];
 
         app(SyncMailbox::class)->sync($mailbox);
@@ -122,13 +125,13 @@ final class InboxTest extends BoardTestCase
     public function test_reply_in_an_existing_thread_bypasses_filters_and_is_not_logged_to_inbox(): void
     {
         $mailbox = $this->mailbox();
-        $this->addFilter($mailbox, MailboxFilterField::Subject, 'nigdy-nie-pasuje');
+        $this->addFilter($mailbox, MailboxRuleField::Subject, 'nigdy-nie-pasuje');
         $this->client->mails = [self::mail('b1@klient.pl', 'jan@klient.pl', 'Awaria', 'Treść')];
         app(SyncMailbox::class)->sync($mailbox);
         $this->assertSame(0, Ticket::query()->count());
         $pending = InboxEntry::query()->sole();
 
-        app(\Simplysmart\Board\Mail\Inbox\RegisterInboxEntry::class)->register($pending->fresh());
+        app(RegisterInboxEntry::class)->register($pending->fresh());
         $this->assertSame(1, Ticket::query()->count());
 
         // Odpowiedź rozpoznana po numerze zgłoszenia w temacie.
@@ -145,7 +148,7 @@ final class InboxTest extends BoardTestCase
     public function test_owner_registers_a_pending_inbox_entry_as_a_ticket(): void
     {
         $mailbox = $this->mailbox();
-        $this->addFilter($mailbox, MailboxFilterField::Subject, 'nigdy-nie-pasuje');
+        $this->addFilter($mailbox, MailboxRuleField::Subject, 'nigdy-nie-pasuje');
         $this->client->mails = [self::mail('c1@klient.pl', 'jan@klient.pl', 'Pytanie o cennik', 'Ile to kosztuje?')];
         app(SyncMailbox::class)->sync($mailbox);
         $entry = InboxEntry::query()->sole();
@@ -166,9 +169,10 @@ final class InboxTest extends BoardTestCase
         $this->mailbox();
         $this->signInWithRole('owner');
 
-        $this->post(route('board.settings.mail.filters.store'), ['field' => 'subject', 'value' => 'pilne'])->assertRedirect();
+        $this->post(route('board.settings.mail.filters.store'), ['field' => 'subject', 'mode' => 'exclude', 'value' => 'pilne'])->assertRedirect();
         $filter = MailboxFilter::query()->sole();
-        $this->assertSame(MailboxFilterField::Subject, $filter->field);
+        $this->assertSame(MailboxRuleField::Subject, $filter->field);
+        $this->assertSame(MailboxRuleMode::Exclude, $filter->mode);
         $this->assertSame('pilne', $filter->value);
 
         $this->get(route('board.settings.mail.edit'))->assertOk()->assertSee('pilne');
@@ -177,10 +181,40 @@ final class InboxTest extends BoardTestCase
         $this->assertSame(0, MailboxFilter::query()->count());
     }
 
+    public function test_exclude_rule_always_wins_over_a_matching_include_rule(): void
+    {
+        $mailbox = $this->mailbox();
+        $this->addFilter($mailbox, MailboxRuleField::Sender, '@klient.pl', MailboxRuleMode::Include);
+        $this->addFilter($mailbox, MailboxRuleField::Subject, 'newsletter', MailboxRuleMode::Exclude);
+        $this->client->mails = [self::mail('e1@klient.pl', 'jan@klient.pl', 'Newsletter miesięczny', 'Treść')];
+
+        app(SyncMailbox::class)->sync($mailbox);
+
+        $this->assertSame(0, Ticket::query()->count());
+        $this->assertFalse(InboxEntry::query()->sole()->isRegistered());
+    }
+
+    public function test_pure_exclude_list_opens_tickets_for_everything_except_the_excluded_domain(): void
+    {
+        $mailbox = $this->mailbox();
+        $this->addFilter($mailbox, MailboxRuleField::Sender, '@spam.pl', MailboxRuleMode::Exclude);
+        $this->client->mails = [
+            self::mail('f1@klient.pl', 'jan@klient.pl', 'Pytanie', 'Treść'),
+            self::mail('f2@spam.pl', 'biuro@spam.pl', 'Oferta', 'Treść'),
+        ];
+
+        app(SyncMailbox::class)->sync($mailbox);
+
+        $this->assertSame(1, Ticket::query()->count());
+        $this->assertSame('jan@klient.pl', Ticket::query()->sole()->requester_email);
+        $this->assertSame(2, InboxEntry::query()->count());
+        $this->assertSame(1, InboxEntry::query()->whereNull('ticket_id')->count());
+    }
+
     public function test_inbox_index_shows_registered_and_pending_entries(): void
     {
         $mailbox = $this->mailbox();
-        $this->addFilter($mailbox, MailboxFilterField::Subject, 'nigdy-nie-pasuje');
+        $this->addFilter($mailbox, MailboxRuleField::Subject, 'nigdy-nie-pasuje');
         $this->client->mails = [self::mail('d1@klient.pl', 'jan@klient.pl', 'Nie dopasowane', 'Treść')];
         app(SyncMailbox::class)->sync($mailbox);
 
@@ -189,17 +223,17 @@ final class InboxTest extends BoardTestCase
     }
 
     /**
-     * @param list<string> $toEmails
+     * @param  list<string>  $toEmails
      */
     private static function mail(?string $messageId, string $from, string $subject, string $text, ?CarbonImmutable $sentAt = null, ?string $inReplyTo = null, array $toEmails = []): ImapMessage
     {
         return new ImapMessage(++self::$uid, $messageId, $from, null, $subject, $text, $sentAt, inReplyTo: $inReplyTo, toEmails: $toEmails);
     }
 
-    private function addFilter(Mailbox $mailbox, MailboxFilterField $field, string $value): MailboxFilter
+    private function addFilter(Mailbox $mailbox, MailboxRuleField $field, string $value, MailboxRuleMode $mode = MailboxRuleMode::Include): MailboxFilter
     {
         $filter = new MailboxFilter();
-        $filter->forceFill(['mailbox_id' => $mailbox->id, MailboxFilter::FIELD => $field, MailboxFilter::VALUE => $value, 'name' => $field->value . ': ' . $value])->save();
+        $filter->forceFill(['mailbox_id' => $mailbox->id, MailboxFilter::FIELD => $field, MailboxFilter::MODE => $mode, MailboxFilter::VALUE => $value, 'name' => $mode->value . ' ' . $field->value . ': ' . $value])->save();
 
         return $filter;
     }

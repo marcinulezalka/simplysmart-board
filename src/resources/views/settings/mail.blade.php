@@ -76,11 +76,12 @@ skrzynki IMAP z kolejką nowych zgłoszeń i pasek akcji „Testuj połączenie�
             @else
                 <div class="bd-table-wrap">
                     <table class="bd-table">
-                        <thead><tr><th scope="col">{{ text_data($filterModel, 'field') }}</th><th scope="col">{{ text_data($filterModel, 'value') }}</th><th scope="col"><span class="bd-visually-hidden">{{ text('board::mail.filter_remove') }}</span></th></tr></thead>
+                        <thead><tr><th scope="col">{{ text_data($filterModel, 'mode') }}</th><th scope="col">{{ text_data($filterModel, 'field') }}</th><th scope="col">{{ text_data($filterModel, 'value') }}</th><th scope="col"><span class="bd-visually-hidden">{{ text('board::mail.filter_remove') }}</span></th></tr></thead>
                         <tbody>
                             @foreach ($filters as $filter)
                                 <tr>
-                                    <td class="bd-table__primary">{{ $filter->field->label() }}</td>
+                                    <td><span @class(['bd-badge', 'bd-badge--danger' => $filter->mode->value === 'exclude'])>{{ text('board::enums.mailbox_filter_mode.' . $filter->mode->value) }}</span></td>
+                                    <td class="bd-table__primary">{{ text('board::enums.mailbox_filter_field.' . $filter->field->value) }}</td>
                                     <td class="bd-mono">{{ $filter->value }}</td>
                                     <td>
                                         <form method="POST" action="{{ route($zone . '.settings.mail.filters.destroy', $filter->id) }}" data-bd-confirm>
@@ -98,9 +99,11 @@ skrzynki IMAP z kolejką nowych zgłoszeń i pasek akcji „Testuj połączenie�
             <form class="bd-form bd-card__body" method="POST" action="{{ route($zone . '.settings.mail.filters.store') }}" autocomplete="off">
                 @csrf
                 <div class="bd-form__grid">
+                    <x-board::select id="filter_mode" name="mode" :label="text_data($filterModel, 'mode')" :options="$filterModes" :selected="old('mode', 'include')" />
                     <x-board::select id="filter_field" name="field" :label="text_data($filterModel, 'field')" :options="$filterFields" :selected="old('field')" />
-                    <x-board::field id="filter_value" name="value" :label="text_data($filterModel, 'value')" :value="old('value')" required maxlength="255" />
+                    <x-board::field id="filter_value" name="value" :label="text_data($filterModel, 'value')" :value="old('value')" required maxlength="255" placeholder="@domena.pl" />
                 </div>
+                <p class="bd-hint">{{ text('board::mail.filter_value_hint') }}</p>
                 <div class="bd-action-bar">
                     <button class="bd-btn bd-btn--subtle" type="submit"><x-board::icon :icon="\Simplysmart\Board\Enums\Icon::Add" />{{ text('board::mail.filter_add') }}</button>
                 </div>

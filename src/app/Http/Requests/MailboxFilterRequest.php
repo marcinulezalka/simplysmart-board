@@ -15,12 +15,13 @@ namespace Simplysmart\Board\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-use Simplysmart\Board\Enums\MailboxFilterField;
 use Simplysmart\Board\Models\MailboxFilter;
 use Simplysmart\Polygon\Http\RequestInput;
+use Simplysmart\Polygon\Mail\Rules\MailboxRuleField;
+use Simplysmart\Polygon\Mail\Rules\MailboxRuleMode;
 
 /**
- * Reguła filtra skrzynki: pole wiadomości i szukany fragment.
+ * Reguła filtra skrzynki: pole wiadomości, tryb (biała albo czarna lista) i szukany fragment.
  */
 final class MailboxFilterRequest extends FormRequest
 {
@@ -30,7 +31,8 @@ final class MailboxFilterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            MailboxFilter::FIELD => ['required', Rule::enum(MailboxFilterField::class)],
+            MailboxFilter::FIELD => ['required', Rule::enum(MailboxRuleField::class)],
+            MailboxFilter::MODE => ['required', Rule::enum(MailboxRuleMode::class)],
             MailboxFilter::VALUE => ['required', 'string', 'max:255'],
         ];
     }
@@ -44,13 +46,19 @@ final class MailboxFilterRequest extends FormRequest
 
         return [
             MailboxFilter::FIELD => text_data($model, MailboxFilter::FIELD),
+            MailboxFilter::MODE => text_data($model, MailboxFilter::MODE),
             MailboxFilter::VALUE => text_data($model, MailboxFilter::VALUE),
         ];
     }
 
-    public function field(): MailboxFilterField
+    public function field(): MailboxRuleField
     {
-        return MailboxFilterField::from($this->string(MailboxFilter::FIELD)->value());
+        return MailboxRuleField::from($this->string(MailboxFilter::FIELD)->value());
+    }
+
+    public function mode(): MailboxRuleMode
+    {
+        return MailboxRuleMode::from($this->string(MailboxFilter::MODE)->value());
     }
 
     public function value(): string

@@ -13,63 +13,33 @@ declare(strict_types=1);
 
 namespace Simplysmart\Board\Mail\Inbox;
 
-use Illuminate\Support\Str;
-use Simplysmart\Board\Enums\MailboxFilterField;
 use Simplysmart\Board\Models\Mailbox;
-use Simplysmart\Board\Models\MailboxFilter;
 use Simplysmart\Polygon\Mail\Imap\ImapMessage;
+use Simplysmart\Polygon\Mail\Rules\MailboxRule;
+use Simplysmart\Polygon\Mail\Rules\MatchesMailboxRules;
 
 /**
- * Czy nowy wątek maila zakłada zgłoszenie automatycznie: skrzynka bez żadnej reguły przepuszcza każdy (zachowanie
- * sprzed filtrów); z regułami wystarczy dopasowanie jednej aktywnej (logika OR) — fragment reguły (`value`) szukany
- * bez rozróżniania wielkości liter w polu, które wskazuje (Enums\MailboxFilterField): adres nadawcy, temat albo
- * którykolwiek adres odbiorcy (nagłówek `To`).
+ * Czy nowy wątek maila zakłada zgłoszenie automatycznie: bierze aktywne reguły skrzynki (`is_active` — pojęcie
+ * board, polygon go nie zna) i oddaje dopasowanie wspólnemu mechanizmowi polygonu (`Polygon\Mail\Rules\MatchesMailboxRules`
+ * — biała lista `Include`, czarna lista `Exclude`, która zawsze wygrywa; bez żadnej reguły `Include` — przepuszcza
+ * wszystko, zachowanie sprzed filtrów).
  */
 final readonly class MatchMailboxFilters
 {
+    public function __construct(
+        private MatchesMailboxRules $matcher,
+    ) {}
+
     public function matches(Mailbox $mailbox, ImapMessage $mail): bool
     {
         $filters = $mailbox->filters()->where('is_active', true)->get();
 
-        if ($filters->isEmpty()) {
-            return true;
-        }
+        $rules = [];
 
         foreach ($filters as $filter) {
-            if ($this->ruleMatches($filter, $mail)) {
-                return true;
-            }
+            $rules[] = new MailboxRule($filter->field, $filter->mode, $filter->value);
         }
 
-        return false;
-    }
-
-    private function ruleMatches(MailboxFilter $filter, ImapMessage $mail): bool
-    {
-        $needle = trim($filter->value);
-
-        if ($needle === '') {
-            return false;
-        }
-
-        foreach ($this->haystacks($filter->field, $mail) as $haystack) {
-            if (Str::contains($haystack, $needle, true)) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    /**
-     * @return list<string>
-     */
-    private function haystacks(MailboxFilterField $field, ImapMessage $mail): array
-    {
-        return match ($field) {
-            MailboxFilterField::Sender => [$mail->fromEmail],
-            MailboxFilterField::Subject => [$mail->subject],
-            MailboxFilterField::Recipient => $mail->toEmails,
-        };
+        return $this->matcher->matches($mail, $rules);
     }
 }

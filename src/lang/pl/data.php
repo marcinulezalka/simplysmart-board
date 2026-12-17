@@ -142,6 +142,7 @@ return [
     ],
     'mailbox_filter' => [
         'field' => 'Pole',
+        'mode' => 'Tryb',
         'value' => 'Fragment',
     ],
     'id' => 'Identyfikator',

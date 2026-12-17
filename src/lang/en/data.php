@@ -142,6 +142,7 @@ return [
     ],
     'mailbox_filter' => [
         'field' => 'Field',
+        'mode' => 'Mode',
         'value' => 'Contains',
     ],
     'id' => 'Identifier',

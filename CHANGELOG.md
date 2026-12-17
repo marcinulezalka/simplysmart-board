@@ -27,13 +27,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
 
 ### Dodane
 
-- Filtry skrzynki i dziennik Inbox (etap 6, rozszerzenie): reguły filtra skrzynki (`Enums\MailboxFilterField` —
-  nadawca, temat albo odbiorca z nagłówka `To`; `Ustawienia → Integracja poczty`) decydują, który nowy wątek maila
-  zakłada zgłoszenie automatycznie — bez żadnej reguły zakłada każdy (zachowanie sprzed filtrów), z regułami
-  wystarczy dopasowanie jednej (logika OR). Każdy nowy wątek trafia też do dziennika Inbox (`Models\InboxEntry`,
-  numer INB-n, nowa sekcja paska bocznego) — niedopasowany czeka tam na ręczną rejestrację zgłoszenia. Odpowiedzi
-  w istniejącym wątku (nagłówki albo numer `[ZG-n]` w temacie) nadal pomijają filtry i dziennik — dopisują się
-  wprost do wątku zgłoszenia.
+- Filtry skrzynki i dziennik Inbox (etap 6, rozszerzenie): reguły filtra skrzynki (pole — nadawca, temat albo
+  odbiorca z nagłówka `To`; tryb — biała lista „Dołącz” albo czarna lista „Wyklucz”, która zawsze wygrywa, nawet gdy
+  inna reguła też pasuje; `Ustawienia → Integracja poczty`) decydują, który nowy wątek maila zakłada zgłoszenie
+  automatycznie — bez żadnej reguły „Dołącz” zakłada każdy (zachowanie sprzed filtrów, działa też z samymi regułami
+  „Wyklucz” — zakłada wszystko poza wykluczonym), z regułami „Dołącz” wystarczy dopasowanie jednej (logika OR).
+  Dopasowanie i pola (`Polygon\Mail\Rules\MailboxRuleField`/`MailboxRuleMode`, `Polygon\Mail\Rules\MatchesMailboxRules`)
+  to wspólny mechanizm w `simplysmart/polygon` — reguły i skrzynka zostają własne board, inne strefy mogą
+  skorzystać z tego samego mechanizmu bez kopiowania logiki dopasowania. Każdy nowy wątek trafia też do dziennika
+  Inbox (`Models\InboxEntry`, numer INB-n, nowa sekcja paska bocznego) — niedopasowany czeka tam na ręczną
+  rejestrację zgłoszenia. Odpowiedzi w istniejącym wątku (nagłówki albo numer `[ZG-n]` w temacie) nadal pomijają
+  filtry i dziennik — dopisują się wprost do wątku zgłoszenia.
 - `BOARD_LANDING_ROOT=true` (przy niepustym `BOARD_SLUG`): landing na stronie głównej domeny (`/`), a strefa zespołu
   pod swoim slugiem — logowanie `/board/signin`, wejście `/board` prowadzi gościa na logowanie, a formularz
   dopasowania wraca na landing na `/`.

@@ -32,6 +32,10 @@ return [
         'subject' => 'Subject',
         'recipient' => 'Recipient',
     ],
+    'mailbox_filter_mode' => [
+        'include' => 'Include',
+        'exclude' => 'Exclude',
+    ],
     'ticket_priority' => [
         'low' => 'Low',
         'normal' => 'Normal',
