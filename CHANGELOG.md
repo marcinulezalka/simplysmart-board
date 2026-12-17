@@ -109,3 +109,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
   dostają zapytania przez konstruktor zamiast `app()`; szyfrowanie skrzynki IMAP używa enuma `MailEncryption`
   polygonu (bez własnej kopii); wzorce tokenów tras sejfu biorą długość z `MainModel::TOKEN_LENGTH`
   i `VaultLinks::TOKEN_LENGTH`.
+
+### Poprawione
+
+- Ustawienie `BOARD_MAIL_SYNC_MINUTES`, `BOARD_MAIL_INITIAL_DAYS`, `BOARD_MAIL_BATCH` albo
+  `BOARD_TIME_MAX_RUNNING_HOURS` w `.env` wywalało `schedule:run` co minutę błędem `Repository::integer()`
+  („must be an integer, string given”) — `env()` nie rzutuje liczbowego stringa z `.env` na `int`. Config czyta je
+  teraz przez `$envInt` (jak `polygon.php`), więc zostają natywnym `int` niezależnie od tego, czy zmienna jest
+  ustawiona.

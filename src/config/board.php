@@ -19,6 +19,8 @@ use Simplysmart\Board\Models\ClientAccount;
  * w motywie ModernGrad paczki, strona bezpieczeństwa konta i maile z polygonu. BOARD_SLUG pusty (`BOARD_SLUG=`) — strefa
  * bez segmentu URL, na środowisku, które ma board w katalogu głównym domeny; domyślnie `board`.
  */
+$envInt = static fn(string $key, int $default): int => is_numeric($value = env($key)) ? (int) $value : $default;
+
 return [
 
     'zone' => [
@@ -120,9 +122,9 @@ return [
      * „Synchronizuj teraz”), ile dni wstecz sięga pierwsza synchronizacja i ile wiadomości pobiera jedna.
      */
     'mail' => [
-        'sync_minutes' => env('BOARD_MAIL_SYNC_MINUTES', 5),
-        'initial_days' => env('BOARD_MAIL_INITIAL_DAYS', 7),
-        'batch' => env('BOARD_MAIL_BATCH', 100),
+        'sync_minutes' => $envInt('BOARD_MAIL_SYNC_MINUTES', 5),
+        'initial_days' => $envInt('BOARD_MAIL_INITIAL_DAYS', 7),
+        'batch' => $envInt('BOARD_MAIL_BATCH', 100),
     ],
 
     /*
@@ -130,7 +132,7 @@ return [
      * `Repository::integer()`.
      */
     'time' => [
-        'max_running_hours' => env('BOARD_TIME_MAX_RUNNING_HOURS', 10),
+        'max_running_hours' => $envInt('BOARD_TIME_MAX_RUNNING_HOURS', 10),
     ],
 
 ];
