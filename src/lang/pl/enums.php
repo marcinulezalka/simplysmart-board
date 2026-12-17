@@ -27,6 +27,11 @@ return [
         'email' => 'E-mail',
         'landing' => 'Formularz na stronie',
     ],
+    'mailbox_filter_field' => [
+        'sender' => 'Nadawca',
+        'subject' => 'Temat',
+        'recipient' => 'Odbiorca',
+    ],
     'ticket_priority' => [
         'low' => 'Niski',
         'normal' => 'Normalny',

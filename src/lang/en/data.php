@@ -140,6 +140,10 @@ return [
         'last_synced_at' => 'Last sync',
         'last_error' => 'Last error',
     ],
+    'mailbox_filter' => [
+        'field' => 'Field',
+        'value' => 'Contains',
+    ],
     'id' => 'Identifier',
     'token' => 'Token',
     'parent_id' => 'Parent',

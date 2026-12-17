@@ -74,6 +74,8 @@ php artisan board:account:create anna@example.com "Anna Kowalska" --role=owner
 | `board_vault_grants` | `Models\VaultGrant` | dostęp osoby do wpisu: podgląd albo edycja |
 | `board_vault_access_log` | `Models\VaultAccess` | dziennik dostępu (tylko dopisywanie): konto, zdarzenie `Enums\VaultAction`, IP, przeglądarka |
 | `board_mailboxes` | `Models\Mailbox` | skrzynka IMAP organizacji (jedna): host, port, szyfrowanie `Enums\MailEncryption` polygonu (wymagane), login, hasło (cast `encrypted`), folder, folder archiwum (pusty — `Archiwum`), kolejka nowych zgłoszeń, ostatnia synchronizacja i błąd |
+| `board_mailbox_filters` | `Models\MailboxFilter` | reguła filtra skrzynki: pole `Enums\MailboxFilterField` (nadawca, temat, odbiorca) i szukany fragment |
+| `board_inbox_entries` | `Models\InboxEntry` | dziennik Inbox: numer w organizacji (INB-n), skrzynka, nadawca (szyfrowany, indeks `sender_email_hash`), temat, treść (cast `encrypted`), `message_id` (unikalny), zgłoszenie (null — czeka na ręczną decyzję) |
 | `board_vault_links` | `Models\VaultLink` | link czasowy: skrót HMAC tokenu, ważność (do 24 h), chwila otwarcia |
 
 Termin SLA (`Tickets\SlaCalendar`): start plus czas rozwiązania kolejki; godziny kalendarzowe biegną całą dobę,
@@ -113,6 +115,13 @@ załączników. Treść wiadomości zgłoszeń (`board_ticket_messages.body`) or
 `whereEmail()`). Adresy zapisane jawnie przed tą zmianą szyfruje raz `php artisan board:emails:encrypt` (po migracji).
 Przetworzone maile są zawsze przenoszone ze skrzynki do folderu archiwum (pusty — `Archiwum`, folder powstaje sam). Synchronizacja wymaga workera
 kolejki (`polygon-cron` przy `QUEUE_CONNECTION=database`).
+
+Filtry skrzynki i Inbox (`Mail\Inbox\MatchMailboxFilters`, `Models\MailboxFilter`, ekran „Integracja poczty”): każdy
+nowy wątek maila (nie odpowiedź w istniejącym zgłoszeniu — ta zawsze pomija filtry i dopisuje się do wątku) trafia
+do dziennika Inbox (`Models\InboxEntry`, sekcja paska bocznego, numer INB-n) i zakłada zgłoszenie automatycznie, gdy
+pasuje do reguły filtra skrzynki — bez żadnej reguły zakłada każdy (zachowanie sprzed filtrów), z regułami wystarczy
+dopasowanie jednej (logika OR, bez rozróżniania wielkości liter). Niedopasowany wątek czeka w Inbox na ręczną
+rejestrację (`Mail\Inbox\RegisterInboxEntry`, `tickets.manage`).
 
 Formularz dopasowania z landingu (`Landing\LandingTickets`) nie wysyła maila: zakłada zgłoszenie w organizacji
 `BOARD_LANDING_ORGANIZATION` (w pierwszej aktywnej kolejce ze źródłem „Formularz na stronie”, jeśli jest) z wynikiem

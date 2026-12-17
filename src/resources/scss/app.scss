@@ -1,5 +1,5 @@
 // Komponenty strefy `board` w design systemie ModernGrad (klasy `.bd-*`, tylko tokeny `--bd-*` z board/theme.scss).
-// Układ według prototypu (poprawiony): lawendowe tło strony (surface z poświatą grad-glow), obudowy (pasek boczny 264 px,
+// Układ według prototypu (poprawiony): szare tło strony (surface z poświatą grad-glow, neutralne — bez koloru akcentu), obudowy (pasek boczny 264 px,
 // navbar 60 px, karty) białe z obrysem `line` i miękkim fioletowym cieniem, odstęp 16 px; jedna akcja główna w gradiencie
 // grad-primary z cieniem shadow-cta, pola na surface-tint z fioletowym obrysem w fokusie. Logowanie: pełnoekranowe tło
 // (resources/backgrounds, poziome i pionowe) z kartą po lewej. Do 840 px pasek boczny staje nad treścią (bez JS), więc nic

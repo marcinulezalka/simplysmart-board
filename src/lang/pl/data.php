@@ -140,6 +140,10 @@ return [
         'last_synced_at' => 'Ostatnia synchronizacja',
         'last_error' => 'Ostatni błąd',
     ],
+    'mailbox_filter' => [
+        'field' => 'Pole',
+        'value' => 'Fragment',
+    ],
     'id' => 'Identyfikator',
     'token' => 'Token',
     'parent_id' => 'Element nadrzędny',

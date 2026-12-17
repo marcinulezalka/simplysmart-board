@@ -27,6 +27,11 @@ return [
         'email' => 'E-mail',
         'landing' => 'Website form',
     ],
+    'mailbox_filter_field' => [
+        'sender' => 'Sender',
+        'subject' => 'Subject',
+        'recipient' => 'Recipient',
+    ],
     'ticket_priority' => [
         'low' => 'Low',
         'normal' => 'Normal',

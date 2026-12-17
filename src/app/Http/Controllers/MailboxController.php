@@ -19,9 +19,11 @@ use Illuminate\Support\Str;
 use Simplysmart\Polygon\Contracts\ImapClient;
 use Simplysmart\Polygon\Enums\MailEncryption;
 use Simplysmart\Polygon\Mail\Imap\ImapUnavailable;
+use Simplysmart\Board\Enums\MailboxFilterField;
 use Simplysmart\Board\Http\Requests\MailboxRequest;
 use Simplysmart\Board\Jobs\SyncMailboxJob;
 use Simplysmart\Board\Models\Mailbox;
+use Simplysmart\Board\Queries\MailboxFilterList;
 use Simplysmart\Board\Queries\OrganizationMailbox;
 use Simplysmart\Board\Queries\QueueList;
 use Simplysmart\Board\Support\BoardContext;
@@ -38,6 +40,7 @@ final readonly class MailboxController
     public function __construct(
         private BoardContext $context,
         private OrganizationMailbox $mailboxes,
+        private MailboxFilterList $filters,
     ) {}
 
     public function edit(QueueList $queues): View
@@ -48,6 +51,8 @@ final readonly class MailboxController
             'mailbox' => $mailbox,
             'queues' => $queues->in($this->context->organization()),
             'encryptions' => MailEncryption::options(allowNone: false),
+            'filters' => $mailbox->exists ? $this->filters->of($mailbox) : collect(),
+            'filterFields' => collect(MailboxFilterField::cases())->mapWithKeys(static fn(MailboxFilterField $field): array => [$field->value => $field->label()])->all(),
         ]);
     }
 

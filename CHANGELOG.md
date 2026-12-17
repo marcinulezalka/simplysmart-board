@@ -6,6 +6,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
 
 ### Zmienione
 
+- Tło aplikacji strefy zespołu po zalogowaniu (`body.bd-body`, `--bd-grad-glow` i `--bd-color-neutral-background3`)
+  zneutralizowane do odcieni szarości w obu motywach (jasnym i ciemnym) i obu akcentach (fiolet, zieleń) — już nie
+  przyjmuje koloru wiodącego akcentu; reszta tokenów `--bd-color-neutral-background*` (karty, stany najechania)
+  bez zmian.
 - Wygląd strefy zespołu i portalu klienta w design systemie ModernGrad zamiast Fluent 2: lawendowe tło z poświatą,
   białe karty z obrysem i miękkim fioletowym cieniem, przycisk główny w gradiencie fioletu z poświatą, pola na
   fioletowym tle z obrysem w fokusie, pigułki statusów, marka w pasku bocznym w gradiencie. Nazwy tokenów `--bd-*`
@@ -23,6 +27,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
 
 ### Dodane
 
+- Filtry skrzynki i dziennik Inbox (etap 6, rozszerzenie): reguły filtra skrzynki (`Enums\MailboxFilterField` —
+  nadawca, temat albo odbiorca z nagłówka `To`; `Ustawienia → Integracja poczty`) decydują, który nowy wątek maila
+  zakłada zgłoszenie automatycznie — bez żadnej reguły zakłada każdy (zachowanie sprzed filtrów), z regułami
+  wystarczy dopasowanie jednej (logika OR). Każdy nowy wątek trafia też do dziennika Inbox (`Models\InboxEntry`,
+  numer INB-n, nowa sekcja paska bocznego) — niedopasowany czeka tam na ręczną rejestrację zgłoszenia. Odpowiedzi
+  w istniejącym wątku (nagłówki albo numer `[ZG-n]` w temacie) nadal pomijają filtry i dziennik — dopisują się
+  wprost do wątku zgłoszenia.
 - `BOARD_LANDING_ROOT=true` (przy niepustym `BOARD_SLUG`): landing na stronie głównej domeny (`/`), a strefa zespołu
   pod swoim slugiem — logowanie `/board/signin`, wejście `/board` prowadzi gościa na logowanie, a formularz
   dopasowania wraca na landing na `/`.

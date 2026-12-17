@@ -24,6 +24,7 @@ return [
         'dashboard' => ['label' => 'Dashboard', 'description' => 'Team start page.'],
         'projects' => ['label' => 'Projects', 'description' => 'Client projects, stages and milestones.'],
         'tickets' => ['label' => 'Tickets', 'description' => 'Client tickets with SLA deadlines.'],
+        'inbox' => ['label' => 'Inbox', 'description' => 'New mail threads awaiting a filter match or manual review.'],
         'time' => ['label' => 'Time tracking', 'description' => 'Tasks, timer and time reports.'],
         'clients' => ['label' => 'Clients', 'description' => 'Companies and contact people.'],
         'vault' => ['label' => 'Password manager', 'description' => 'Encrypted credentials vault.'],

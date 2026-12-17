@@ -39,4 +39,11 @@ return [
     'settings_card' => 'Mailbox :mailbox · last sync: :at',
     'settings_none' => 'No mailbox — tickets are manual only.',
     'configure' => 'Configure',
+    'filters' => 'Mailbox filters',
+    'filters_lead' => 'Without any rule every new mail thread opens a ticket — same as before. With rules, one match is enough: unmatched threads only go to the Inbox, for a manual decision.',
+    'filters_empty' => 'No rules yet — every new thread opens a ticket.',
+    'filter_add' => 'Add rule',
+    'filter_remove' => 'Remove',
+    'filter_added' => 'Rule added.',
+    'filter_removed' => 'Rule removed.',
 ];

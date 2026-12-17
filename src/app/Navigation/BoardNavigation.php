@@ -24,7 +24,7 @@ use Simplysmart\Polygon\Navigation\ZoneNavigation;
 /**
  * Pasek boczny strefy `board` (layout `board::layouts.app`): sekcje przefiltrowane przez Navigation\ZoneNavigation
  * polygonu (trasa istnieje i konto może ją otworzyć według uprawnień z middleware trasy), pogrupowane w kolejności
- * listy — grupa „Praca” (pulpit, projekty, zgłoszenia, czas pracy, klienci) i „Strefy” (sejf, ustawienia). Pozycja
+ * listy — grupa „Praca” (pulpit, projekty, zgłoszenia, Inbox, czas pracy, klienci) i „Strefy” (sejf, ustawienia). Pozycja
  * bez trasy nie pokazuje się, więc kolejne etapy dopisują tylko trasy. Ikona to wartość Enums\Icon.
  */
 final readonly class BoardNavigation
@@ -52,6 +52,7 @@ final readonly class BoardNavigation
             $this->item(self::DASHBOARD, 'dashboard', Icon::Home, $work),
             $this->item('projects.index', 'projects', Icon::Projects, $work),
             $this->item('tickets.index', 'tickets', Icon::Tickets, $work),
+            $this->item('inbox.index', 'inbox', Icon::Mail, $work),
             $this->item('time.index', 'time', Icon::Time, $work),
             $this->item('clients.index', 'clients', Icon::Clients, $work),
             $this->item('vault.index', 'vault', Icon::Vault, $zones),

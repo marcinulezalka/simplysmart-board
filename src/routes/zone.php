@@ -15,10 +15,12 @@ use Illuminate\Support\Facades\Route;
 use Simplysmart\Board\Enums\BoardPermission;
 use Simplysmart\Board\Http\Controllers\ClientsController;
 use Simplysmart\Board\Http\Controllers\DashboardController;
+use Simplysmart\Board\Http\Controllers\InboxController;
 use Simplysmart\Board\Http\Controllers\MilestonesController;
 use Simplysmart\Board\Http\Controllers\ProjectNotesController;
 use Simplysmart\Board\Http\Controllers\ProjectsController;
 use Simplysmart\Board\Http\Controllers\MailboxController;
+use Simplysmart\Board\Http\Controllers\MailboxFilterController;
 use Simplysmart\Board\Http\Controllers\PortalAccessController;
 use Simplysmart\Board\Http\Controllers\QueuesController;
 use Simplysmart\Board\Http\Controllers\SettingsController;
@@ -61,6 +63,7 @@ Route::middleware(ZonePermission::middleware(BoardPermission::ClientsManage))->g
 Route::middleware(ZonePermission::middleware(BoardPermission::TicketsView))->group(static function (): void {
     Route::get('tickets', [TicketsController::class, 'index'])->name('tickets.index');
     Route::get('tickets/{ticket}', [TicketsController::class, 'show'])->name('tickets.show')->where('ticket', '[A-Za-z0-9]{64}');
+    Route::get('inbox', [InboxController::class, 'index'])->name('inbox.index');
 });
 
 Route::middleware(ZonePermission::middleware(BoardPermission::TicketsManage))->group(static function (): void {
@@ -70,6 +73,7 @@ Route::middleware(ZonePermission::middleware(BoardPermission::TicketsManage))->g
     Route::patch('tickets/{ticket}/assignee', [TicketStateController::class, 'assign'])->name('tickets.assign');
     Route::patch('tickets/{ticket}/resolve', [TicketStateController::class, 'resolve'])->name('tickets.resolve');
     Route::patch('tickets/{ticket}/reopen', [TicketStateController::class, 'reopen'])->name('tickets.reopen');
+    Route::post('inbox/{entry}/register', [InboxController::class, 'register'])->name('inbox.register')->whereNumber('entry');
 });
 
 Route::middleware(ZonePermission::middleware(BoardPermission::SettingsManage))->group(static function (): void {
@@ -82,6 +86,8 @@ Route::middleware(ZonePermission::middleware(BoardPermission::SettingsManage))->
     Route::put('settings/mail', [MailboxController::class, 'update'])->name('settings.mail.update');
     Route::post('settings/mail/test', [MailboxController::class, 'test'])->name('settings.mail.test')->middleware('throttle:10,1');
     Route::post('settings/mail/sync', [MailboxController::class, 'sync'])->name('settings.mail.sync')->middleware('throttle:10,1');
+    Route::post('settings/mail/filters', [MailboxFilterController::class, 'store'])->name('settings.mail.filters.store');
+    Route::delete('settings/mail/filters/{filter}', [MailboxFilterController::class, 'destroy'])->name('settings.mail.filters.destroy')->whereNumber('filter');
     Route::get('settings/portal', [PortalAccessController::class, 'index'])->name('settings.portal.index');
     Route::post('settings/portal', [PortalAccessController::class, 'store'])->name('settings.portal.store');
     Route::delete('settings/portal/{access}', [PortalAccessController::class, 'destroy'])->name('settings.portal.destroy')->whereNumber('access');

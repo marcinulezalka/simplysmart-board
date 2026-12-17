@@ -16,13 +16,13 @@
     "src": "resources/fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2"
   },
   "resources/js/board.js": {
-    "file": "assets/board-Bc7Ewof7.js",
+    "file": "assets/board-3ErytNCi.js",
     "name": "board",
     "src": "resources/js/board.js",
     "isEntry": true
   },
   "resources/js/landing.js": {
-    "file": "assets/landing-KJ1hUTq4.js",
+    "file": "assets/landing-CySHyvlk.js",
     "name": "landing",
     "src": "resources/js/landing.js",
     "isEntry": true
@@ -41,7 +41,7 @@
     ]
   },
   "resources/scss/board/theme.scss": {
-    "file": "assets/theme-DHDYXC2w.css",
+    "file": "assets/theme-B_oDmwbM.css",
     "name": "theme",
     "names": [
       "theme.css"
@@ -63,7 +63,7 @@
     "isEntry": true
   },
   "resources/scss/board/wcag/theme.scss": {
-    "file": "assets/theme-DEOT4Nvz.css",
+    "file": "assets/theme-BqT2BCPI.css",
     "name": "theme",
     "names": [
       "theme.css"

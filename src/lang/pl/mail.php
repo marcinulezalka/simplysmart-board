@@ -39,4 +39,11 @@ return [
     'settings_card' => 'Skrzynka :mailbox · ostatnia synchronizacja: :at',
     'settings_none' => 'Brak skrzynki — zgłoszenia tylko ręczne.',
     'configure' => 'Skonfiguruj',
+    'filters' => 'Filtry skrzynki',
+    'filters_lead' => 'Bez żadnej reguły każdy nowy wątek maila zakłada zgłoszenie — tak jak dotąd. Z regułami wystarczy dopasowanie jednej: niedopasowane wątki trafiają tylko do Inbox, do ręcznej decyzji.',
+    'filters_empty' => 'Brak reguł — każdy nowy wątek zakłada zgłoszenie.',
+    'filter_add' => 'Dodaj regułę',
+    'filter_remove' => 'Usuń',
+    'filter_added' => 'Reguła dodana.',
+    'filter_removed' => 'Reguła usunięta.',
 ];

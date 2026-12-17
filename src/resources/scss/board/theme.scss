@@ -1,5 +1,6 @@
-// Motyw strefy `board` — design system ModernGrad (jasny i ciemny): lawendowe tło, białe karty z miękkim fioletowym
-// cieniem, fiolet marki z gradientem na akcji głównej. Nazwy tokenów zostają z Fluent 2 (prefiks paczki `--bd-`, polygon
+// Motyw strefy `board` — design system ModernGrad (jasny i ciemny): szare tło aplikacji (neutralne, niezależne od
+// akcentu), białe karty z miękkim fioletowym cieniem, fiolet marki z gradientem na akcji głównej. Nazwy tokenów zostają
+// z Fluent 2 (prefiks paczki `--bd-`, polygon
 // docs/assety.md → „Prefiks paczki”), więc komponenty i widoki ich nie zmieniają; wartości pochodzą z ModernGrad
 // (tokens.json: surface, surface-raised, surface-tint, ink, violet, grad-primary, shadow-card, shadow-cta, radius-lg).
 // Krój: Plus Jakarta Sans (OFL, resources/fonts/plus-jakarta-sans/LICENSE.txt, wersja zmienna 200–800) hostowany
@@ -26,7 +27,7 @@
     --bd-color-neutral-background1-pressed: #ede3fd;
     --bd-color-neutral-background1-selected: #ede3fd;
     --bd-color-neutral-background2: #fbf8ff;
-    --bd-color-neutral-background3: #f7f2ff;
+    --bd-color-neutral-background3: #f4f4f5;
     --bd-color-neutral-background4: #f1eafe;
     --bd-color-neutral-background5: #ede3fd;
     --bd-color-neutral-background6: #e4d9f7;
@@ -70,7 +71,7 @@
     --bd-color-status-warning-border1: #fdcfa0;
     --bd-grad-primary: linear-gradient(135deg, #8b3df5 0%, #5b21c8 100%);
     --bd-grad-banner: linear-gradient(90deg, #5724c7 0%, #8d35f9 100%);
-    --bd-grad-glow: linear-gradient(160deg, #e4d2ff 0%, #f7f2ff 55%);
+    --bd-grad-glow: linear-gradient(160deg, #e4e4e7 0%, #f4f4f5 55%);
     --bd-grad-brand-text: linear-gradient(90deg, #7c3aed 0%, #5b21c8 100%);
     --bd-sign-in-card-background: rgba(255,255,255,0.86);
     --bd-sign-in-scrim: linear-gradient(90deg, rgba(247,242,255,0.55) 0%, rgba(247,242,255,0) 60%);
@@ -102,7 +103,7 @@
     --bd-color-neutral-background1-pressed: #2a2440;
     --bd-color-neutral-background1-selected: #2a2440;
     --bd-color-neutral-background2: #161725;
-    --bd-color-neutral-background3: #12131f;
+    --bd-color-neutral-background3: #17171b;
     --bd-color-neutral-background4: #0d0e17;
     --bd-color-neutral-background5: #08080f;
     --bd-color-neutral-background6: #2e2e45;
@@ -144,7 +145,7 @@
     --bd-color-status-warning-background3: #ea580c;
     --bd-color-status-warning-foreground1: #fbbf77;
     --bd-color-status-warning-border1: #9a4a0c;
-    --bd-grad-glow: linear-gradient(160deg, #1d1734 0%, #12131f 55%);
+    --bd-grad-glow: linear-gradient(160deg, #202024 0%, #17171b 55%);
     --bd-grad-brand-text: linear-gradient(90deg, #ddd6fe 0%, #a78bfa 100%);
     --bd-sign-in-card-background: rgba(26,27,43,0.9);
     --bd-sign-in-scrim: linear-gradient(90deg, rgba(18,19,31,0.75) 0%, rgba(18,19,31,0.35) 100%);
@@ -235,7 +236,7 @@
     --bd-color-neutral-background1-pressed: #dcf5e8;
     --bd-color-neutral-background1-selected: #dcf5e8;
     --bd-color-neutral-background2: #f8fdfa;
-    --bd-color-neutral-background3: #f2fbf6;
+    --bd-color-neutral-background3: #f4f4f5;
     --bd-color-neutral-background4: #e9f8f0;
     --bd-color-neutral-background5: #dcf5e8;
     --bd-color-neutral-background6: #d3efe0;
@@ -263,7 +264,7 @@
     --bd-color-background-overlay: rgba(10,36,24,0.4);
     --bd-grad-primary: linear-gradient(135deg, #0b7f58 0%, #065f46 100%);
     --bd-grad-banner: linear-gradient(90deg, #065f46 0%, #0b7f58 100%);
-    --bd-grad-glow: linear-gradient(160deg, #cdf3df 0%, #f2fbf6 55%);
+    --bd-grad-glow: linear-gradient(160deg, #e4e4e7 0%, #f4f4f5 55%);
     --bd-grad-brand-text: linear-gradient(90deg, #059669 0%, #065f46 100%);
     --bd-sign-in-scrim: linear-gradient(90deg, rgba(242,251,246,0.55) 0%, rgba(242,251,246,0) 60%);
     --bd-shadow2: 0 1px 2px rgba(4,120,87,0.05), 0 4px 12px rgba(4,120,87,0.06);
@@ -292,7 +293,7 @@
     --bd-color-neutral-background1-pressed: #1c3a2e;
     --bd-color-neutral-background1-selected: #1c3a2e;
     --bd-color-neutral-background2: #13201b;
-    --bd-color-neutral-background3: #0f1a16;
+    --bd-color-neutral-background3: #17171b;
     --bd-color-neutral-background4: #0b1411;
     --bd-color-neutral-background5: #070d0b;
     --bd-color-neutral-background6: #2a4038;
@@ -319,7 +320,7 @@
     --bd-color-stroke-focus2: #34d399;
     --bd-grad-primary: linear-gradient(135deg, #0b7f58 0%, #065f46 100%);
     --bd-grad-banner: linear-gradient(90deg, #065f46 0%, #0b7f58 100%);
-    --bd-grad-glow: linear-gradient(160deg, #14302a 0%, #0f1a16 55%);
+    --bd-grad-glow: linear-gradient(160deg, #202024 0%, #17171b 55%);
     --bd-grad-brand-text: linear-gradient(90deg, #a7f3d0 0%, #34d399 100%);
     --bd-sign-in-card-background: rgba(22,36,31,0.9);
     --bd-sign-in-scrim: linear-gradient(90deg, rgba(15,26,22,0.75) 0%, rgba(15,26,22,0.35) 100%);

@@ -65,4 +65,46 @@ skrzynki IMAP z kolejką nowych zgłoszeń i pasek akcji „Testuj połączenie�
             <button class="bd-btn bd-btn--primary" type="submit"><x-board::icon :icon="\Simplysmart\Board\Enums\Icon::Save" />{{ text('board::mail.save') }}</button>
         </div>
     </form>
+
+    @if ($mailbox->exists)
+        @php($filterModel = 'board::' . \Simplysmart\Board\Models\MailboxFilter::class)
+        <section class="bd-card bd-card--flush" aria-labelledby="mail-filters">
+            <div class="bd-card__header"><h2 class="bd-card__title" id="mail-filters">{{ text('board::mail.filters') }}</h2></div>
+            <p class="bd-hint bd-card__body">{{ text('board::mail.filters_lead') }}</p>
+            @if ($filters->isEmpty())
+                <p class="bd-empty bd-card__body">{{ text('board::mail.filters_empty') }}</p>
+            @else
+                <div class="bd-table-wrap">
+                    <table class="bd-table">
+                        <thead><tr><th scope="col">{{ text_data($filterModel, 'field') }}</th><th scope="col">{{ text_data($filterModel, 'value') }}</th><th scope="col"><span class="bd-visually-hidden">{{ text('board::mail.filter_remove') }}</span></th></tr></thead>
+                        <tbody>
+                            @foreach ($filters as $filter)
+                                <tr>
+                                    <td class="bd-table__primary">{{ $filter->field->label() }}</td>
+                                    <td class="bd-mono">{{ $filter->value }}</td>
+                                    <td>
+                                        <form method="POST" action="{{ route($zone . '.settings.mail.filters.destroy', $filter->id) }}" data-bd-confirm>
+                                            @csrf
+                                            @method('DELETE')
+                                            <button class="bd-btn bd-btn--subtle" type="submit" data-bd-confirm-label="{{ text('board::time.confirm') }}"><x-board::icon :icon="\Simplysmart\Board\Enums\Icon::Delete" />{{ text('board::mail.filter_remove') }}</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            @endif
+            <form class="bd-form bd-card__body" method="POST" action="{{ route($zone . '.settings.mail.filters.store') }}" autocomplete="off">
+                @csrf
+                <div class="bd-form__grid">
+                    <x-board::select id="filter_field" name="field" :label="text_data($filterModel, 'field')" :options="$filterFields" :selected="old('field')" />
+                    <x-board::field id="filter_value" name="value" :label="text_data($filterModel, 'value')" :value="old('value')" required maxlength="255" />
+                </div>
+                <div class="bd-action-bar">
+                    <button class="bd-btn bd-btn--subtle" type="submit"><x-board::icon :icon="\Simplysmart\Board\Enums\Icon::Add" />{{ text('board::mail.filter_add') }}</button>
+                </div>
+            </form>
+        </section>
+    @endif
 @endsection

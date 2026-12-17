@@ -15,6 +15,7 @@ namespace Simplysmart\Board\Models;
 
 use Carbon\CarbonImmutable;
 use Simplysmart\Board\Models\Relations\BelongsToQueue;
+use Simplysmart\Board\Models\Relations\HasMailboxFilters;
 use Simplysmart\Polygon\Enums\MailEncryption;
 use Simplysmart\Polygon\Mail\Imap\ImapSettings;
 use Simplysmart\Polygon\Models\ImapMailbox;
@@ -24,7 +25,9 @@ use Simplysmart\Polygon\Models\Relations\BelongsToOrganization;
 /**
  * Skrzynka IMAP organizacji (`board_mailboxes`, jedna na organizację): pola połączenia z Models\ImapMailbox
  * polygonu (hasło szyfrowane i ukryte, `imapSettings()`), szyfrowanie z enuma polygonu (wymagane — klient IMAP polygonu
- * nie łączy się bez niego), katalog archiwum (przetworzone wiadomości zawsze przenoszone tam ze skrzynki; pusty — `DEFAULT_ARCHIVE_FOLDER`), kolejka nowych zgłoszeń, ostatnia synchronizacja i ostatni błąd.
+ * nie łączy się bez niego), katalog archiwum (przetworzone wiadomości zawsze przenoszone tam ze skrzynki; pusty — `DEFAULT_ARCHIVE_FOLDER`), kolejka nowych zgłoszeń, ostatnia synchronizacja i ostatni błąd. Reguły filtra
+ * (`filters()`, Enums\MailboxFilterField) decydują, który nowy wątek zakłada zgłoszenie — bez reguł zakłada każdy
+ * (Mail\Inbox\MatchMailboxFilters); każdy nowy wątek trafia też do dziennika Models\InboxEntry.
  * Nazwą jest adres skrzynki.
  *
  * @property int $organization_id
@@ -39,7 +42,11 @@ final class Mailbox extends ImapMailbox
 {
     use BelongsToOrganization;
     use BelongsToQueue;
+    use HasMailboxFilters;
+
     public const string TABLE = 'board_mailboxes';
+
+    public const string FOREIGN_KEY = 'mailbox_id';
 
     public const string LAST_SYNCED_AT = 'last_synced_at';
 
