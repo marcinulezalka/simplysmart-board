@@ -16,6 +16,7 @@ namespace Simplysmart\Board\Tests\Integration\Zones;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Simplysmart\Board\Models\BoardAccount;
+use Simplysmart\Polygon\Database\Seeders\HeroOrganizationSeeder;
 use Simplysmart\Polygon\Contracts\ZoneRegistry;
 use Simplysmart\Polygon\Mail\LoginCodeMail;
 use Simplysmart\Polygon\Tests\Support\ZonePackageTestCase;
@@ -122,6 +123,7 @@ class BoardZoneTest extends ZonePackageTestCase
 
     public function test_the_install_file_creates_the_team_roles(): void
     {
+        $this->seed(HeroOrganizationSeeder::class);
         $this->command('polygon:install')->assertSuccessful();
 
         foreach (['owner', 'manager', 'developer', 'support'] as $role) {

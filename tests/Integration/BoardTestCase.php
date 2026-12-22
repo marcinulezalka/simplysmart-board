@@ -16,6 +16,7 @@ namespace Simplysmart\Board\Tests\Integration;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Simplysmart\Board\Database\Seeders\ProjectStageSeeder;
 use Simplysmart\Board\Models\BoardAccount;
+use Simplysmart\Polygon\Database\Seeders\HeroOrganizationSeeder;
 use Simplysmart\Polygon\Models\Organization;
 use Simplysmart\Polygon\Tests\Support\ZonePackageTestCase;
 
@@ -33,6 +34,7 @@ abstract class BoardTestCase extends ZonePackageTestCase
     {
         parent::setUp();
 
+        $this->seed(HeroOrganizationSeeder::class);
         $this->command('polygon:install')->assertSuccessful();
         $this->seed(ProjectStageSeeder::class);
         $this->organization = $this->organization('Zespół');

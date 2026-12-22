@@ -134,3 +134,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
   ustawiona.
 - Pole kolejki na stronie integracji poczty (`settings/mail`) miało etykietę „Kolejka nowych zgłoszeń” — niejasną
   przy pustej kolejce i błędzie walidacji „wymagane”. Nazwa to teraz „Kolejka zgłoszeń z poczty”.
+- Testy integracyjne (`BoardTestCase`, `Zones/BoardZoneTest`) nie zakładały organizacji hero przed
+  `polygon:install` — niewidoczne w izolacji, ale `Install\ThemeInstaller` polygonu zaczyna jej wymagać, gdy obok
+  board jest zainstalowane `simplo` (jedyna paczka z sekcją `"theme"` w pliku instalacji). Każde takie wywołanie
+  poprzedzone teraz `$this->seed(HeroOrganizationSeeder::class)`.
